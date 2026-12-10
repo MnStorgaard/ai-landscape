@@ -28,12 +28,15 @@ using one shared taxonomy. Starting point: an interactive map of an always-on AI
 - Martin is in Denmark: note EU/EEA availability where it differs.
 
 ## Structure
-- `index.html` — page layout and styles (works by double-clicking; no server, no build)
-- `app.js` — renders the map from the data
-- `data/agent-architecture.js` — all content: layers, components, texts, vendor names, links
-- `data/terms.js` — Technical and Plain-language labels for the terminology switcher (drafts until reviewed)
-- `terms.js` — switcher logic shared by map and table (Vendor mode reads byVendor names)
-- To change content, edit the data file, not app.js.
+- `data/catalog.js` — THE source of truth: VENDORS (12, stable), FEATURE_GROUPS (stable), FEATURES (grow weekly;
+  technical + plain terms), PRODUCTS, OFFERINGS (one per feature x product: vendor term, status, plan, EU, source,
+  confidence, asOf), CHANGES (dated log). Field meanings are documented at the top of the file. null = not checked.
+- `data/agent-architecture.js` — layout of the always-on agent map only (layers, blocks, links). One "lens" on the catalog.
+- `data/terms.js` — map row (layer) labels only.
+- `model.js` — joins catalog to the map/table (fills texts, terms and byVendor per block). Load after the data files.
+- `index.html` + `app.js` — the map; `matrix.html` + `matrix.js` — features x vendors table; `terms.js` — term switcher.
+- Works by double-clicking; no server, no build. To change content, edit `data/catalog.js`.
+- Scoping doc (approved 2026-12-10): https://claude.ai/artifact/X87BWaaCECp3Vepq54hYEX — phases 1-5.
 
 ## Ideas / roadmap (not started)
 1. Vendor matrix view: concepts (rows) x vendors (columns), incl. Perplexity, Meta, Mistral, DeepSeek
