@@ -35,6 +35,9 @@ td{min-width:110px}
 .cf-reported .badge{background:transparent;border:1px solid currentColor}
 .na{color:var(--text2);text-align:center}
 #empty{font-size:14px;padding:1rem;border:.5px dashed var(--border);border-radius:12px}
+.terms{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:0 0 10px}
+.terms select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:.5px solid var(--text2);background:var(--card);color:var(--text)}
+.terms-note{font-size:11px;color:var(--text2)}
 .sources{font-size:12px;color:var(--text2);margin-top:2rem}.sources a{color:var(--accent)}
 </style>
 </head>
@@ -43,6 +46,7 @@ td{min-width:110px}
 <h1>Concepts by vendor</h1>
 <p class="meta" id="meta"></p>
 <nav><a href="index.html">← Back to the architecture map</a></nav>
+<div id="terms"></div>
 <div class="legend">
 <span><span class="sw" style="background:var(--yes)"></span>Has it</span>
 <span><span class="sw" style="background:var(--part)"></span>Partly / limited</span>
@@ -55,6 +59,8 @@ td{min-width:110px}
 <div class="sources" id="sources"></div>
 </main>
 <script src="data/agent-architecture.js"></script>
+<script src="data/terms.js"></script>
+<script src="terms.js"></script>
 <script src="matrix.js"></script>
 </body>
 </html>

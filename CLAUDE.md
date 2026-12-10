@@ -31,6 +31,8 @@ using one shared taxonomy. Starting point: an interactive map of an always-on AI
 - `index.html` — page layout and styles (works by double-clicking; no server, no build)
 - `app.js` — renders the map from the data
 - `data/agent-architecture.js` — all content: layers, components, texts, vendor names, links
+- `data/terms.js` — Technical and Plain-language labels for the terminology switcher (drafts until reviewed)
+- `terms.js` — switcher logic shared by map and table (Vendor mode reads byVendor names)
 - To change content, edit the data file, not app.js.
 
 ## Ideas / roadmap (not started)

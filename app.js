@@ -3,6 +3,10 @@
   const C = window.COMPONENTS, L = window.LAYERS, M = window.MAP_META, V = window.VENDORS;
   const map = document.getElementById("map");
   let cur = null, mode = "exec";
+  const picker = Terms.picker(true, () => { applyTerms(); if (cur) show(cur); });
+  let terms = picker.mode();
+  document.getElementById("terms").appendChild(picker.el);
+  const label = id => Terms.component(id, C[id], terms);
 
   document.getElementById("title").textContent = M.title;
   document.getElementById("meta").textContent = "Content as of " + M.asOf + ". Click a block; switch between executive and technical detail.";
@@ -10,19 +14,35 @@
   L.forEach(layer => {
     const lay = document.createElement("div"); lay.className = "lay";
     const lab = document.createElement("div"); lab.className = "lab";
-    lab.textContent = layer.label; lab.appendChild(document.createElement("br"));
-    lab.appendChild(document.createTextNode(layer.sub));
+    lab.dataset.layer = layer.id;
     const row = document.createElement("div"); row.className = "row";
     Object.entries(C).filter(([, c]) => c.layer === layer.id).forEach(([id, c]) => {
       const ch = document.createElement("div");
       ch.className = "ch" + (c.kind === "base" ? "" : " " + c.kind);
-      ch.dataset.id = id; ch.textContent = c.title;
-      const s = document.createElement("small"); s.textContent = c.sub; ch.appendChild(s);
+      ch.dataset.id = id;
       ch.onclick = () => show(id);
       row.appendChild(ch);
     });
     lay.appendChild(lab); lay.appendChild(row); map.appendChild(lay);
   });
+  applyTerms();
+
+  // Writes block and row labels in the chosen terminology.
+  function applyTerms() {
+    terms = picker.mode();
+    document.querySelectorAll(".lab").forEach(lab => {
+      const t = Terms.layer(L.find(l => l.id === lab.dataset.layer), terms);
+      lab.textContent = t.label; lab.appendChild(document.createElement("br"));
+      lab.appendChild(document.createTextNode(t.sub));
+    });
+    document.querySelectorAll(".ch").forEach(ch => {
+      const t = label(ch.dataset.id);
+      ch.textContent = t.title;
+      const s = document.createElement("small"); s.textContent = t.sub; ch.appendChild(s);
+      ch.classList.toggle("fb", !!t.fallback);
+      ch.classList.toggle("missing", !!t.missing);
+    });
+  }
 
   function show(id) {
     cur = id; const d = C[id];
@@ -31,7 +51,7 @@
       c.classList.toggle("rel", d.links.includes(c.dataset.id));
     });
     map.classList.add("dim");
-    document.getElementById("dt").textContent = d.title;
+    document.getElementById("dt").textContent = label(id).title;
     const dc = document.getElementById("dc");
     dc.className = "conf " + d.confidence; dc.textContent = d.confidence + " · " + d.asOf;
     document.getElementById("db").textContent = mode === "exec" ? d.exec : d.tech;
@@ -40,7 +60,7 @@
     const h = document.createElement("div"); h.textContent = "Connects to:"; h.style.marginBottom = "6px"; dl.appendChild(h);
     d.links.forEach(r => {
       const p = document.createElement("span"); p.className = "pill";
-      p.textContent = C[r].title; p.onclick = () => show(r); dl.appendChild(p);
+      p.textContent = label(r).title; p.onclick = () => show(r); dl.appendChild(p);
     });
   }
 

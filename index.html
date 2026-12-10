@@ -31,6 +31,13 @@ button.on{background:var(--sel)}
 .pill{display:inline-block;font-size:12px;padding:3px 8px;border-radius:8px;background:var(--neutral);margin:0 6px 6px 0;cursor:pointer;border:.5px solid var(--border)}
 .conf{display:inline-block;font-size:11px;padding:2px 8px;border-radius:8px;margin-left:8px;background:var(--neutral);color:var(--text2)}
 .conf.reported{background:var(--warn-bg);color:var(--warn)}
+.terms{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:0 0 10px}
+.terms select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:.5px solid var(--border-strong);background:var(--card);color:var(--text)}
+.terms-note{font-size:11px;color:var(--text2)}
+.ch.fb{border:1px dashed var(--border-strong);font-style:italic}
+.ch.fb small{font-style:normal}
+.ch.missing{opacity:.55}
+.dim .ch.missing:not(.sel):not(.rel){opacity:.2}
 .sources{font-size:12px;color:var(--text2);margin-top:2rem}
 .sources a{color:var(--accent)}
 </style>
@@ -39,6 +46,7 @@ button.on{background:var(--sel)}
 <main>
 <h1 id="title"></h1>
 <p class="meta" id="meta"></p>
+<div id="terms"></div>
 <p class="meta"><a href="matrix.html" style="color:var(--accent)">Compare vendors in a table →</a></p>
 <div id="map"></div>
 <div class="legend">
@@ -58,6 +66,8 @@ button.on{background:var(--sel)}
 <div class="sources" id="sources"></div>
 </main>
 <script src="data/agent-architecture.js"></script>
+<script src="data/terms.js"></script>
+<script src="terms.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -16,6 +16,20 @@
     return;
   }
 
+  const picker = Terms.picker(false, () => relabel());
+  document.getElementById("terms").appendChild(picker.el);
+  function relabel() {
+    const m = picker.mode();
+    document.querySelectorAll("td.concept").forEach(h => {
+      const lb = Terms.component(h.dataset.id, C[h.dataset.id], m);
+      h.textContent = lb.title; const s = document.createElement("small"); s.textContent = lb.sub; h.appendChild(s);
+    });
+    document.querySelectorAll("tr.grp td").forEach(g => {
+      const lb = Terms.layer(L.find(l => l.id === g.dataset.layer), m);
+      g.textContent = lb.label + " · " + lb.sub;
+    });
+  }
+
   const t = document.getElementById("tbl");
   const head = t.createTHead().insertRow();
   const th0 = document.createElement("th"); th0.textContent = "Concept"; th0.className = "stick"; head.appendChild(th0);
@@ -31,11 +45,11 @@
     const comps = Object.entries(C).filter(([, c]) => c.layer === layer.id);
     if (!comps.length) return;
     const gr = body.insertRow(); gr.className = "grp";
-    const gc = gr.insertCell(); gc.colSpan = V.length + 1; gc.textContent = layer.label + " · " + layer.sub;
+    const gc = gr.insertCell(); gc.colSpan = V.length + 1; gc.dataset.layer = layer.id;
     comps.forEach(([id, c]) => {
       const r = body.insertRow();
       const h = r.insertCell(); h.className = "stick concept";
-      h.textContent = c.title; const s = document.createElement("small"); s.textContent = c.sub; h.appendChild(s);
+      h.dataset.id = id;
       V.forEach(v => {
         const cell = r.insertCell();
         const e = c.byVendor && c.byVendor[v.id];
@@ -51,6 +65,8 @@
       });
     });
   });
+
+  relabel();
 
   const src = document.getElementById("sources");
   const sh = document.createElement("div"); sh.textContent = "Sources"; sh.style.fontWeight = "500"; src.appendChild(sh);
