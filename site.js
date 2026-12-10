@@ -21,6 +21,7 @@ window.Site = (function () {
     const p = el("p", "warnline"); p.appendChild(el("b", "", "Caution: ")); p.appendChild(document.createTextNode(DISCLAIMER + " ")); const more = el("a", "", "Read the full disclaimer"); more.href = "about.html#disclaimer"; p.appendChild(more);
     fi.appendChild(p);
     fi.appendChild(el("span", "", "Last updated " + lastUpdate()));
+    const beta = el("a", "beta-link", "Try the beta →"); beta.href = "beta/" + current + location.search; fi.appendChild(beta);
     foot.appendChild(fi); document.body.appendChild(foot);
   }
 
