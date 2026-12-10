@@ -2,14 +2,14 @@
 (function () {
   const C = window.COMPONENTS, L = window.LAYERS, M = window.MAP_META, V = window.VENDORS;
   const map = document.getElementById("map");
-  let cur = null, mode = "exec";
+  let cur = null;
   const picker = Terms.picker(true, () => { applyTerms(); if (cur) show(cur); });
   let terms = picker.mode();
   document.getElementById("terms").appendChild(picker.el);
   const label = id => Terms.component(id, C[id], terms);
 
   document.getElementById("title").textContent = M.title;
-  document.getElementById("meta").textContent = "Content as of " + M.asOf + ". Click a block; switch between executive and technical detail.";
+  document.getElementById("meta").textContent = "Content as of " + M.asOf + ". Click a block to see how it connects. Use Terms to switch wording.";
 
   L.forEach(layer => {
     const lay = document.createElement("div"); lay.className = "lay";
@@ -65,7 +65,8 @@
     document.getElementById("dt").textContent = label(id).title;
     const dc = document.getElementById("dc");
     dc.className = "conf " + d.confidence; dc.textContent = d.confidence + " · " + d.asOf;
-    document.getElementById("db").textContent = mode === "exec" ? d.exec : d.tech;
+    // Plain language shows the executive text; Technical and vendor modes show the technical text.
+    document.getElementById("db").textContent = terms === "layman" ? d.exec : d.tech;
     document.getElementById("dv").textContent = "Vendor names: " + vendorText(d);
     const dl = document.getElementById("dl"); dl.innerHTML = "";
     const h = document.createElement("div"); h.textContent = "Connects to:"; h.style.marginBottom = "6px"; dl.appendChild(h);
@@ -88,9 +89,6 @@
     return parts.length ? parts.join(" · ") : d.vendors;
   }
 
-  const bx = document.getElementById("bx"), bt = document.getElementById("bt");
-  bx.onclick = () => { mode = "exec"; bx.classList.add("on"); bt.classList.remove("on"); if (cur) show(cur); };
-  bt.onclick = () => { mode = "tech"; bt.classList.add("on"); bx.classList.remove("on"); if (cur) show(cur); };
 
   const src = document.getElementById("sources");
   const h = document.createElement("div"); h.textContent = "Sources"; h.style.fontWeight = "500"; src.appendChild(h);
