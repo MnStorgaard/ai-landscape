@@ -87,7 +87,7 @@
     panel.appendChild(el("p", "", p.text)).style.fontSize = "14px";
     panel.appendChild(el("div", "sub", "Blocks in this story"));
     pills(p.blocks);
-    reveal();
+    backLink(); reveal();
   }
 
   function show(id) {
@@ -122,7 +122,12 @@
       const p = el("p", ""); p.style.fontSize = "13px"; p.appendChild(a); panel.appendChild(p);
     }
     if (d.links.length) { panel.appendChild(el("div", "sub", "Connects to")); pills(d.links); }
-    reveal();
+    backLink(); reveal();
+  }
+  function backLink() {
+    const a = el("a", "mobile-only", "↑ Back to the map"); a.href = "#";
+    a.onclick = e => { e.preventDefault(); map.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    const p = el("p", ""); p.style.fontSize = "13px"; p.appendChild(a); panel.appendChild(p);
   }
   // On small screens the panel sits below the map: bring it into view after a click.
   function reveal() {

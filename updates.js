@@ -1,7 +1,6 @@
 // Update log (UPDATE_LOG: one entry per weekly run) and vendor news timeline (CHANGES).
 (function () {
   Site.nav("updates.html");
-  document.getElementById("disc").textContent = Site.DISCLAIMER;
   const log = document.getElementById("log");
   (window.UPDATE_LOG || []).forEach(run => {
     const r = document.createElement("div"); r.className = "run";

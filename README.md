@@ -1,11 +1,11 @@
-# AI landscape map
+# AI landscape
 
-Interactive map of AI assistant features, the tech behind them, and what each vendor calls them.
-Starts with the architecture of an always-on AI agent.
+Interactive overview of AI assistant features, the tech behind them, and what each of 12 vendors calls them.
+Live: https://mnstorgaard.github.io/ai-landscape/
 
 ## Open it
 Double-click `index.html`. It opens in your browser; no install needed.
 
 ## Edit content
-All texts, vendor names and links live in `data/agent-architecture.js`.
-See `CLAUDE.md` for project rules and the roadmap.
+Vendors, products, features and offerings live in `data/catalog.js`. The map's layout lives in `data/map.js`.
+See `CLAUDE.md` for project rules and `about.html` for how the content is made.

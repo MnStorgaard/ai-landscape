@@ -6,15 +6,38 @@
   const RANK = { yes: 3, partial: 2, unknown: 1, no: 0 };
   const PLAN = { free: "Free", paid: "Paid", premium: "Premium", team: "Business", edu: "Education" };
   Site.nav("matrix.html");
-  document.getElementById("meta").textContent = "Last updated " + Site.lastUpdate() +
-    ". Each cell shows the vendor's own name for the feature. Click a name to open its source; hover for plan, EU and notes.";
-  document.getElementById("disc").textContent = Site.DISCLAIMER;
+  // ?f=<feature id> opens the table on that feature's group and highlights its row.
+  const focus = new URLSearchParams(location.search).get("f");
+  const C = window.COMPONENTS || {};
+  const mapId = fid => { const f = F[fid]; return f && (f.mapComponent || fid); };
 
   const picker = Terms.picker(false, () => render());
   document.getElementById("terms").appendChild(picker.el);
   const grpSel = document.getElementById("grp"), eu = document.getElementById("eu");
   G.forEach(g => { const o = document.createElement("option"); o.value = g.id; o.textContent = g.technical; grpSel.appendChild(o); });
+  if (focus && F[focus]) grpSel.value = F[focus].group;
   grpSel.onchange = render; eu.onchange = render;
+
+  // Cell details in a small card: works on touch screens too, unlike hover.
+  let box = null;
+  function detail(list) {
+    if (box) box.remove();
+    box = Site.el("div", "panel detail");
+    const x = Site.el("button", "x", "×"); x.style.cssText = "float:right;border:0;font-size:18px;padding:0 6px"; x.onclick = () => { box.remove(); box = null; };
+    box.appendChild(x);
+    list.forEach((o, i) => {
+      const pr = Site.product(o.product), v = Site.vendor(o.vendor);
+      const h = Site.el("h3", "", (pr ? pr.name : v.product) + ": " + (o.name || STATUS[o.status]));
+      if (i) h.style.marginTop = "10px"; box.appendChild(h);
+      const lines = [STATUS[o.status], o.status !== "no" && o.minPlan ? "Lowest plan: " + PLAN[o.minPlan] : null,
+        "EU: " + ({ yes: "available", no: "not available", delayed: "later" }[o.eu] || "not checked"),
+        (o.confidence === "synthesis" ? "Own analysis" : o.confidence[0].toUpperCase() + o.confidence.slice(1)) + ", checked " + o.asOf, o.note].filter(Boolean);
+      box.appendChild(Site.el("div", "", lines.join("\n")));
+      if (o.source) { const d = Site.el("div"); d.appendChild(Site.link(o.source, "Open source")); box.appendChild(d); }
+    });
+    document.body.appendChild(box);
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && box) { box.remove(); box = null; } });
 
   function cell(td, list) {
     if (!list.length) { td.className = "na"; td.textContent = "–"; td.title = "Not researched yet"; return; }
@@ -24,10 +47,8 @@
     td.className = "st-" + best.status + " cf-" + best.confidence + (Site.isStale(best.asOf) ? " stale" : "");
     const notEu = list.some(o => o.eu === "no" || o.eu === "delayed") && !list.some(o => o.eu === "yes");
     if (eu.checked && notEu) td.classList.add("stale");
-    const wrap = best.source ? Site.link(best.source, "") : document.createElement("span");
-    if (best.source) wrap.className = "src";
-    const n = document.createElement("div"); n.className = "nm"; n.textContent = names.join("; "); wrap.appendChild(n);
-    td.appendChild(wrap);
+    const n = document.createElement("div"); n.className = "nm"; n.textContent = names.join("; "); td.appendChild(n);
+    td.classList.add("pick"); td.onclick = () => detail(list);
     const b = document.createElement("span"); b.className = "badge";
     b.textContent = best.confidence === "synthesis" ? "guess" : best.confidence; td.appendChild(b);
     if (best.minPlan && best.status !== "no") { const p = document.createElement("span"); p.className = "plan"; p.textContent = PLAN[best.minPlan]; td.appendChild(p); }
@@ -43,6 +64,7 @@
 
   function render() {
     const m = picker.mode(), t = document.getElementById("tbl"); t.innerHTML = "";
+    if (box) { box.remove(); box = null; }
     const head = t.createTHead().insertRow();
     const th0 = document.createElement("th"); th0.textContent = "Feature"; th0.className = "stick"; head.appendChild(th0);
     V.forEach(v => {
@@ -58,8 +80,11 @@
       const gc = gr.insertCell(); gc.colSpan = V.length + 1; gc.textContent = Terms.group(g, m);
       ids.forEach(id => {
         const r = body.insertRow(), lb = Terms.feature(id, m);
-        const h = r.insertCell(); h.className = "stick concept"; h.textContent = lb.title; h.title = lb.text || "";
+        const h = r.insertCell(); h.className = "stick concept"; h.title = lb.text || "";
+        if (C[mapId(id)]) { const a = Site.el("a", "", lb.title); a.href = "index.html#" + mapId(id); h.appendChild(a); }
+        else h.textContent = lb.title;
         const s = document.createElement("small"); s.textContent = lb.sub; h.appendChild(s);
+        if (id === focus) { r.className = "focus"; setTimeout(() => r.scrollIntoView({ block: "center" }), 0); }
         V.forEach(v => cell(r.insertCell(), Site.offerings(id, v.id)));
       });
     });

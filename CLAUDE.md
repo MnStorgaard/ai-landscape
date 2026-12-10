@@ -2,8 +2,8 @@
 
 ## Purpose
 Martin's personal "comprehension map" of AI tools: features, underlying tech and vendors,
-using one shared taxonomy. Starting point: an interactive map of an always-on AI agent
-(index.html). Goal: grow it into a living reference he can open, read and share.
+using one shared taxonomy. Starting point: an interactive map of AI assistant features
+(index.html: all feature types in rows, how they link, terms; "stories" such as the always-on agent). Goal: grow it into a living reference he can open, read and share.
 
 ## About the owner
 - Martin is a product/CX executive, not a developer. He builds only through Claude Code.
@@ -31,11 +31,13 @@ using one shared taxonomy. Starting point: an interactive map of an always-on AI
 - `data/catalog.js` — THE source of truth: VENDORS (12, stable), FEATURE_GROUPS (stable), FEATURES (grow weekly;
   technical + plain terms), PRODUCTS, OFFERINGS (one per feature x product: vendor term, status, plan, EU, source,
   confidence, asOf), CHANGES (dated log). Field meanings are documented at the top of the file. null = not checked.
-- `data/agent-architecture.js` — layout of the always-on agent map only (layers, blocks, links). One "lens" on the catalog.
+- `data/map.js` — layout of the feature map only (rows, blocks, links, stories, GROUP_LAYER). One "lens" on the catalog.
+  New catalog features without a block appear automatically in the row GROUP_LAYER gives their group.
 - `data/terms.js` — map row (layer) labels only.
-- `model.js` — joins catalog to the map/table (fills texts, terms and byVendor per block). Load after the data files.
+- `model.js` — joins catalog to the map/table (fills texts, terms and byVendor per block; auto-places new features). Load after the data files.
 - `index.html` + `app.js` — the map; `matrix.html` + `matrix.js` — features x vendors table; `terms.js` — term switcher.
-- `matrix.html` (Compare), `vendor.html?v=<id>` (Vendors), `updates.html` (update log + vendor news) share `style.css` and `site.js` (top nav, helpers, disclaimer).
+- All pages share `style.css` (one width, one header/footer) and `site.js` (header, footer with AI disclaimer, first-visit welcome, helpers).
+  Pages: `index.html` (Map, deep links `#<block>` / `#story-<id>`), `matrix.html` (Compare, `?f=<feature>`), `vendor.html?v=<id>`, `updates.html`, `about.html` (intro, how to read, AI disclaimer, credits).
 - `tools/validate.js` — safety check for the automatic weekly update; `UPDATE.md` — the weekly run's instructions.
 - Weekly updates are fully automatic for CONTENT only (data/catalog.js); never UI/framework (Martin, 2026-12-10). Each run adds an UPDATE_LOG entry (summary + items) usable for a newsletter.
 - Works by double-clicking; no server, no build. To change content, edit `data/catalog.js`.

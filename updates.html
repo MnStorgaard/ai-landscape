@@ -8,15 +8,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="narrow">
+<main>
 <h1>Updates</h1>
-<p class="meta">The content is updated automatically every week. Each run is logged here with a summary and every change it made.</p>
+<p class="lead">The content is updated automatically every Monday. Each run is logged on the left with a summary and every change it made. On the right: dated news from the vendors.</p>
+<div class="cols">
+<div>
 <h2>Update log</h2>
 <div id="log"></div>
+</div>
+<div>
 <h2>Vendor news</h2>
-<div class="filters"><label>Vendor: <select id="vf"><option value="">All vendors</option></select></label></div>
+<div class="toolbar"><label>Vendor: <select id="vf"><option value="">All vendors</option></select></label></div>
 <div class="list" id="news"></div>
-<p class="meta" id="disc" style="margin-top:1rem"></p>
+</div>
+</div>
 </main>
 <script src="data/catalog.js"></script>
 <script src="site.js"></script>

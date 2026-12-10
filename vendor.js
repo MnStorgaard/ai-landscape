@@ -8,7 +8,10 @@
   const id = new URLSearchParams(location.search).get("v") || V[0].id;
   const v = Site.vendor(id) || V[0];
   document.title = "AI Landscape: " + v.name;
-  document.getElementById("disc").textContent = Site.DISCLAIMER;
+  const mine = (window.OFFERINGS || []).filter(o => o.vendor === v.id);
+  const has = new Set(mine.filter(o => o.status === "yes" || o.status === "partial").map(o => o.feature));
+  document.getElementById("vlead").textContent = v.name + "'s main assistant is " + v.product + ". This page lists its products and " +
+    has.size + " of the " + Object.keys(F).length + " features tracked here that it offers fully or partly, with " + v.name + "'s own names.";
 
   const grid = document.getElementById("vgrid");
   V.forEach(x => { const a = document.createElement("a"); a.href = "vendor.html?v=" + x.id; a.textContent = x.name; if (x.id === v.id) a.className = "on"; grid.appendChild(a); });
