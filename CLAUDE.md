@@ -35,6 +35,9 @@ using one shared taxonomy. Starting point: an interactive map of an always-on AI
 - `data/terms.js` — map row (layer) labels only.
 - `model.js` — joins catalog to the map/table (fills texts, terms and byVendor per block). Load after the data files.
 - `index.html` + `app.js` — the map; `matrix.html` + `matrix.js` — features x vendors table; `terms.js` — term switcher.
+- `matrix.html` (Compare), `vendor.html?v=<id>` (Vendors), `updates.html` (update log + vendor news) share `style.css` and `site.js` (top nav, helpers, disclaimer).
+- `tools/validate.js` — safety check for the automatic weekly update; `UPDATE.md` — the weekly run's instructions.
+- Weekly updates are fully automatic for CONTENT only (data/catalog.js); never UI/framework (Martin, 2026-12-10). Each run adds an UPDATE_LOG entry (summary + items) usable for a newsletter.
 - Works by double-clicking; no server, no build. To change content, edit `data/catalog.js`.
 - Scoping doc (approved 2026-12-10): https://claude.ai/artifact/X87BWaaCECp3Vepq54hYEX — phases 1-5.
 
