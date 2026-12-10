@@ -3,7 +3,7 @@ window.Site = (function () {
   const V = window.VENDORS || [], P = window.PRODUCTS || [], O = window.OFFERINGS || [];
   const PAGES = [["index.html", "Home"], ["map.html", "Map"], ["matrix.html", "Compare"], ["vendor.html", "Vendors"], ["updates.html", "Updates"], ["about.html", "About"]];
   const STALE_DAYS = 90;
-  const DISCLAIMER = "Independent overview, researched and written by AI (Claude) and updated automatically every week without human review. It can contain errors: check the linked source before relying on anything.";
+  const DISCLAIMER = "Written by AI, not checked by a human. It will contain mistakes: do not rely on anything here without checking the linked source. This site gives an overview to learn from, not the complete truth about AI.";
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
@@ -18,7 +18,7 @@ window.Site = (function () {
     bar.appendChild(inner); document.body.prepend(bar);
 
     const foot = el("footer", "foot"), fi = el("div", "in");
-    const p = el("p", "", DISCLAIMER + " "); const more = el("a", "", "About this site and its sources"); more.href = "about.html"; p.appendChild(more);
+    const p = el("p", "warnline"); p.appendChild(el("b", "", "Caution: ")); p.appendChild(document.createTextNode(DISCLAIMER + " ")); const more = el("a", "", "Read the full disclaimer"); more.href = "about.html#disclaimer"; p.appendChild(more);
     fi.appendChild(p);
     fi.appendChild(el("span", "", "Last updated " + lastUpdate()));
     foot.appendChild(fi); document.body.appendChild(foot);
