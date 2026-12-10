@@ -34,6 +34,9 @@ using one shared taxonomy. Starting point: an interactive map of AI assistant fe
 - `data/map.js` — layout of the feature map only (rows, blocks, links, stories, GROUP_LAYER). One "lens" on the catalog.
   New catalog features without a block appear automatically in the row GROUP_LAYER gives their group.
 - `data/terms.js` — map row (layer) labels only.
+- `data/dictionary.js` — the Dictionary page's terms: one "is a kind of" tree (one parent per term), plus uses / alsoKindOf / covers links,
+  vendorNames as labels, and links to map features. Field meanings at the top of the file. Not part of the weekly automatic update (yet).
+  Structure rules: models vs systems split (ISO/IEC 22989, EU AI Act); Generative AI and Agentic AI are umbrella terms; correctness > simplicity (Martin, 2026-12-10).
 - `model.js` — joins catalog to the map/table (fills texts, terms and byVendor per block; auto-places new features). Load after the data files.
 - `index.html` — Home (start page: hook, tiles per page). `map.html` + `app.js` — the map; `matrix.html` + `matrix.js` — features x vendors table; `terms.js` — term switcher.
 - All pages share `style.css` (one width, one header/footer) and `site.js` (header, footer with AI disclaimer, first-visit welcome, helpers).

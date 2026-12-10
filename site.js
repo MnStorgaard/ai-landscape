@@ -1,7 +1,7 @@
 // Shared helpers for all pages: header and footer, catalog lookups, sources list, first-visit welcome.
 window.Site = (function () {
   const V = window.VENDORS || [], P = window.PRODUCTS || [], O = window.OFFERINGS || [];
-  const PAGES = [["index.html", "Home"], ["map.html", "Map"], ["matrix.html", "Compare"], ["vendor.html", "Vendors"], ["updates.html", "Updates"], ["about.html", "About"]];
+  const PAGES = [["index.html", "Home"], ["map.html", "Map"], ["dictionary.html", "Dictionary"], ["matrix.html", "Compare"], ["vendor.html", "Vendors"], ["updates.html", "Updates"], ["about.html", "About"]];
   const STALE_DAYS = 90;
   const DISCLAIMER = "Written by AI, not checked by a human. It will contain mistakes: do not rely on anything here without checking the linked source. This site gives an overview to learn from, not the complete truth about AI.";
 

@@ -119,6 +119,8 @@
     if (d.feature) {
       const a = el("a", "", "Compare all 12 vendors for this feature →"); a.href = "matrix.html?f=" + encodeURIComponent(d.feature);
       const p = el("p", ""); p.style.fontSize = "13px"; p.appendChild(a); panel.appendChild(p);
+      const term = (window.DICTIONARY || []).find(t => t.feature === d.feature);
+      if (term) { const b = el("a", "", "What is " + term.name + "? See the Dictionary →"); b.href = "dictionary.html#" + term.id; const q = el("p", ""); q.style.fontSize = "13px"; q.appendChild(b); panel.appendChild(q); }
     }
     if (d.links.length) { panel.appendChild(el("div", "sub", "Connects to")); pills(d.links); }
     backLink(); reveal();

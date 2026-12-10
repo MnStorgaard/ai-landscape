@@ -59,6 +59,28 @@ log.forEach((r, i) => {
   (r.items || []).forEach(it => { if (!it.text || !["added","changed","removed","renamed"].includes(it.type)) err("Update log " + r.date + ": bad item"); });
 });
 
+// Dictionary (data/dictionary.js): one tree, valid links, required fields.
+const dictFile = path.join(root, "data/dictionary.js");
+if (fs.existsSync(dictFile)) {
+  let D; try { D = load(fs.readFileSync(dictFile, "utf8")); } catch (e) { err("dictionary.js does not load: " + e.message); D = {}; }
+  const terms = D.DICTIONARY || [], ids = new Map(terms.map(t => [t.id, t])), types = Object.keys(D.DICTIONARY_TYPES || {});
+  const srcs = (D.DICTIONARY_META || {}).sources || {};
+  if (ids.size !== terms.length) err("Dictionary: duplicate ids");
+  if (terms.filter(t => !t.parent).length !== 1) err("Dictionary: must have exactly one root");
+  terms.forEach(t => {
+    const at = "Dictionary " + t.id + ": ";
+    if (t.parent && !ids.has(t.parent)) err(at + "unknown parent " + t.parent);
+    if (!types.includes(t.type)) err(at + "bad type " + t.type);
+    if (!t.definition || !t.plain) err(at + "missing definition");
+    if (!inEnum(t.confidence, ["verified","reported","synthesis"]) || !t.confidence) err(at + "bad confidence");
+    if (!DAY.test(t.asOf || "")) err(at + "bad asOf");
+    if (!srcs[t.source]) err(at + "unknown source " + t.source);
+    ["uses","alsoKindOf","covers"].forEach(k => (t[k] || []).forEach(r => { if (!ids.has(r)) err(at + k + " points to unknown " + r); }));
+    if (t.feature && !W.FEATURES[t.feature]) err(at + "unknown map feature " + t.feature);
+    let p = t, n = 0; while (p && p.parent && n++ < 50) p = ids.get(p.parent); if (n >= 50) err(at + "parent loop");
+  });
+}
+
 const base = process.argv[2];
 if (base) {
   const sh = c => execSync(c, { cwd: root, encoding: "utf8" });

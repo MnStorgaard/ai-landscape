@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Landscape: dictionary</title>
+<meta name="description" content="AI terms arranged as one tree: what is a kind of what, with precise definitions, sources, and what vendors call each term.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Dictionary</h1>
+<p class="lead">AI terms in one tree. Each term has exactly one parent: it “is a kind of” that term. Each branch holds one kind of thing: approaches, models, systems, building blocks, techniques, standards, or risk and governance. Generative AI and Agentic AI are <b>umbrella terms</b>. They describe a property that runs across branches, so they point to their members instead of having a branch. Click a term to see its definition, source, what it uses and what vendors call it.</p>
+<div class="dict-key" id="key"></div>
+<div class="toolbar"><input type="search" id="q" class="dict-q" placeholder="Find a term or vendor name" aria-label="Find a term or vendor name"></div>
+<div class="dict-grid">
+<div id="tree" aria-label="Term tree"></div>
+<aside class="dict-panel" id="panel" aria-live="polite"></aside>
+</div>
+
+<h2 id="how">How the tree is built</h2>
+<div class="prose">
+<ol>
+<li><b>Models and systems are separate.</b> ISO/IEC 22989 and the EU AI Act both distinguish an AI <i>model</i> (the trained function) from an AI <i>system</i> (the software you use, built on one or more models). An LLM is a model. ChatGPT or a coding agent is a system.</li>
+<li><b>Generative AI and Agentic AI are umbrella terms.</b> NIST defines generative AI as a class of models, yet everyday usage also covers the apps built on them. “AI agent” is an ISO term and far older than LLMs. “Agentic AI” has no standard definition.</li>
+<li><b>Product names are labels, not tree nodes.</b> What vendors call a concept is listed on that concept and in the vendor index below.</li>
+<li><b>Four kinds of link:</b> is a kind of (the tree), also a kind of (a second parent), uses (cuts across the tree), and covers (umbrella terms).</li>
+<li><b>Map features are marked ◆</b> and link to the map. The map shows how features work together; this page says what each term is.</li>
+</ol>
+</div>
+
+<h2>All terms</h2>
+<div class="tablewrap"><table class="dict-table stack" id="list"><thead><tr><th>Term</th><th>Type</th><th>Is a kind of</th><th>Definition</th><th>Source</th><th>Confidence</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Vendor names</h2>
+<p class="meta">What vendors call a concept, and where it sits in the tree.</p>
+<div class="tablewrap"><table class="dict-table stack" id="vend"><thead><tr><th>Vendor name</th><th>Concept</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Sources</h2>
+<div id="src" class="prose"></div>
+</main>
+<script src="data/catalog.js"></script>
+<script src="data/dictionary.js"></script>
+<script src="site.js"></script>
+<script src="dictionary.js"></script>
+</body>
+</html>
