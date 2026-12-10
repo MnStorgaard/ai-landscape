@@ -1,0 +1,57 @@
+// Renders the map from the data files. No build step, no server needed.
+(function () {
+  const C = window.COMPONENTS, L = window.LAYERS, M = window.MAP_META;
+  const map = document.getElementById("map");
+  let cur = null, mode = "exec";
+
+  document.getElementById("title").textContent = M.title;
+  document.getElementById("meta").textContent = "Content as of " + M.asOf + ". Click a block; switch between executive and technical detail.";
+
+  L.forEach(layer => {
+    const lay = document.createElement("div"); lay.className = "lay";
+    const lab = document.createElement("div"); lab.className = "lab";
+    lab.textContent = layer.label; lab.appendChild(document.createElement("br"));
+    lab.appendChild(document.createTextNode(layer.sub));
+    const row = document.createElement("div"); row.className = "row";
+    Object.entries(C).filter(([, c]) => c.layer === layer.id).forEach(([id, c]) => {
+      const ch = document.createElement("div");
+      ch.className = "ch" + (c.kind === "base" ? "" : " " + c.kind);
+      ch.dataset.id = id; ch.textContent = c.title;
+      const s = document.createElement("small"); s.textContent = c.sub; ch.appendChild(s);
+      ch.onclick = () => show(id);
+      row.appendChild(ch);
+    });
+    lay.appendChild(lab); lay.appendChild(row); map.appendChild(lay);
+  });
+
+  function show(id) {
+    cur = id; const d = C[id];
+    document.querySelectorAll(".ch").forEach(c => {
+      c.classList.toggle("sel", c.dataset.id === id);
+      c.classList.toggle("rel", d.links.includes(c.dataset.id));
+    });
+    map.classList.add("dim");
+    document.getElementById("dt").textContent = d.title;
+    const dc = document.getElementById("dc");
+    dc.className = "conf " + d.confidence; dc.textContent = d.confidence + " · " + d.asOf;
+    document.getElementById("db").textContent = mode === "exec" ? d.exec : d.tech;
+    document.getElementById("dv").textContent = "Vendor names: " + d.vendors;
+    const dl = document.getElementById("dl"); dl.innerHTML = "";
+    const h = document.createElement("div"); h.textContent = "Connects to:"; h.style.marginBottom = "6px"; dl.appendChild(h);
+    d.links.forEach(r => {
+      const p = document.createElement("span"); p.className = "pill";
+      p.textContent = C[r].title; p.onclick = () => show(r); dl.appendChild(p);
+    });
+  }
+
+  const bx = document.getElementById("bx"), bt = document.getElementById("bt");
+  bx.onclick = () => { mode = "exec"; bx.classList.add("on"); bt.classList.remove("on"); if (cur) show(cur); };
+  bt.onclick = () => { mode = "tech"; bt.classList.add("on"); bx.classList.remove("on"); if (cur) show(cur); };
+
+  const src = document.getElementById("sources");
+  const h = document.createElement("div"); h.textContent = "Sources"; h.style.fontWeight = "500"; src.appendChild(h);
+  M.sources.forEach(s => {
+    const a = document.createElement("a"); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = s.name;
+    const div = document.createElement("div"); div.appendChild(a); src.appendChild(div);
+  });
+})();

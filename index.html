@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI landscape map</title>
+<style>
+:root{--text:#1f1f1f;--text2:#666;--border:rgba(0,0,0,.1);--border-strong:rgba(0,0,0,.35);--bg:#fafaf8;--card:#fff;--neutral:rgba(0,0,0,.05);--violet-bg:#EEEDFE;--violet-tx:#3C3489;--aqua-bg:#E1F5EE;--aqua-tx:#085041;--accent:#2f6fd6;--sel:rgba(0,0,0,.08);--warn:#854F0B;--warn-bg:#FAEEDA}
+@media (prefers-color-scheme:dark){:root{--text:#ececec;--text2:#a0a0a0;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.4);--bg:#1a1a1a;--card:#232323;--neutral:rgba(255,255,255,.06);--violet-bg:#3C3489;--violet-tx:#EEEDFE;--aqua-bg:#085041;--aqua-tx:#E1F5EE;--accent:#6ea0f0;--sel:rgba(255,255,255,.12);--warn:#FAC775;--warn-bg:#633806}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}
+h3{font-size:16px;font-weight:500;margin:0}
+.meta{font-size:12px;color:var(--text2);margin:0 0 1.5rem}
+.lay{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}
+.lab{font-size:12px;color:var(--text2);line-height:1.3}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.ch{border:.5px solid var(--border);border-radius:8px;padding:8px 10px;cursor:pointer;font-size:13px;line-height:1.3;background:var(--neutral);transition:opacity .15s}
+.ch small{display:block;font-size:11px;color:var(--text2);margin-top:2px}
+.ch.core{background:var(--violet-bg);color:var(--violet-tx)}.ch.core small{color:var(--violet-tx)}
+.ch.cap{background:var(--aqua-bg);color:var(--aqua-tx)}.ch.cap small{color:var(--aqua-tx)}
+.ch.sel{outline:2px solid var(--accent);outline-offset:1px}
+.ch.rel{outline:1.5px dashed var(--border-strong);outline-offset:1px}
+.dim .ch:not(.sel):not(.rel){opacity:.35}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--text2);margin:4px 0 12px;flex-wrap:wrap}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+.panel{background:var(--card);border:.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem}
+button{font:inherit;font-size:12px;padding:4px 10px;border:.5px solid var(--border-strong);background:transparent;color:var(--text);border-radius:8px;cursor:pointer}
+button.on{background:var(--sel)}
+.pill{display:inline-block;font-size:12px;padding:3px 8px;border-radius:8px;background:var(--neutral);margin:0 6px 6px 0;cursor:pointer;border:.5px solid var(--border)}
+.conf{display:inline-block;font-size:11px;padding:2px 8px;border-radius:8px;margin-left:8px;background:var(--neutral);color:var(--text2)}
+.conf.reported{background:var(--warn-bg);color:var(--warn)}
+.sources{font-size:12px;color:var(--text2);margin-top:2rem}
+.sources a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<p class="meta" id="meta"></p>
+<div id="map"></div>
+<div class="legend">
+<span><span class="sw" style="background:var(--violet-bg)"></span>Agent core</span>
+<span><span class="sw" style="background:var(--aqua-bg)"></span>Capabilities and connections</span>
+<span><span class="sw" style="background:var(--neutral);border:.5px solid var(--border)"></span>Interfaces, triggers, runtime</span>
+</div>
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+<h3><span id="dt">Click any block</span><span id="dc"></span></h3>
+<div><button id="bx" class="on">Executive</button> <button id="bt">Technical</button></div>
+</div>
+<p id="db" style="font-size:14px;margin:10px 0">Start with the purple agent core. Then click a block above to see how it links to the rest.</p>
+<p id="dv" style="font-size:13px;color:var(--text2);margin:0 0 10px"></p>
+<div id="dl" style="font-size:12px;color:var(--text2)"></div>
+</div>
+<div class="sources" id="sources"></div>
+</main>
+<script src="data/agent-architecture.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
