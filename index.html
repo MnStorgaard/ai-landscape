@@ -41,6 +41,10 @@ button.on{background:var(--sel)}
 .dim .ch.missing:not(.sel):not(.rel){opacity:.2}
 .sources{font-size:12px;color:var(--text2);margin-top:2rem}
 .sources a{color:var(--accent)}
+.topnav{display:flex;gap:4px;flex-wrap:wrap;font-size:13px;margin:0 0 1.25rem;padding-bottom:8px;border-bottom:.5px solid var(--border)}
+.topnav a{color:var(--text2);text-decoration:none;padding:4px 10px;border-radius:8px}
+.topnav a.on{color:var(--text);background:var(--neutral);font-weight:500}
+.topnav .brand{font-weight:500;color:var(--text);margin-right:8px}
 </style>
 </head>
 <body>
@@ -48,7 +52,6 @@ button.on{background:var(--sel)}
 <h1 id="title"></h1>
 <p class="meta" id="meta"></p>
 <div id="terms"></div>
-<p class="meta"><a href="matrix.html" style="color:var(--accent)">Compare vendors in a table →</a></p>
 <div id="map"></div>
 <div class="legend">
 <span><span class="sw" style="background:var(--violet-bg)"></span>Agent core</span>
@@ -66,10 +69,12 @@ button.on{background:var(--sel)}
 <div class="sources" id="sources"></div>
 </main>
 <script src="data/catalog.js"></script>
+<script src="site.js"></script>
 <script src="data/agent-architecture.js"></script>
 <script src="data/terms.js"></script>
 <script src="model.js"></script>
 <script src="terms.js"></script>
 <script src="app.js"></script>
+<script>Site.nav("index.html");</script>
 </body>
 </html>

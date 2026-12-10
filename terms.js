@@ -71,5 +71,13 @@ window.Terms = (function () {
     return { el: wrap, mode: () => s.value };
   }
 
-  return { component, layer, picker, getMode };
+  // Catalog features and groups (data/catalog.js). mode "layman" = plain language, otherwise technical.
+  function feature(fid, mode) {
+    const f = (window.FEATURES || {})[fid]; if (!f) return { title: fid, sub: "" };
+    const t = mode === "layman" ? f.plain : f.technical;
+    return { title: t[0], sub: t[1], text: mode === "layman" ? f.plainDefinition : f.definition };
+  }
+  function group(g, mode) { return mode === "layman" ? g.plain : g.technical; }
+
+  return { component, layer, picker, getMode, feature, group };
 })();

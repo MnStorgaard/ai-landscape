@@ -3,66 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI landscape: concepts by vendor</title>
-<style>
-:root{--text:#1f1f1f;--text2:#666;--border:rgba(0,0,0,.1);--bg:#fafaf8;--card:#fff;--neutral:rgba(0,0,0,.05);--accent:#2f6fd6;--yes:#E1F5EE;--yes-tx:#085041;--part:#FAEEDA;--part-tx:#854F0B;--no:rgba(0,0,0,.04);--no-tx:#999}
-@media (prefers-color-scheme:dark){:root{--text:#ececec;--text2:#a0a0a0;--border:rgba(255,255,255,.1);--bg:#1a1a1a;--card:#232323;--neutral:rgba(255,255,255,.06);--accent:#6ea0f0;--yes:#085041;--yes-tx:#E1F5EE;--part:#633806;--part-tx:#FAC775;--no:rgba(255,255,255,.03);--no-tx:#777}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.4}
-main{max-width:1400px;margin:0 auto;padding:2rem 1rem 4rem}
-h1{font-size:22px;font-weight:500;margin:0 0 4px}
-.meta{font-size:12px;color:var(--text2);margin:0 0 .5rem}
-nav{font-size:13px;margin:0 0 1rem}nav a{color:var(--accent)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text2);margin:0 0 12px}
-.sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;border:.5px solid var(--border)}
-.wrap{overflow-x:auto;border:.5px solid var(--border);border-radius:12px;background:var(--card)}
-table{border-collapse:collapse;font-size:12px;min-width:100%}
-th,td{border-bottom:.5px solid var(--border);padding:6px 8px;vertical-align:top;text-align:left}
-thead th{position:sticky;top:0;background:var(--card);font-weight:500;font-size:13px;white-space:nowrap}
-th small,td small{display:block;font-size:11px;color:var(--text2);font-weight:400}
-.stick{position:sticky;left:0;background:var(--card);z-index:1;min-width:150px;border-right:.5px solid var(--border)}
-.concept{font-size:13px}
-tr.grp td{background:var(--neutral);font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;padding:4px 8px}
-td{min-width:110px}
-.nm{margin-bottom:3px}
-.badge{font-size:10px;padding:1px 6px;border-radius:6px;background:var(--neutral);color:var(--text2)}
-.st-yes{background:var(--yes);color:var(--yes-tx)}
-.st-partial{background:var(--part);color:var(--part-tx)}
-.st-no{background:var(--no);color:var(--no-tx)}
-.st-unknown{color:var(--text2)}
-.cf-synthesis .nm{font-style:italic}
-.cf-synthesis .badge{border:1px dashed currentColor;background:transparent}
-.cf-reported .badge{background:transparent;border:1px solid currentColor}
-.na{color:var(--text2);text-align:center}
-#empty{font-size:14px;padding:1rem;border:.5px dashed var(--border);border-radius:12px}
-.terms{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:0 0 10px}
-.terms select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:.5px solid var(--text2);background:var(--card);color:var(--text)}
-.terms-note{font-size:11px;color:var(--text2)}
-.sources{font-size:12px;color:var(--text2);margin-top:2rem}.sources a{color:var(--accent)}
-</style>
+<title>AI Landscape: compare features across vendors</title>
+<meta name="description" content="Compare AI features across 12 vendors: what each vendor calls a feature, the cheapest plan that has it, EU availability, source and date checked.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-<h1>Concepts by vendor</h1>
+<h1>Compare features across vendors</h1>
 <p class="meta" id="meta"></p>
-<nav><a href="index.html">← Back to the architecture map</a></nav>
 <div id="terms"></div>
+<div class="filters">
+<label>Feature group: <select id="grp"><option value="">All groups</option></select></label>
+<label><input type="checkbox" id="eu"> Dim what isn't available in the EU</label>
+</div>
 <div class="legend">
 <span><span class="sw" style="background:var(--yes)"></span>Has it</span>
 <span><span class="sw" style="background:var(--part)"></span>Partly / limited</span>
 <span><span class="sw" style="background:var(--no)"></span>Not offered</span>
 <span>– Not researched yet</span>
-<span><i>italic + "guess"</i> = own analysis, not checked against a source</span>
+<span>Badge: verified (vendor page) · reported (press) · <i>guess</i> (own analysis)</span>
+<span><span class="flag">not EU</span> not available in the EU</span>
+<span>Faded = not checked for 90+ days</span>
 </div>
-<p id="empty" hidden>The table is waiting for per-vendor data in <code>data/agent-architecture.js</code>. Once vendor names are stored per vendor, they show up here automatically.</p>
 <div class="wrap"><table id="tbl"></table></div>
+<p class="meta" id="disc" style="margin-top:1rem"></p>
 <div class="sources" id="sources"></div>
 </main>
 <script src="data/catalog.js"></script>
-<script src="data/agent-architecture.js"></script>
-<script src="data/terms.js"></script>
-<script src="model.js"></script>
 <script src="terms.js"></script>
+<script src="site.js"></script>
 <script src="matrix.js"></script>
 </body>
 </html>
