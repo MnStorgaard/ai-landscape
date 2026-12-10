@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Landscape: about this site</title>
+<meta name="description" content="What the AI Landscape site offers, how to use it, how the content is made with AI, and the sources it builds on.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>About this site</h1>
+<p class="lead">AI Landscape is an independent overview of what today's AI assistants can do, what the features are called, and which vendors offer them. It uses one shared vocabulary, so you can see that "Projects", "Notebooks" and "Spaces" are often the same idea with different names.</p>
+<p class="meta" id="stats"></p>
+
+<h2>What you can do here</h2>
+<div class="cards">
+<a class="card" href="index.html"><div class="t">Start here</div><h3>Map</h3><p>The building blocks of an AI assistant, how they connect, and what each vendor calls them. Good for understanding the big picture.</p></a>
+<a class="card" href="matrix.html"><div class="t">Side by side</div><h3>Compare</h3><p>Every feature against all 12 vendors: the vendor's own name, the cheapest plan that has it, and EU availability.</p></a>
+<a class="card" href="vendor.html"><div class="t">One vendor</div><h3>Vendors</h3><p>One vendor at a time: its products, its features with their names, and recent news.</p></a>
+<a class="card" href="updates.html"><div class="t">What's new</div><h3>Updates</h3><p>The weekly update log, and a dated timeline of launches, renames and retirements.</p></a>
+</div>
+
+<div class="prose">
+<h2>How to read it</h2>
+<ul>
+<li><b>Terms</b>: switch between technical terms, plain language, or one vendor's own names. The labels are drafts and still being reviewed.</li>
+<li><b>Confidence</b>: <i>verified</i> means checked on the vendor's own page (or the Jisc comparison). <i>Reported</i> means press or other secondary sources. <i>Guess</i> or <i>own analysis</i> means it is inferred, not confirmed.</li>
+<li><b>Dates</b>: every entry shows when it was last checked. Entries not checked for 90 days are shown faded.</li>
+<li><b>EU</b>: features flagged "not EU" or "EU later" are not (yet) available in the EU/EEA. A question mark means it has not been checked.</li>
+<li><b>A dash (–)</b> means not researched yet. It never means "no".</li>
+<li><b>Plans</b>: only the cheapest plan that includes a feature is shown, not every plan.</li>
+</ul>
+
+<h2>Made with AI: please read</h2>
+<p>All content on this site is researched, written and updated by AI (Claude, made by Anthropic), directed by one person. Each week an automatic run checks vendor release notes and news and updates the content without a human reviewing it first.</p>
+<ul>
+<li>It can be wrong, incomplete or out of date. Always check the linked source before you rely on anything.</li>
+<li>Vendors change names, plans and availability often. A feature can change the day after it was checked.</li>
+<li>Anthropic, the maker of Claude, is one of the vendors covered. The same rules and sources apply to every vendor.</li>
+<li>This is not advice on what to buy. It is not affiliated with or endorsed by any vendor. Product names and trademarks belong to their owners.</li>
+</ul>
+
+<h2>Credits and sources</h2>
+<p>The feature vocabulary follows the <a id="jisc" target="_blank" rel="noopener">Jisc National Centre for AI feature comparison</a> (snapshot 3 December 2026), which compares ChatGPT, Copilot, Claude, Gemini and Grok. Its concept names are used wherever possible. Credit for that framework goes to Jisc; extensions to more vendors and features are this site's own.</p>
+<p>Facts about each vendor come from the vendors' own documentation, help centres and release notes, and from press coverage. Every cell in Compare and on the vendor pages links to its own source.</p>
+<div id="srcs"></div>
+<h2>Feedback</h2>
+<p>A personal, non-commercial project. Spotted an error? Please open an issue on <a href="https://github.com/MnStorgaard/ai-landscape/issues" target="_blank" rel="noopener">GitHub</a>.</p>
+</div>
+</main>
+<script src="data/catalog.js"></script>
+<script src="site.js"></script>
+<script src="data/map.js"></script>
+<script>
+(function () {
+  Site.nav("about.html");
+  const O = window.OFFERINGS || [], c = { verified: 0, reported: 0, synthesis: 0 };
+  O.forEach(o => c[o.confidence]++);
+  document.getElementById("stats").textContent = (window.VENDORS || []).length + " vendors, " + (window.PRODUCTS || []).length +
+    " products, " + Object.keys(window.FEATURES || {}).length + " features, " + O.length + " checked entries (" +
+    c.verified + " verified, " + c.reported + " reported, " + c.synthesis + " own analysis). Last updated " + Site.lastUpdate() + ".";
+  const all = [].concat((window.MAP_META || {}).sources || [], (window.CATALOG_META || {}).sources || []);
+  const jisc = all.find(s => /jisc/i.test(s.url)); if (jisc) document.getElementById("jisc").href = jisc.url;
+  // Websites cited, by number of entries that link to them.
+  const n = {};
+  O.concat(window.CHANGES || []).forEach(o => { if (!o.source) return; try { const h = new URL(o.source).hostname.replace(/^www\./, ""); n[h] = (n[h] || 0) + 1; } catch (e) {} });
+  const box = document.getElementById("srcs");
+  Site.sources(box, all);
+  const top = Object.entries(n).sort((a, b) => b[1] - a[1]);
+  if (top.length) {
+    const p = Site.el("p", "meta", "Websites cited in the data (number of entries): " + top.map(([h, k]) => h + " (" + k + ")").join(", ") + ".");
+    p.style.marginTop = "10px"; box.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
