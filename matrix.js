@@ -81,7 +81,7 @@
       ids.forEach(id => {
         const r = body.insertRow(), lb = Terms.feature(id, m);
         const h = r.insertCell(); h.className = "stick concept"; h.title = lb.text || "";
-        if (C[mapId(id)]) { const a = Site.el("a", "", lb.title); a.href = "index.html#" + mapId(id); h.appendChild(a); }
+        if (C[mapId(id)]) { const a = Site.el("a", "", lb.title); a.href = "map.html#" + mapId(id); h.appendChild(a); }
         else h.textContent = lb.title;
         const s = document.createElement("small"); s.textContent = lb.sub; h.appendChild(s);
         if (id === focus) { r.className = "focus"; setTimeout(() => r.scrollIntoView({ block: "center" }), 0); }

@@ -3,41 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Landscape: how AI assistants work</title>
-<meta name="description" content="An interactive map of the features of today's AI assistants: what each type of feature does, how they connect, and what each of 12 vendors calls them.">
-<meta name="claude:search" content="An interactive map of the features of today's AI assistants, from the apps you talk to and what starts the work, to the engine inside, what it can find, make and do, and where it runs. Click a block to see what it does, how it connects and what each vendor calls it. Stories highlight common setups such as an always-on agent. A Terms dropdown switches between technical terms, plain language and each vendor's own names.">
+<title>AI Landscape: find your way through the AI jungle</title>
+<meta name="description" content="Every AI vendor ships new features every week, each with its own name. AI Landscape puts 12 vendors on one map, in one vocabulary, with sources and dates.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
 <div id="welcome"></div>
-<h1 id="title"></h1>
-<p class="lead">Today's AI assistants are built from the same kinds of building blocks, even when every vendor gives them a different name. Each block below is one type of feature. Rows run from what you see at the top to what runs underneath at the bottom.</p>
-<p class="meta" id="meta"></p>
-<div class="toolbar">
-<div id="terms"></div>
-<div class="paths" id="paths"><span>Follow a story:</span></div>
+<section class="hero">
+<h1>Find your way through the AI jungle.</h1>
+<p class="lead">Every AI vendor ships new features every week, each with its own name. AI Landscape puts them on one map, in one vocabulary, with a source and a date for every fact.</p>
+<div class="stats" id="stats"></div>
+<div class="cta"><a class="primary" href="map.html">Explore the map</a><a href="matrix.html">Compare vendors</a></div>
+</section>
+<h2>Pick where to start</h2>
+<div class="tiles">
+<a class="tile" href="map.html" style="--c:#7F77DD"><div class="t">Understand</div><h3>Map</h3><p>See how AI assistants work: every type of feature, how they connect, and what each vendor calls it. The best place to start.</p><span class="go">Open the map →</span></a>
+<a class="tile" href="matrix.html" style="--c:#1D9E75"><div class="t">Compare</div><h3>Compare</h3><p>Who has what, in one table. Spot gaps, the cheapest plan with a feature, and what isn't available in the EU yet.</p><span class="go">Compare vendors →</span></a>
+<a class="tile" href="vendor.html" style="--c:#D85A30"><div class="t">Go deep</div><h3>Vendors</h3><p>One vendor up close: its whole product family, its own names for every feature, and its recent news.</p><span class="go">Pick a vendor →</span></a>
+<a class="tile" href="updates.html" style="--c:#BA7517"><div class="t">Stay current</div><h3>Updates</h3><p>What changed this week: launches, renames and retirements, logged every Monday.</p><span class="go">See what's new →</span></a>
+<a class="tile" href="about.html" style="--c:#888780"><div class="t">Trust</div><h3>About</h3><p>How the content is made with AI, how to read the badges and dates, and the sources it builds on.</p><span class="go">Read about the site →</span></a>
 </div>
-<div class="mapwrap">
-<div>
-<div id="map"></div>
-<div class="legend">
-<span><span class="sw" style="background:var(--violet-bg)"></span>Core engine</span>
-<span><span class="sw" style="background:var(--aqua-bg)"></span>Capabilities</span>
-<span><span class="sw" style="background:var(--neutral)"></span>Interfaces, triggers, runtime</span>
-<span><span class="sw" style="background:transparent;border-style:dashed"></span>Dashed: vendor has no own name</span>
-</div>
-</div>
-<aside class="panel" id="panel" aria-live="polite"></aside>
-</div>
-<div class="sources" id="sources"></div>
+<div class="latest" id="latest"></div>
 </main>
 <script src="data/catalog.js"></script>
 <script src="site.js"></script>
-<script src="data/map.js"></script>
-<script src="data/terms.js"></script>
-<script src="model.js"></script>
-<script src="terms.js"></script>
-<script src="app.js"></script>
+<script>
+(function () {
+  // Old links to the map (index.html#<block>) still work: send them to the map page.
+  if (location.hash.length > 1) { location.replace("map.html" + location.hash); return; }
+  Site.nav("index.html");
+  Site.welcome(document.getElementById("welcome"));
+  const O = window.OFFERINGS || [];
+  const stats = [[(window.VENDORS || []).length, "vendors"], [(window.PRODUCTS || []).length, "products"],
+    [Object.keys(window.FEATURES || {}).length, "features"], [O.length, "checked facts, each with a source"]];
+  const box = document.getElementById("stats");
+  stats.forEach(([n, t]) => { const s = Site.el("span"); s.appendChild(Site.el("b", "", String(n))); s.appendChild(document.createTextNode(t)); box.appendChild(s); });
+  const s = Site.el("span", "", "Updated weekly, last " + Site.lastUpdate()); box.appendChild(s);
+  const run = (window.UPDATE_LOG || [])[0], latest = document.getElementById("latest");
+  if (!run) { latest.remove(); return; }
+  latest.appendChild(Site.el("div", "t", "Latest update · " + run.date));
+  const p = Site.el("div", "", run.summary + " "); const a = Site.el("a", "", "All updates →"); a.href = "updates.html"; p.appendChild(a);
+  latest.appendChild(p);
+})();
+</script>
 </body>
 </html>

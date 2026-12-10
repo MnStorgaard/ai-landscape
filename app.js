@@ -1,11 +1,10 @@
 // Renders the feature map from the data files. No build step, no server needed.
-// Deep links: index.html#<block id> opens a block, index.html#story-<id> opens a story.
+// Deep links: map.html#<block id> opens a block, map.html#story-<id> opens a story.
 (function () {
   const C = window.COMPONENTS, L = window.LAYERS, M = window.MAP_META, V = window.VENDORS;
   const G = window.FEATURE_GROUPS || [], PATHS = window.MAP_PATHS || [];
   const el = Site.el;
-  Site.nav("index.html");
-  Site.welcome(document.getElementById("welcome"));
+  Site.nav("map.html");
   const map = document.getElementById("map"), panel = document.getElementById("panel");
   let cur = null, path = null, booted = false;
   const picker = Terms.picker(true, () => { applyTerms(); redraw(); });

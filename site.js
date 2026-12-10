@@ -1,7 +1,7 @@
 // Shared helpers for all pages: header and footer, catalog lookups, sources list, first-visit welcome.
 window.Site = (function () {
   const V = window.VENDORS || [], P = window.PRODUCTS || [], O = window.OFFERINGS || [];
-  const PAGES = [["index.html", "Map"], ["matrix.html", "Compare"], ["vendor.html", "Vendors"], ["updates.html", "Updates"], ["about.html", "About"]];
+  const PAGES = [["index.html", "Home"], ["map.html", "Map"], ["matrix.html", "Compare"], ["vendor.html", "Vendors"], ["updates.html", "Updates"], ["about.html", "About"]];
   const STALE_DAYS = 90;
   const DISCLAIMER = "Independent overview, researched and written by AI (Claude) and updated automatically every week without human review. It can contain errors: check the linked source before relying on anything.";
 
@@ -31,7 +31,7 @@ window.Site = (function () {
     const box = el("div", "callout");
     box.appendChild(el("p", "", "New here? This site explains what today's AI assistants can do, what the features are called, and which of 12 vendors offer them."));
     const p = el("p", "");
-    p.appendChild(document.createTextNode("Start with this map, compare vendors in Compare, or read "));
+    p.appendChild(document.createTextNode("Start with the map, compare vendors in Compare, or read "));
     const a = el("a", "", "how to use the site"); a.href = "about.html"; p.appendChild(a);
     p.appendChild(document.createTextNode(". All content is AI generated: check the sources."));
     box.appendChild(p);

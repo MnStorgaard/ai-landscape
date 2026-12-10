@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Landscape: map of AI assistant features</title>
+<meta name="description" content="An interactive map of the features of today's AI assistants: what each type of feature does, how they connect, and what each of 12 vendors calls them.">
+<meta name="claude:search" content="An interactive map of the features of today's AI assistants, from the apps you talk to and what starts the work, to the engine inside, what it can find, make and do, and where it runs. Click a block to see what it does, how it connects and what each vendor calls it. Stories highlight common setups such as an always-on agent. A Terms dropdown switches between technical terms, plain language and each vendor's own names.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<p class="lead">Today's AI assistants are built from the same kinds of building blocks, even when every vendor gives them a different name. Each block below is one type of feature. Rows run from what you see at the top to what runs underneath at the bottom.</p>
+<p class="meta" id="meta"></p>
+<div class="toolbar">
+<div id="terms"></div>
+<div class="paths" id="paths"><span>Follow a story:</span></div>
+</div>
+<div class="mapwrap">
+<div>
+<div id="map"></div>
+<div class="legend">
+<span><span class="sw" style="background:var(--violet-bg)"></span>Core engine</span>
+<span><span class="sw" style="background:var(--aqua-bg)"></span>Capabilities</span>
+<span><span class="sw" style="background:var(--neutral)"></span>Interfaces, triggers, runtime</span>
+<span><span class="sw" style="background:transparent;border-style:dashed"></span>Dashed: vendor has no own name</span>
+</div>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+<div class="sources" id="sources"></div>
+</main>
+<script src="data/catalog.js"></script>
+<script src="site.js"></script>
+<script src="data/map.js"></script>
+<script src="data/terms.js"></script>
+<script src="model.js"></script>
+<script src="terms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

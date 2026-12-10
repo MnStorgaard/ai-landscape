@@ -4,7 +4,7 @@ Interactive overview of AI assistant features, the tech behind them, and what ea
 Live: https://mnstorgaard.github.io/ai-landscape/
 
 ## Open it
-Double-click `index.html`. It opens in your browser; no install needed.
+Double-click `index.html` (Home). It opens in your browser; no install needed.
 
 ## Edit content
 Vendors, products, features and offerings live in `data/catalog.js`. The map's layout lives in `data/map.js`.
