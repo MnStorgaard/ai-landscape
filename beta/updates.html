@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Landscape beta: updates</title>
+<meta name="description" content="Weekly update log of the AI Landscape overview, and a dated timeline of AI vendor launches, renames and retirements.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="beta.css">
+</head>
+<body>
+<main>
+<h1>Updates</h1>
+<p class="lead">Two different things. Left: <b>catalogue changes</b>, one entry per recorded update of this site's content. Right: <b>vendor announcements</b>, dated news from the vendors themselves. A vendor announcement is not a catalogue change until a run records it.</p>
+<p class="meta" id="runinfo"></p>
+<div class="cols">
+<div>
+<h2>Catalogue changes</h2>
+<div id="log"></div>
+</div>
+<div>
+<h2>Vendor announcements</h2>
+<div class="toolbar"><label>Vendor: <select id="vf"><option value="">All vendors</option></select></label></div>
+<div class="list" id="news"></div>
+</div>
+</div>
+</main>
+<script src="../data/catalog.js"></script>
+<script src="data-fixes.js"></script>
+<script src="../site.js"></script>
+<script src="beta.js"></script>
+<script src="../updates.js"></script>
+<script>
+(function () {
+  // Label each log entry honestly: the first entry is the initial build, not a scheduled run.
+  const log = window.UPDATE_LOG || [];
+  document.querySelectorAll("#log .run h3").forEach((h, i) => {
+    const r = log[i] || {}, initial = /^initial build/i.test(r.summary || "");
+    h.appendChild(Site.el("span", "conf " + (initial ? "synthesis" : "verified"), initial ? "Initial build, not a scheduled run" : "Recorded run"));
+  });
+  const runs = log.filter(r => !/^initial build/i.test(r.summary || "")).length;
+  document.getElementById("runinfo").textContent = runs ? runs + " scheduled run(s) recorded. Latest catalogue update " + Site.lastUpdate() + "."
+    : "No scheduled update run recorded yet. Weekly runs are planned for Monday mornings (Copenhagen time).";
+  Beta.guide("updates", [{ text: "Left shows what changed in this site's catalogue and when. Right shows what vendors announced. Use the vendor filter to follow one company." }]);
+})();
+</script>
+</body>
+</html>
