@@ -223,3 +223,51 @@ tr.focus td.stick{box-shadow:inset 3px 0 0 var(--accent)}
 .dlink{border:0;padding:0;font-weight:500;text-align:left;font-size:14px}.dlink:hover{background:none;text-decoration:underline}
 @media (max-width:600px){.dict-table{font-size:13px}.dict-table.stack thead{display:none}.dict-table.stack tr{display:grid;padding-block:8px;border-bottom:.5px solid var(--border)}.dict-table.stack td{display:flow-root;border:0;padding:3px 0 3px 7em}.dict-table.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--text2)}}
 .dict-panel,.dn{scroll-margin-top:64px}
+/* Quiz */
+.qz-main{max-width:820px}
+.qz-levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:1rem}
+.qz-level{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px 18px;border-radius:14px;background:var(--card);border:.5px solid var(--border);font-size:14px;color:var(--text2)}
+.qz-level b{font-size:18px;font-weight:600;color:var(--text)}
+.qz-level:hover{border-color:var(--accent);background:var(--card)}
+.qz-stars{color:var(--accent);letter-spacing:3px;font-size:12px}
+.qz-top{display:flex;justify-content:space-between;font-size:13px;color:var(--text2);margin:.5rem 0 6px}
+.qz-bar{height:6px;border-radius:3px;background:var(--neutral);overflow:hidden;margin-bottom:14px}
+.qz-bar div{height:100%;background:var(--accent);transition:width .3s}
+.qz-card{background:var(--card);border:.5px solid var(--border);border-radius:14px;padding:18px 20px}
+.qz-card h2{font-size:19px;font-weight:600;margin:4px 0 12px;line-height:1.3}
+.qz-kind{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text2)}
+.qz-quote{margin:0 0 14px;padding:8px 14px;border-left:3px solid var(--accent);background:var(--neutral);border-radius:0 8px 8px 0;font-size:15px}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qz-opts.long{grid-template-columns:1fr}
+.qz-opt{font-size:15px;padding:10px 14px;text-align:left;border-radius:10px;min-height:46px}
+.qz-opt:disabled{cursor:default;opacity:.6}
+.qz-block:disabled{cursor:default;opacity:.45}
+.qz-opt.right,.qz-block.right{background:var(--yes);color:var(--yes-tx);border-color:var(--yes-tx);opacity:1}
+.qz-opt.wrong,.qz-block.wrong{background:#FCEBEB;color:#A32D2D;border-color:#A32D2D;opacity:1}
+@media (prefers-color-scheme:dark){.qz-opt.wrong,.qz-block.wrong{background:#501313;color:#F7C1C1;border-color:#F7C1C1}}
+.qz-hint{font-size:14px;color:var(--text2);margin:-4px 0 12px}
+.qz-blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.qz-block{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:10px;background:var(--neutral);border:1px solid var(--border);min-height:58px}
+.qz-block b{font-weight:500;font-size:14px}
+.qz-block small{font-size:12px;color:inherit;opacity:.75}
+.qz-block.on{background:var(--violet-bg);color:var(--violet-tx);border-color:var(--violet-tx)}
+.qz-block.missed{opacity:1;border:2px dashed var(--yes-tx)}
+.qz-tray{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 4px;padding:10px 12px;border:1px dashed var(--border-strong);border-radius:10px;font-size:13px;min-height:44px}
+.qz-tray-l{color:var(--text2);margin-right:4px}
+.qz-empty{color:var(--text2);font-style:italic}
+.qz-chip{background:var(--violet-bg);color:var(--violet-tx);padding:3px 10px;border-radius:12px}
+.qz-plus{color:var(--text2);font-weight:600}
+.qz-next{margin-top:14px;font-size:15px;padding:8px 18px;border-radius:10px}
+.qz-next.primary,.qz-card>.qz-next{background:var(--accent);border-color:var(--accent);color:#fff}
+.qz-next:disabled{opacity:.4;cursor:default}
+.qz-why{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px;background:var(--neutral);border-left:4px solid var(--border-strong)}
+.qz-why.good{border-left-color:var(--yes-tx)}
+.qz-why.half{border-left-color:var(--warn)}
+.qz-why.bad{border-left-color:#A32D2D}
+.qz-meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:12px}
+.qz-meta .conf{margin-left:0}
+.qz-end{text-align:center}
+.qz-end .cta{justify-content:center}
+.qz-end .qz-next{margin-top:4px}
+.qz-big{font-size:48px;font-weight:600;margin:6px 0}
+@media (max-width:600px){.qz-opts{grid-template-columns:1fr}.qz-blocks{grid-template-columns:1fr 1fr}}
