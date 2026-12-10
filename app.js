@@ -20,7 +20,7 @@
       const ch = document.createElement("div");
       ch.className = "ch" + (c.kind === "base" ? "" : " " + c.kind);
       ch.dataset.id = id;
-      ch.onclick = () => show(id);
+      ch.onclick = () => (cur === id ? clear() : show(id));
       row.appendChild(ch);
     });
     lay.appendChild(lab); lay.appendChild(row); map.appendChild(lay);
@@ -42,6 +42,17 @@
       ch.classList.toggle("fb", !!t.fallback);
       ch.classList.toggle("missing", !!t.missing);
     });
+  }
+
+  // Second click on the selected block: back to the start state.
+  const startTitle = document.getElementById("dt").textContent, startBody = document.getElementById("db").textContent;
+  function clear() {
+    cur = null; map.classList.remove("dim");
+    document.querySelectorAll(".ch").forEach(c => c.classList.remove("sel", "rel"));
+    document.getElementById("dt").textContent = startTitle;
+    const dc = document.getElementById("dc"); dc.className = ""; dc.textContent = "";
+    document.getElementById("db").textContent = startBody;
+    document.getElementById("dv").textContent = ""; document.getElementById("dl").innerHTML = "";
   }
 
   function show(id) {
