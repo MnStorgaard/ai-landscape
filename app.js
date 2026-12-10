@@ -1,6 +1,6 @@
 // Renders the map from the data files. No build step, no server needed.
 (function () {
-  const C = window.COMPONENTS, L = window.LAYERS, M = window.MAP_META;
+  const C = window.COMPONENTS, L = window.LAYERS, M = window.MAP_META, V = window.VENDORS;
   const map = document.getElementById("map");
   let cur = null, mode = "exec";
 
@@ -35,13 +35,26 @@
     const dc = document.getElementById("dc");
     dc.className = "conf " + d.confidence; dc.textContent = d.confidence + " · " + d.asOf;
     document.getElementById("db").textContent = mode === "exec" ? d.exec : d.tech;
-    document.getElementById("dv").textContent = "Vendor names: " + d.vendors;
+    document.getElementById("dv").textContent = "Vendor names: " + vendorText(d);
     const dl = document.getElementById("dl"); dl.innerHTML = "";
     const h = document.createElement("div"); h.textContent = "Connects to:"; h.style.marginBottom = "6px"; dl.appendChild(h);
     d.links.forEach(r => {
       const p = document.createElement("span"); p.className = "pill";
       p.textContent = C[r].title; p.onclick = () => show(r); dl.appendChild(p);
     });
+  }
+
+  // Builds the vendor line from byVendor; falls back to the free-text field.
+  function vendorText(d) {
+    if (!d.byVendor || !V) return d.vendors;
+    const parts = V.filter(v => d.byVendor[v.id]).map(v => {
+      const e = d.byVendor[v.id];
+      let t = v.product + ": " + (e.status === "no" ? "not offered" : (e.name || e.note || "unnamed"));
+      if (e.status === "partial") t += " (partial)";
+      if (e.confidence !== d.confidence) t += " [" + e.confidence + "]";
+      return t;
+    });
+    return parts.length ? parts.join(" · ") : d.vendors;
   }
 
   const bx = document.getElementById("bx"), bt = document.getElementById("bt");
