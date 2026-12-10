@@ -1,0 +1,449 @@
+{
+ "vendor": "microsoft",
+ "offerings": [
+  {
+   "feature": "chat",
+   "product": "copilot",
+   "name": "Copilot app",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.microsoft.com/it-it/microsoft-365-copilot/learning/changes-microsoft-copilot-app",
+   "note": "Consumer Copilot and Microsoft 365 Copilot apps merged in 2026; personal and work accounts stay separate"
+  },
+  {
+   "feature": "msg",
+   "product": "m365-copilot",
+   "name": "@Copilot in Teams",
+   "status": "partial",
+   "match": "partial",
+   "minPlan": "team",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://news.microsoft.com/source/asia/features/introducing-the-new-copilot-with-home-code-and-autopilot/?lang=ja",
+   "note": "Copilot and Autopilot can be @mentioned in Teams and Outlook; no SMS gateway found"
+  },
+  {
+   "feature": "voice",
+   "product": "copilot",
+   "name": "Copilot Voice",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.microsoft.com/microsoft-365-copilot/frequently-asked-questions-about-voice-features-in-microsoft-365-copilot",
+   "note": "Kept from existing data; MAI-Voice models power speech (vendor model pages)"
+  },
+  {
+   "feature": "appr",
+   "product": "m365-copilot",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "premium",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+   "note": "Cowork asks before sensitive actions with a medium/high risk flag and preview; approve once or for similar actions"
+  },
+  {
+   "feature": "ask",
+   "product": "m365-copilot",
+   "name": "Cowork",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "premium",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+   "note": "Consumers need Microsoft 365 Premium or Pro; Copilot Tasks moved into Cowork; usage-based billing"
+  },
+  {
+   "feature": "sched",
+   "product": "m365-copilot",
+   "name": "Automations (Scheduled)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "premium",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+   "note": "Schedule described in plain language, managed under Automations > Scheduled"
+  },
+  {
+   "feature": "event",
+   "product": "m365-copilot",
+   "name": "Automations (triggers)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "team",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+   "note": "Fires on matching email or Teams message/@mention; Copilot Studio also offers triggers"
+  },
+  {
+   "feature": "pro",
+   "product": "autopilot",
+   "name": "Copilot Autopilot",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "team",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://news.microsoft.com/source/asia/features/introducing-the-new-copilot-with-home-code-and-autopilot/?lang=ja",
+   "note": "Always-on cloud teammate (formerly Scout) that watches channels and follows up; private preview/Frontier"
+  },
+  {
+   "feature": "model",
+   "product": "m365-copilot",
+   "name": "Auto",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+   "note": "Auto routes between GPT, Claude and Grok models plus in-house MAI models; frontier models usage-billed"
+  },
+  {
+   "feature": "loop",
+   "product": "m365-copilot",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+   "note": "Cowork plans and runs multistep tasks across apps with tool and skill calls"
+  },
+  {
+   "feature": "mem",
+   "product": "copilot",
+   "name": "Copilot Memory",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://www.microsoft.com/en-ca/microsoft-copilot/for-individuals/features",
+   "note": "Kept from existing data; not re-checked on a vendor page this round"
+  },
+  {
+   "feature": "pol",
+   "product": "m365-copilot",
+   "name": "Agent 365",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "team",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://news.microsoft.com/source/asia/features/introducing-the-new-copilot-with-home-code-and-autopilot/?lang=ja",
+   "note": "Admin policies, model restrictions and credit approval; Autopilot runs under permissions and auditing"
+  },
+  {
+   "feature": "res",
+   "product": "m365-copilot",
+   "name": "Researcher",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "premium",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.microsoft.com/en-US/Microsoft-Copilot/deep-research-in-microsoft-copilot",
+   "note": "Consumer Deep Research retired 18 Aug 2026; Researcher only for M365 Premium, not Personal/Family"
+  },
+  {
+   "feature": "brow",
+   "product": "m365-copilot",
+   "name": "Cowork (Edge browser tasks)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "premium",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+   "note": "Runs in your own Edge with your sign-ins; hands back control for logins; Edge Copilot Mode retired"
+  },
+  {
+   "feature": "cu",
+   "product": "copilot-studio",
+   "name": "Computer use",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "team",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use-standalone",
+   "note": "Agent tool for UI automation in Copilot Studio; Cowork itself documents no computer use"
+  },
+  {
+   "feature": "code",
+   "product": "m365-copilot",
+   "name": "Code",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "team",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://news.microsoft.com/source/asia/features/introducing-the-new-copilot-with-home-code-and-autopilot/?lang=ja",
+   "note": "Builds apps and dashboards in a sandbox; Managed Runtime in preview; Frontier first, M365 Premium preview later"
+  },
+  {
+   "feature": "skill",
+   "product": "m365-copilot",
+   "name": "Skills",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "premium",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+   "note": "Built-in skills plus up to 50 custom SKILL.md files in OneDrive; plugins bundle skills"
+  },
+  {
+   "feature": "mcp",
+   "product": "m365-copilot",
+   "name": "Copilot connectors / plugins",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "team",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+   "note": "Cowork FAQ names connectors and plugins but not MCP; MCP tools are offered in Copilot Studio (reported)"
+  },
+  {
+   "feature": "apps",
+   "product": "copilot",
+   "name": "Connectors",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.microsoft.com/en-us/Microsoft-Copilot/connecting-microsoft-copilot-to-other-services",
+   "note": "Personal accounts can link services such as Outlook and Gmail"
+  },
+  {
+   "feature": "cloud",
+   "product": "autopilot",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "team",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://news.microsoft.com/source/asia/features/introducing-the-new-copilot-with-home-code-and-autopilot/?lang=ja",
+   "note": "Autopilot has its own identity, memory and computer in the cloud"
+  },
+  {
+   "feature": "local",
+   "product": "m365-copilot",
+   "name": "Cowork (local Edge browser)",
+   "status": "partial",
+   "match": "partial",
+   "minPlan": "premium",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+   "note": "Cowork cannot read local files; only browser tasks run on your device. Corrects prior 'yes'"
+  },
+  {
+   "feature": "projects",
+   "product": "m365-copilot",
+   "name": "Notebooks",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.microsoft.com/en-us/microsoft-365-copilot/use-researcher-in-microsoft-365-copilot-notebooks",
+   "note": null
+  },
+  {
+   "feature": "custom",
+   "product": "copilot-studio",
+   "name": "Agents (Copilot Studio)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "team",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/agent-tools",
+   "note": "Configured agents with instructions, knowledge and tools, shareable in the tenant"
+  },
+  {
+   "feature": "search",
+   "product": "copilot",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://support.microsoft.com/it-it/microsoft-365-copilot/learning/changes-microsoft-copilot-app",
+   "note": "Answers grounded in Bing web results with citations"
+  },
+  {
+   "feature": "files",
+   "product": "copilot",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.microsoft.com/it-it/microsoft-365-copilot/learning/changes-microsoft-copilot-app",
+   "note": "Free users can upload files within limits; files move to OneDrive"
+  },
+  {
+   "feature": "img",
+   "product": "copilot",
+   "name": "Image creation",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.microsoft.com/it-it/microsoft-365-copilot/learning/changes-microsoft-copilot-app",
+   "note": "In-house MAI-Image models (e.g. MAI-Image-2.5-Pro) per microsoft.ai"
+  },
+  {
+   "feature": "video",
+   "product": "copilot",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": "No 2026 video generation in the Copilot app confirmed"
+  },
+  {
+   "feature": "canvas",
+   "product": "m365-copilot",
+   "name": "Pages; Office in Copilot",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://news.microsoft.com/source/asia/features/introducing-the-new-copilot-with-home-code-and-autopilot/?lang=ja",
+   "note": "Word, Excel and PowerPoint editing inside Copilot with co-editing; GA at Ignite (reported)"
+  },
+  {
+   "feature": "codeagent",
+   "product": "github-copilot",
+   "name": "Copilot cloud agent",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://github.blog/changelog/2026-04-03-copilot-cloud-agent-signs-its-commits/",
+   "note": "Formerly called Copilot coding agent"
+  }
+ ],
+ "products": [
+  {
+   "id": "copilot",
+   "name": "Copilot",
+   "type": "assistant",
+   "status": "active",
+   "url": "https://copilot.microsoft.com",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Merged with the Microsoft 365 Copilot app in 2026; migrate by 31 Dec 2026"
+  },
+  {
+   "id": "m365-copilot",
+   "name": "Microsoft 365 Copilot",
+   "type": "enterprise",
+   "status": "active",
+   "url": "https://www.microsoft.com/en-us/microsoft-365/copilot",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Home (Chat + Cowork), Code, Autopilot since Sept 2026"
+  },
+  {
+   "id": "github-copilot",
+   "name": "GitHub Copilot",
+   "type": "coding",
+   "status": "active",
+   "url": "https://github.com/features/copilot",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": null
+  },
+  {
+   "id": "autopilot",
+   "name": "Copilot Autopilot",
+   "type": "agent",
+   "status": "active",
+   "url": "https://news.microsoft.com/source/asia/features/introducing-the-new-copilot-with-home-code-and-autopilot/?lang=ja",
+   "formerNames": [
+    "Scout"
+   ],
+   "confidence": "verified",
+   "note": "Private preview / Frontier as of late 2026"
+  },
+  {
+   "id": "copilot-studio",
+   "name": "Copilot Studio",
+   "type": "enterprise",
+   "status": "active",
+   "url": "https://learn.microsoft.com/microsoft-copilot-studio/computer-use",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Agent builder with computer use and triggers"
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-04-02",
+   "text": "Microsoft AI announced three new in-house MAI models in Foundry",
+   "source": "https://microsoft.ai/news/today-were-announcing-3-new-world-class-mai-models-available-in-foundry/"
+  },
+  {
+   "date": "2026-04-03",
+   "text": "GitHub changelog refers to the coding agent as Copilot cloud agent",
+   "source": "https://github.blog/changelog/2026-04-03-copilot-cloud-agent-signs-its-commits/"
+  },
+  {
+   "date": "2026-05-13",
+   "text": "Edge retired Copilot Mode and folded its AI features into the browser",
+   "source": "https://blogs.windows.com/msedgedev/2026/05/13/new-updates-to-edge-across-desktop-and-mobile/"
+  },
+  {
+   "date": "2026-06-16",
+   "text": "Copilot Cowork became generally available",
+   "source": "https://microsoft.com/en-us/microsoft-365/blog/2026/06/16/copilot-cowork-is-now-generally-available"
+  },
+  {
+   "date": "2026-08-18",
+   "text": "Deep Research, Podcasts and group chat retired from the consumer Copilot app; Copilot Tasks moved to Cowork",
+   "source": "https://support.microsoft.com/it-it/microsoft-365-copilot/learning/changes-microsoft-copilot-app"
+  },
+  {
+   "date": "2026-09-25",
+   "text": "New Copilot launched with Home, Code and Autopilot (Scout renamed Autopilot); usage-based billing for agents",
+   "source": "https://news.microsoft.com/source/asia/features/introducing-the-new-copilot-with-home-code-and-autopilot/?lang=ja"
+  },
+  {
+   "date": "2026-11-18",
+   "text": "Ignite 2026: Office apps inside Copilot reported generally available",
+   "source": "https://siliconangle.com/2026/11/18/at-ignite-2026-microsoft-reinvents-copilot-as-the-autonomous-engine-of-enterprise-work/"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Copilot removed from Samsung and LG TVs",
+   "source": "https://support.microsoft.com/it-it/microsoft-365-copilot/learning/changes-microsoft-copilot-app"
+  }
+ ]
+}

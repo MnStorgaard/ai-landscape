@@ -1,0 +1,461 @@
+{
+ "vendor": "anthropic",
+ "offerings": [
+  {
+   "feature": "chat",
+   "product": "claude",
+   "name": "Claude",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://claude.com/blog/cowork-is-now-claude?open_in_browser=1",
+   "note": "Chat and Cowork merged into one Claude on web, desktop and mobile (Sep 2026)"
+  },
+  {
+   "feature": "msg",
+   "product": "claude",
+   "name": "Claude Tag in Slack",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "team",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/changelog",
+   "note": "Tag Claude in Slack channels to hand off work (GA Dec 2026); no SMS gateway found"
+  },
+  {
+   "feature": "voice",
+   "product": "claude",
+   "name": "Voice mode",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://claude.com/changelog/voice-mode-models-tools-languages",
+   "note": "Jul 2026 beta update brought Opus/Sonnet, tools and more languages"
+  },
+  {
+   "feature": "appr",
+   "product": "claude",
+   "name": "Always ask",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/blog/cowork-is-now-claude?open_in_browser=1",
+   "note": "Claude asks before acting by default; Duet shows plan before sending, paying, signing or deleting"
+  },
+  {
+   "feature": "ask",
+   "product": "claude",
+   "name": "Claude",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/blog/cowork-is-now-claude?open_in_browser=1",
+   "note": "Cowork-style tasks inside chat; keeps working after laptop closes; Free and Team follow later"
+  },
+  {
+   "feature": "sched",
+   "product": "claude",
+   "name": "Scheduled tasks",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/blog/cowork-is-now-claude?open_in_browser=1",
+   "note": null
+  },
+  {
+   "feature": "event",
+   "product": "claude-code",
+   "name": "Routines",
+   "status": "partial",
+   "match": "partial",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://code.claude.com/docs/en/routines",
+   "note": "Claude Code routines can fire from API or GitHub; no general event triggers in claude.ai found"
+  },
+  {
+   "feature": "pro",
+   "product": "claude-duet",
+   "name": "Claude Duet",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "no",
+   "confidence": "verified",
+   "source": "https://claude.com/blog/claude-duet",
+   "note": "US-only research preview via waitlist (Oct 2026); checks connected apps every few hours"
+  },
+  {
+   "feature": "model",
+   "product": "claude",
+   "name": "Claude Fable 5.1 / Opus 5.5",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://techcrunch.com/2026/09/22/anthropic-releases-opus-5-5-with-lower-prices-and-fable-level-performance/",
+   "note": "Fable 5.1 (Sep 1) is top tier; Opus 5.5 (Sep 22) is cheaper at similar level"
+  },
+  {
+   "feature": "loop",
+   "product": "claude",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": "Agent loop shared by Claude, Claude Code and Managed Agents"
+  },
+  {
+   "feature": "mem",
+   "product": "claude",
+   "name": "Memory",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/blog/claude-duet",
+   "note": "Duet reuses Claude memory, skills and connected apps"
+  },
+  {
+   "feature": "pol",
+   "product": "claude",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "team",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/changelog",
+   "note": "Security Center, IP allowlists, inference hooks, mobile access controls, Purview label blocking (Dec 2026)"
+  },
+  {
+   "feature": "res",
+   "product": "claude",
+   "name": "Research",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": "Not re-checked this round (fetch limit)"
+  },
+  {
+   "feature": "brow",
+   "product": "claude-in-chrome",
+   "name": "Claude in Chrome",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/changelog/claude-in-chrome-generally-available",
+   "note": "GA for all paid plans Aug 2026; Duet also has its own cloud browser"
+  },
+  {
+   "feature": "cu",
+   "product": "claude",
+   "name": "Computer use",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": "Desktop app can operate apps; not re-checked this round"
+  },
+  {
+   "feature": "code",
+   "product": "claude",
+   "name": "Code execution; Claude Code",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": null
+  },
+  {
+   "feature": "skill",
+   "product": "claude",
+   "name": "Skills",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/blog/cowork-is-now-claude?open_in_browser=1",
+   "note": "Skills available from any conversation and carried into Duet"
+  },
+  {
+   "feature": "mcp",
+   "product": "claude",
+   "name": "Connectors",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/changelog",
+   "note": "MCP connectors and plugins; M365 connector write tools default to Always ask"
+  },
+  {
+   "feature": "apps",
+   "product": "claude",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": null
+  },
+  {
+   "feature": "cloud",
+   "product": "claude-duet",
+   "name": "Claude Duet",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "no",
+   "confidence": "verified",
+   "source": "https://claude.com/blog/claude-duet",
+   "note": "Duet runs on a VM with its own browser; Managed Agents offer hosted runtimes on the platform"
+  },
+  {
+   "feature": "local",
+   "product": "claude",
+   "name": "Claude desktop app",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": "Desktop app works in granted folders; not re-checked this round"
+  },
+  {
+   "feature": "projects",
+   "product": "claude",
+   "name": "Projects",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/blog/cowork-is-now-claude?open_in_browser=1",
+   "note": null
+  },
+  {
+   "feature": "custom",
+   "product": "claude",
+   "name": "Projects / Skills",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": "No GPT-style custom assistant gallery in claude.ai; Managed Agents exist on the API"
+  },
+  {
+   "feature": "search",
+   "product": "claude",
+   "name": "Web search",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": null
+  },
+  {
+   "feature": "files",
+   "product": "claude",
+   "name": "File uploads",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": null
+  },
+  {
+   "feature": "img",
+   "product": "claude",
+   "name": null,
+   "status": "no",
+   "match": "closest",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://techcrunch.com/2026/04/17/anthropic-launches-claude-design-a-new-product-for-creating-quick-visuals/",
+   "note": "No image model; Claude Design builds visuals and prototypes instead"
+  },
+  {
+   "feature": "video",
+   "product": "claude",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": null
+  },
+  {
+   "feature": "canvas",
+   "product": "claude",
+   "name": "Artifacts",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/blog/cowork-is-now-claude?open_in_browser=1",
+   "note": "Claude Docs and Slides added in beta on paid plans (Sep 2026)"
+  },
+  {
+   "feature": "codeagent",
+   "product": "claude-code",
+   "name": "Claude Code",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://claude.com/changelog",
+   "note": "Terminal, IDE, desktop and web; routines for unattended runs"
+  }
+ ],
+ "products": [
+  {
+   "id": "claude",
+   "name": "Claude",
+   "type": "assistant",
+   "status": "active",
+   "url": "https://claude.com/pricing",
+   "formerNames": [
+    "Claude Cowork"
+   ],
+   "confidence": "verified",
+   "note": "Cowork merged into Claude Sep 2026; Claude Design and Claude Science moved in Dec 2026"
+  },
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "type": "coding",
+   "status": "active",
+   "url": "https://code.claude.com/docs/en/routines",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": null
+  },
+  {
+   "id": "claude-in-chrome",
+   "name": "Claude in Chrome",
+   "type": "browser",
+   "status": "active",
+   "url": "https://claude.com/claude-for-chrome",
+   "formerNames": [
+    "Claude for Chrome"
+   ],
+   "confidence": "verified",
+   "note": null
+  },
+  {
+   "id": "claude-platform",
+   "name": "Claude Platform",
+   "type": "api",
+   "status": "active",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": null
+  },
+  {
+   "id": "claude-duet",
+   "name": "Claude Duet",
+   "type": "agent",
+   "status": "active",
+   "url": "https://claude.com/blog/claude-duet",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Research preview since 21 Oct 2026; standalone iOS/Android app plus claude.ai"
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-04-17",
+   "text": "Claude Design launched for quick visuals and prototypes",
+   "source": "https://techcrunch.com/2026/04/17/anthropic-launches-claude-design-a-new-product-for-creating-quick-visuals/"
+  },
+  {
+   "date": "2026-07-23",
+   "text": "Voice mode upgraded to larger models with tools and more languages",
+   "source": "https://claude.com/changelog/voice-mode-models-tools-languages"
+  },
+  {
+   "date": "2026-08-26",
+   "text": "Claude in Chrome became generally available on paid plans",
+   "source": "https://claude.com/changelog/claude-in-chrome-generally-available"
+  },
+  {
+   "date": "2026-09-01",
+   "text": "Claude Fable 5.1 and Mythos 5.1 released",
+   "source": "https://claude.com/changelog/claude-fable-5-1-and-mythos-5-1"
+  },
+  {
+   "date": "2026-09-16",
+   "text": "Cowork and chat merged into a single Claude; Docs and Slides in beta",
+   "source": "https://claude.com/blog/cowork-is-now-claude?open_in_browser=1"
+  },
+  {
+   "date": "2026-09-22",
+   "text": "Claude Opus 5.5 released at lower prices",
+   "source": "https://techcrunch.com/2026/09/22/anthropic-releases-opus-5-5-with-lower-prices-and-fable-level-performance/"
+  },
+  {
+   "date": "2026-10-21",
+   "text": "Claude Duet proactive agent opened as US research preview by waitlist",
+   "source": "https://claude.com/blog/claude-duet"
+  },
+  {
+   "date": "2026-11-02",
+   "text": "Max 20x plan renamed Ultra (reported)",
+   "source": "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Claude Design moved into Claude; standalone site closes 14 Dec",
+   "source": "https://claude.com/changelog"
+  },
+  {
+   "date": "2026-12-08",
+   "text": "Claude Tag in Slack generally available for Team and Enterprise",
+   "source": "https://claude.com/changelog"
+  }
+ ]
+}

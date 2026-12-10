@@ -1,0 +1,431 @@
+{
+ "vendor": "mistral",
+ "offerings": [
+  {
+   "feature": "chat",
+   "product": "le-chat",
+   "name": "Vibe",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/vibe",
+   "note": "Web, iOS/Android, and Vibe Desktop (macOS/Windows, Nov 2026); history tied to account"
+  },
+  {
+   "feature": "msg",
+   "product": "vibe-code",
+   "name": "Vibe Code Web for Slack",
+   "status": "partial",
+   "match": "partial",
+   "minPlan": null,
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/vibe/code/web/slack-integration",
+   "note": "Mention the app in a Slack thread to start a cloud coding session; coding only, progressive rollout"
+  },
+  {
+   "feature": "voice",
+   "product": "le-chat",
+   "name": "Voice mode",
+   "status": "partial",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/vibe/work/web/voice-mode",
+   "note": "Dictation into prompts; realtime speech pipeline exists only as Voice Agents API (Oct 2026)"
+  },
+  {
+   "feature": "appr",
+   "product": "le-chat",
+   "name": "Safety and approvals",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/vibe",
+   "note": "Work proposes a plan and asks before sensitive actions; Code has always/never/ask permissions"
+  },
+  {
+   "feature": "ask",
+   "product": "le-chat",
+   "name": "Work mode",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://mistral.ai/news/vibe-agent/",
+   "note": "Delegated multi-step tasks with visible steps; Code sessions keep running when your machine is off"
+  },
+  {
+   "feature": "sched",
+   "product": "le-chat",
+   "name": "Scheduled tasks",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://mistral.ai/pricing",
+   "note": "Once, daily, weekly, monthly or yearly; Free up to 5, paid unlimited under fair use"
+  },
+  {
+   "feature": "event",
+   "product": "mistral-api",
+   "name": "Webhooks and triggers",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": null,
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience",
+   "note": "Studio feature (Nov 2026) reacting to tool events; not documented inside Vibe Work"
+  },
+  {
+   "feature": "pro",
+   "product": "le-chat",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://docs.mistral.ai/llms/vibe/llms-full.txt",
+   "note": "No self-initiated background agent documented; scheduled tasks are the closest"
+  },
+  {
+   "feature": "model",
+   "product": "mistral-api",
+   "name": "Mistral Large 4",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience",
+   "note": "Large 4 public preview Oct 2026; Medium 3.5 and other in-house models also used"
+  },
+  {
+   "feature": "loop",
+   "product": "le-chat",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": "yes",
+   "confidence": "synthesis",
+   "source": "https://mistral.ai/news/vibe-agent/",
+   "note": "Plan, approve, then step-by-step tool calls shown and expandable"
+  },
+  {
+   "feature": "mem",
+   "product": "le-chat",
+   "name": "Knowledge Base",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/vibe/work/knowledge",
+   "note": "Replaced Memories in Sept 2026; saves preferences and context, admins can disable"
+  },
+  {
+   "feature": "pol",
+   "product": "le-chat",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": null,
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/llms/vibe/llms-full.txt",
+   "note": "Approval policies, admin config, opt-out of training; Enterprise self-host/on-prem"
+  },
+  {
+   "feature": "res",
+   "product": "le-chat",
+   "name": "Deep Research",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://mistral.ai/pricing",
+   "note": "Now a skill in Work; runs as a background task; fewer reports on Free"
+  },
+  {
+   "feature": "brow",
+   "product": "le-chat",
+   "name": "Built-in browser",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": null,
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/llms/vibe/llms-full.txt",
+   "note": "Vibe Desktop has a built-in browser pane; no evidence it clicks or fills pages for you"
+  },
+  {
+   "feature": "cu",
+   "product": "le-chat",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://docs.mistral.ai/llms/vibe/llms-full.txt",
+   "note": "No GUI/computer-use agent documented"
+  },
+  {
+   "feature": "code",
+   "product": "le-chat",
+   "name": "Code Interpreter",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/llms/vibe/llms-full.txt",
+   "note": "Native Code Interpreter in Work for paid users; legacy one rate-limited by plan"
+  },
+  {
+   "feature": "skill",
+   "product": "le-chat",
+   "name": "Skills",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://mistral.ai/news/vibe-agent/",
+   "note": "Preset or custom skills on open standards, invoked with @; replaced legacy Agents"
+  },
+  {
+   "feature": "mcp",
+   "product": "le-chat",
+   "name": "MCP Connectors",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors",
+   "note": "Custom MCP connectors (beta); CLI also supports MCP servers"
+  },
+  {
+   "feature": "apps",
+   "product": "le-chat",
+   "name": "Connectors",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://mistral.ai/pricing",
+   "note": "100+ connectors incl. Google Workspace, Outlook, SharePoint, Slack, GitHub, Notion"
+  },
+  {
+   "feature": "cloud",
+   "product": "vibe-code",
+   "name": "Sandbox environment",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/vibe/code/web/sandbox-environment",
+   "note": "Isolated cloud sandbox per Vibe Code Web session; no general Work VM documented"
+  },
+  {
+   "feature": "local",
+   "product": "vibe-code",
+   "name": "Vibe CLI",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/llms/vibe/llms-full.txt",
+   "note": "CLI and Desktop local sessions work on local clones; CLI can run offline with local models"
+  },
+  {
+   "feature": "projects",
+   "product": "le-chat",
+   "name": "Projects",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://mistral.ai/pricing",
+   "note": "Free 2 projects, Pro/Team 100"
+  },
+  {
+   "feature": "custom",
+   "product": "le-chat",
+   "name": "Agents",
+   "status": "partial",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/llms/vibe/llms-full.txt",
+   "note": "Legacy Chat Agents on all plans, being replaced by Skills in the unified Vibe"
+  },
+  {
+   "feature": "search",
+   "product": "le-chat",
+   "name": "Web search",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/vibe/work/web/web-search-open-url",
+   "note": null
+  },
+  {
+   "feature": "files",
+   "product": "le-chat",
+   "name": "Files and Canvas",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/vibe/work/web/files-and-canvas",
+   "note": "Documents, spreadsheets, images, code; Libraries up to 15GB on Pro"
+  },
+  {
+   "feature": "img",
+   "product": "le-chat",
+   "name": "Image generation",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/vibe/work/web/image-generation",
+   "note": "Third-party image model; edit via follow-up; daily limits by plan"
+  },
+  {
+   "feature": "video",
+   "product": "le-chat",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://docs.mistral.ai/llms/vibe/llms-full.txt",
+   "note": "No video generation documented"
+  },
+  {
+   "feature": "canvas",
+   "product": "le-chat",
+   "name": "Canvas",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://docs.mistral.ai/vibe/work/web/files-and-canvas",
+   "note": "Also Vibe Slides (Dec 2026) and spreadsheets"
+  },
+  {
+   "feature": "codeagent",
+   "product": "vibe-code",
+   "name": "Vibe Code",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://mistral.ai/news/vibe-agent/",
+   "note": "CLI, VS Code extension, web and Desktop; parallel cloud sessions, PRs; limited on Free"
+  }
+ ],
+ "products": [
+  {
+   "id": "le-chat",
+   "name": "Vibe",
+   "type": "assistant",
+   "status": "active",
+   "url": "https://chat.mistral.ai",
+   "formerNames": [
+    "Le Chat"
+   ],
+   "confidence": "verified",
+   "note": "Renamed 28 May 2026 (not Dec 2026); unified Work, Code and Chat modes"
+  },
+  {
+   "id": "vibe-code",
+   "name": "Vibe Code",
+   "type": "coding",
+   "status": "active",
+   "url": "https://docs.mistral.ai/vibe/code",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Code mode of Vibe: CLI, VS Code extension, Code Web, Desktop"
+  },
+  {
+   "id": "mistral-api",
+   "name": "Mistral Studio",
+   "type": "api",
+   "status": "active",
+   "url": "https://docs.mistral.ai/studio-api/overview",
+   "formerNames": [
+    "La Plateforme"
+   ],
+   "confidence": "reported",
+   "note": "API now branded Studio in docs; former name from memory, not re-checked"
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-05-28",
+   "text": "Le Chat renamed Vibe; Work mode and Code mode launched under one licence",
+   "source": "https://mistral.ai/news/vibe-agent/"
+  },
+  {
+   "date": "2026-09-14",
+   "text": "Chat and Work merged into one Vibe experience; Memories became Knowledge Base, Agents give way to Skills",
+   "source": "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience"
+  },
+  {
+   "date": "2026-10-01",
+   "text": "Enterprise migration to unified Vibe starts with a six-month window",
+   "source": "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience"
+  },
+  {
+   "date": "2026-10-06",
+   "text": "Mistral Large 4 enters public preview",
+   "source": "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience"
+  },
+  {
+   "date": "2026-10-20",
+   "text": "Voice Agents managed realtime voice pipeline and Voxtral 3 models released for API/Studio",
+   "source": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voice-agents-release"
+  },
+  {
+   "date": "2026-11-05",
+   "text": "Studio adds webhooks and triggers, Managed Agents and a natural-language workflow builder",
+   "source": "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience"
+  },
+  {
+   "date": "2026-11-17",
+   "text": "Vibe Desktop app combines Work and Code for macOS and Windows",
+   "source": "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience"
+  },
+  {
+   "date": "2026-12-03",
+   "text": "Vibe Slides for generating and editing PowerPoint decks in Work",
+   "source": "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience"
+  }
+ ]
+}

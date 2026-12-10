@@ -1,0 +1,468 @@
+{
+ "vendor": "apple",
+ "offerings": [
+  {
+   "feature": "chat",
+   "product": "apple-intelligence",
+   "name": "Siri app",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "verified",
+   "source": "https://www.apple.com/newsroom/2026/06/due-to-dma-siri-ai-delayed-in-eu-for-ios-27-and-ipados-27/",
+   "note": "Standalone Siri AI app (iOS 27); delayed on EU iPhone/iPad, available on Mac in EU"
+  },
+  {
+   "feature": "msg",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "No Slack/Teams/SMS bot; Siri works inside Apple Messages only"
+  },
+  {
+   "feature": "voice",
+   "product": "apple-intelligence",
+   "name": "Siri",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Siri voice front end; new Siri AI delayed on EU iPhones, classic Siri still there"
+  },
+  {
+   "feature": "appr",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.apple.com/newsroom/2026/06/due-to-dma-siri-ai-delayed-in-eu-for-ios-27-and-ipados-27/",
+   "note": "Apple stresses user visibility/control over agent actions; no named approval queue found"
+  },
+  {
+   "feature": "ask",
+   "product": "apple-intelligence",
+   "name": "Siri AI",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Multi-step actions across apps on device; not a durable cloud job"
+  },
+  {
+   "feature": "sched",
+   "product": "apple-intelligence",
+   "name": "Shortcuts",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://techcrunch.com/2026/06/08/apple-will-let-you-build-workflows-using-ai-in-its-new-shortcuts-app",
+   "note": "iOS 27 Shortcuts lets you build workflows in plain language; time-based automations"
+  },
+  {
+   "feature": "event",
+   "product": "apple-intelligence",
+   "name": "Shortcuts automations",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://techcrunch.com/2026/06/08/apple-will-let-you-build-workflows-using-ai-in-its-new-shortcuts-app",
+   "note": "Shortcuts personal automations fire on device events; not webhooks"
+  },
+  {
+   "feature": "pro",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://itechify.com/2026/11/15/agentic-siri-apple-report-2027/",
+   "note": "More agentic Siri reportedly planned for 2027"
+  },
+  {
+   "feature": "model",
+   "product": "apple-intelligence",
+   "name": "Apple Foundation Models",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Own on-device and Private Cloud Compute models plus a custom Google Gemini model"
+  },
+  {
+   "feature": "loop",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": null
+  },
+  {
+   "feature": "mem",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/ios-27-2-siri-ai-memory-languages-excluded-apps-eu",
+   "note": "Siri AI got memory in iOS 27.2 (Oct 2026); builds on personal context from mail, messages, photos"
+  },
+  {
+   "feature": "pol",
+   "product": "apple-intelligence",
+   "name": "Private Cloud Compute",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Three tiers: on-device, Private Cloud Compute, Google Cloud; stateless processing claimed"
+  },
+  {
+   "feature": "res",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Web answers yes; no multi-step deep research product found"
+  },
+  {
+   "feature": "brow",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "No browser agent in Safari found"
+  },
+  {
+   "feature": "cu",
+   "product": "apple-intelligence",
+   "name": "App Intents",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Acts inside apps via app actions and on-screen awareness, not screenshot GUI control"
+  },
+  {
+   "feature": "code",
+   "product": "xcode",
+   "name": "Xcode",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding",
+   "note": "IDE builds and runs code locally; no sandboxed interpreter in Siri"
+  },
+  {
+   "feature": "code",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": null
+  },
+  {
+   "feature": "skill",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": null
+  },
+  {
+   "feature": "mcp",
+   "product": "xcode",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding",
+   "note": "Xcode 26.3 agentic coding exposes Xcode tools to agents (MCP reported)"
+  },
+  {
+   "feature": "mcp",
+   "product": "apple-intelligence",
+   "name": "App Intents",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.apple.com/newsroom/2026/06/apple-aids-app-development-with-new-intelligence-frameworks-and-advanced-tools/",
+   "note": "Apps expose actions to Siri via App Intents; no user-added MCP servers"
+  },
+  {
+   "feature": "apps",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Reads personal data in Apple apps and acts in third-party apps"
+  },
+  {
+   "feature": "cloud",
+   "product": "apple-intelligence",
+   "name": "Private Cloud Compute",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Server inference only; no per-user agent VM"
+  },
+  {
+   "feature": "local",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Simple requests run fully on-device"
+  },
+  {
+   "feature": "projects",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": null
+  },
+  {
+   "feature": "custom",
+   "product": "apple-intelligence",
+   "name": "Extensions",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "iOS 27 Extensions let users pick a third-party assistant (e.g. Claude, ChatGPT) as default"
+  },
+  {
+   "feature": "search",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Siri AI can go to the web for current info"
+  },
+  {
+   "feature": "files",
+   "product": "apple-intelligence",
+   "name": "Visual Intelligence",
+   "status": "partial",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "On-screen awareness, Writing Tools, summaries; expanded Visual Intelligence delayed on EU iPhone"
+  },
+  {
+   "feature": "img",
+   "product": "apple-intelligence",
+   "name": "Image Playground",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Photorealistic generation added in 27; Apple Intelligence in Danish since Nov 2025"
+  },
+  {
+   "feature": "video",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": null
+  },
+  {
+   "feature": "canvas",
+   "product": "apple-intelligence",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27",
+   "note": "Writing Tools edit inline; no side canvas"
+  },
+  {
+   "feature": "codeagent",
+   "product": "xcode",
+   "name": "agentic coding",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding",
+   "note": "Xcode 26.3 added Claude Agent and Codex; Xcode 27 adds Gemini"
+  },
+  {
+   "feature": "model",
+   "product": "foundation-models",
+   "name": "Foundation Models framework",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://www.apple.com/newsroom/2026/06/apple-aids-app-development-with-new-intelligence-frameworks-and-advanced-tools/",
+   "note": "On-device model API for developers; cloud access for small apps reported"
+  }
+ ],
+ "products": [
+  {
+   "id": "apple-intelligence",
+   "name": "Apple Intelligence",
+   "type": "assistant",
+   "status": "active",
+   "url": "https://www.apple.com/apple-intelligence/",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Includes Siri AI (iOS/macOS 27, Gemini-based); EU iPhone/iPad delayed, Mac available"
+  },
+  {
+   "id": "xcode",
+   "name": "Xcode",
+   "type": "coding",
+   "status": "active",
+   "url": "https://developer.apple.com/xcode/",
+   "formerNames": [],
+   "confidence": "reported",
+   "note": "Agentic coding with third-party agents (Claude Agent, Codex, Gemini)"
+  },
+  {
+   "id": "foundation-models",
+   "name": "Foundation Models framework",
+   "type": "api",
+   "status": "active",
+   "url": "https://www.apple.com/newsroom/2026/06/apple-aids-app-development-with-new-intelligence-frameworks-and-advanced-tools/",
+   "formerNames": [],
+   "confidence": "reported",
+   "note": "Developer API to Apple models; no agent, browser or enterprise product found"
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-02",
+   "text": "Xcode 26.3 adds agentic coding with third-party agents",
+   "source": "https://apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding"
+  },
+  {
+   "date": "2026-06-08",
+   "text": "WWDC26: Siri AI unveiled, rebuilt on a custom Gemini model, with standalone app",
+   "source": "https://thenextweb.com/news/apple-wwdc-2026-siri-ai-gemini-ios-27"
+  },
+  {
+   "date": "2026-06-09",
+   "text": "Apple says Siri AI will not ship on EU iPhones/iPads with iOS 27 due to DMA",
+   "source": "https://www.apple.com/newsroom/2026/06/due-to-dma-siri-ai-delayed-in-eu-for-ios-27-and-ipados-27/"
+  },
+  {
+   "date": "2026-06-10",
+   "text": "Xcode 27 adds Gemini to its agentic coding tools",
+   "source": "https://9to5mac.com/2026/06/10/xcode-27-expands-agentic-coding-toolset-with-gemini-integration/"
+  },
+  {
+   "date": "2026-06-08",
+   "text": "Shortcuts gets natural-language workflow building in iOS 27",
+   "source": "https://techcrunch.com/2026/06/08/apple-will-let-you-build-workflows-using-ai-in-its-new-shortcuts-app"
+  },
+  {
+   "date": "2026-09-14",
+   "text": "Siri AI ships in beta behind a waitlist, English first",
+   "source": "https://cellcog.ai/blog/what-is-siri-ai/"
+  },
+  {
+   "date": "2026-09",
+   "text": "Siri AI shows up for EU users on macOS 27.2 beta",
+   "source": "https://www.macg.co/intelligence-artificielle/2026/09/siri-ai-apparait-en-francais-et-en-union-europeenne-sur-macos-272-beta-1-311091"
+  },
+  {
+   "date": "2026-10-27",
+   "text": "iOS 27.2 adds Siri AI memory and five more languages",
+   "source": "https://techcrunch.com/2026/10/27/apple-rolls-out-ios-27-2-with-new-siri-ai-languages-and-security-fixes/"
+  },
+  {
+   "date": "2026-11-04",
+   "text": "Apple reportedly testing its AI in China with Alibaba Qwen",
+   "source": "https://es.euronews.com/2026/11/04/apple-inicia-en-china-prueba-de-su-ia-con-el-asistente-qwen-de-alibaba"
+  }
+ ]
+}

@@ -1,0 +1,446 @@
+{
+ "vendor": "meta",
+ "offerings": [
+  {
+   "feature": "chat",
+   "product": "muse",
+   "name": "Muse app",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+   "note": "iOS, Android and muse.ai; EU launch 7 Dec 2026 for adults"
+  },
+  {
+   "feature": "chat",
+   "product": "meta-ai",
+   "name": "Meta AI app",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+   "note": "Meta AI app and meta.ai, also inside WhatsApp, Instagram, Facebook, Messenger"
+  },
+  {
+   "feature": "msg",
+   "product": "muse",
+   "name": "Muse in WhatsApp",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+   "note": "Same Muse reachable in WhatsApp; no Slack/Teams/SMS found"
+  },
+  {
+   "feature": "voice",
+   "product": "meta-ai",
+   "name": "Voice",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+   "note": "Interruptible voice chat and Live AI camera mode"
+  },
+  {
+   "feature": "voice",
+   "product": "muse",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://www.tomsguide.com/ai/metas-muse-can-now-handle-your-phone-call-chores-for-you-heres-how-it-works",
+   "note": "Press reports voice/video chat and phone calls on your behalf"
+  },
+  {
+   "feature": "appr",
+   "product": "muse",
+   "name": "Sentinel",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/09/introducing-muse",
+   "note": "Asks before sensitive actions; Sentinel agent gates internet actions; audit trail of actions"
+  },
+  {
+   "feature": "ask",
+   "product": "muse",
+   "name": "Muse",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+   "note": "Keeps working after the app closes and returns when it needs approval"
+  },
+  {
+   "feature": "sched",
+   "product": "muse",
+   "name": "Scheduled tasks and reminders",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://www.meta.com/help/superintelligence/1484325780075655/",
+   "note": "One-time or recurring tasks; also location-based reminders"
+  },
+  {
+   "feature": "event",
+   "product": "muse",
+   "name": null,
+   "status": "partial",
+   "match": "closest",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://ppc.land/metas-muse-gains-self-updating-tools-that-track-prices-and-instagram-saves/",
+   "note": "Location reminders and self-updating trackers; no webhook triggers documented"
+  },
+  {
+   "feature": "pro",
+   "product": "muse",
+   "name": "Muse",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/09/introducing-muse",
+   "note": "Offers suggestions unprompted and pursues long-term goals"
+  },
+  {
+   "feature": "model",
+   "product": "meta-ai",
+   "name": "Muse Spark",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+   "note": "Muse Wonder models (Oct 2026) reported for agentic work"
+  },
+  {
+   "feature": "loop",
+   "product": "muse",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://about.fb.com/news/2026/09/introducing-muse",
+   "note": null
+  },
+  {
+   "feature": "mem",
+   "product": "muse",
+   "name": "Memory",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+   "note": "Remember/forget on request; each Muse keeps its own memory"
+  },
+  {
+   "feature": "pol",
+   "product": "muse",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/09/introducing-muse",
+   "note": "Per-connector access levels, Secure VM, Sentinel gate, training opt-out"
+  },
+  {
+   "feature": "res",
+   "product": "meta-ai",
+   "name": null,
+   "status": "partial",
+   "match": "closest",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+   "note": "Parallel subagents for complex questions; no named deep research feature found"
+  },
+  {
+   "feature": "brow",
+   "product": "muse",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/09/introducing-muse",
+   "note": "Own browser in Muse Secure VM; fills forms and navigates sites"
+  },
+  {
+   "feature": "cu",
+   "product": "muse",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://www.testingcatalog.com/muse-superapp-from-meta-and-ava-model-with-computer-use/",
+   "note": "Reports of a computer-use model; not confirmed as a product feature"
+  },
+  {
+   "feature": "code",
+   "product": "muse-code",
+   "name": "Muse Code",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://dev.meta.ai/resources/blog/muse-code-new-plans-and-features",
+   "note": "Local CLI coding agent; no hosted interpreter in Muse confirmed"
+  },
+  {
+   "feature": "skill",
+   "product": "muse",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": null
+  },
+  {
+   "feature": "mcp",
+   "product": "muse",
+   "name": "Connectors",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+   "note": "User-chosen connectors with access levels; MCP not named"
+  },
+  {
+   "feature": "apps",
+   "product": "muse",
+   "name": "Connectors",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+   "note": "Instagram, email, calendar, local brands and retailers; Link by Stripe checkout"
+  },
+  {
+   "feature": "cloud",
+   "product": "muse",
+   "name": "Muse Secure VM",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/09/introducing-muse",
+   "note": "Dedicated VM with browser; Muse Confidential VM with user-held key announced"
+  },
+  {
+   "feature": "local",
+   "product": "muse",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": "Mac/iPad apps reported, no local file bridge documented"
+  },
+  {
+   "feature": "projects",
+   "product": "muse",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": null
+  },
+  {
+   "feature": "custom",
+   "product": "meta-ai",
+   "name": "AI Studio",
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": null,
+   "note": "Custom AIs existed in 2024-25; 2026 status not checked"
+  },
+  {
+   "feature": "search",
+   "product": "meta-ai",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+   "note": "Pulls web and public-post context into answers"
+  },
+  {
+   "feature": "files",
+   "product": "meta-ai",
+   "name": null,
+   "status": "partial",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+   "note": "Photo and chart understanding confirmed; document upload not confirmed"
+  },
+  {
+   "feature": "img",
+   "product": "meta-ai",
+   "name": "Muse Image",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/07/introducing-muse-image-meta-ai/",
+   "note": "Free with higher limits on paid plans; also in WhatsApp and Instagram"
+  },
+  {
+   "feature": "video",
+   "product": "meta-ai",
+   "name": "Muse Video",
+   "status": "partial",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/",
+   "note": "Previewed Jul 2026; was in development, wide release not confirmed"
+  },
+  {
+   "feature": "canvas",
+   "product": "muse",
+   "name": "Spaces",
+   "status": "yes",
+   "match": "closest",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+   "note": "Muse builds and maintains custom tools like trackers and planners"
+  },
+  {
+   "feature": "codeagent",
+   "product": "muse-code",
+   "name": "Muse Code",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://dev.meta.ai/resources/blog/muse-code-new-plans-and-features",
+   "note": "Out of beta Aug 2026; parallel subagent workflows; subscriptions or API billing"
+  }
+ ],
+ "products": [
+  {
+   "id": "meta-ai",
+   "name": "Meta AI",
+   "type": "assistant",
+   "status": "active",
+   "url": "https://meta.ai",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Runs on Muse Spark since Apr 2026"
+  },
+  {
+   "id": "muse",
+   "name": "Muse",
+   "type": "agent",
+   "status": "active",
+   "url": "https://about.fb.com/news/2026/09/introducing-muse",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "US Sept 2026, UK late Nov, EU 7 Dec 2026; Muse Charm device"
+  },
+  {
+   "id": "muse-code",
+   "name": "Muse Code",
+   "type": "coding",
+   "status": "active",
+   "url": "https://dev.meta.ai/resources/blog/muse-code-new-plans-and-features",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "CLI coding agent using Meta Model API accounts"
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-04-08",
+   "text": "Muse Spark model launched and Meta AI app upgraded",
+   "source": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/"
+  },
+  {
+   "date": "2026-07-07",
+   "text": "Muse Image launched in Meta AI; Muse Video previewed",
+   "source": "https://about.fb.com/news/2026/07/introducing-muse-image-meta-ai/"
+  },
+  {
+   "date": "2026-08-31",
+   "text": "Muse Code coding agent left beta with paid plans",
+   "source": "https://dev.meta.ai/resources/blog/muse-code-new-plans-and-features"
+  },
+  {
+   "date": "2026-09-08",
+   "text": "Muse personal agent launched in the US",
+   "source": "https://axios.com/2026/09/08/meta-debuts-muse-personal-ai-agent"
+  },
+  {
+   "date": "2026-09-23",
+   "text": "Muse Charm pocket device for Muse unveiled",
+   "source": "https://axios.com/2026/09/23/meta-muse-ai-hardware-handheld-glasses"
+  },
+  {
+   "date": "2026-10-13",
+   "text": "Muse Wonder and Wonder Full agentic models announced",
+   "source": "https://www.itechpost.com/articles/237547/20261013/meta-muse-wonder-wonder-full-ai-models-push-meta-superintelligence-labs-forward.htm"
+  },
+  {
+   "date": "2026-12-07",
+   "text": "Muse launched across the EU",
+   "source": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+  }
+ ]
+}

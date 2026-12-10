@@ -1,0 +1,467 @@
+{
+ "vendor": "openai",
+ "offerings": [
+  {
+   "feature": "chat",
+   "product": "chatgpt",
+   "name": "ChatGPT",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Web, mobile and a combined desktop app (Chat, Work, Codex) since Jul 2026; Linux desktop in preview"
+  },
+  {
+   "feature": "msg",
+   "product": "dots",
+   "name": "dots (Slack, Teams, SMS, iMessage/RCS)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "premium",
+   "eu": "no",
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "dots can text you via iMessage/RCS (US beta, Oct 2026); ChatGPT also on WhatsApp, restored in EEA Jul 2026"
+  },
+  {
+   "feature": "voice",
+   "product": "chatgpt",
+   "name": "ChatGPT Voice (GPT-Live)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "GPT-Live-1.1 speech model; Free gets mini variant; Advanced/Standard voice retire 11 Dec 2026"
+  },
+  {
+   "feature": "appr",
+   "product": "chatgpt",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Work asks before consequential actions on signed-in sites; Health defaults to allowing only low-risk actions"
+  },
+  {
+   "feature": "ask",
+   "product": "chatgpt",
+   "name": "ChatGPT Work",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Agent for longer multi-app tasks, launched Jul 2026; not on Free or Go"
+  },
+  {
+   "feature": "sched",
+   "product": "chatgpt",
+   "name": "Scheduled tasks",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Scheduled page with monitoring; Free limited to 3 active tasks; absorbed Pulse briefings"
+  },
+  {
+   "feature": "event",
+   "product": "chatgpt",
+   "name": "Scheduled tasks (app triggers)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Webhook triggers for Gmail, Slack, GitHub (Aug 2026); MCP events start automations (Sep 2026)"
+  },
+  {
+   "feature": "pro",
+   "product": "dots",
+   "name": "dots",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "premium",
+   "eu": "no",
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Always-on agents on GPT-6 Astra; Pro and Business Premium; Pro excluded EEA, CH, UK at launch"
+  },
+  {
+   "feature": "model",
+   "product": "chatgpt",
+   "name": "GPT-6.2 Astra / Sol",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+   "note": "GPT-6.2 Astra and Sol released Nov 2026; GPT-6 reached Free and Go in Oct 2026"
+  },
+  {
+   "feature": "loop",
+   "product": "chatgpt",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": "Plan-act-observe loop underlies Work, Codex and dots"
+  },
+  {
+   "feature": "mem",
+   "product": "chatgpt",
+   "name": "Memory",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Auto-updating memory, project-only memory option; bigger capacity on Plus/Pro"
+  },
+  {
+   "feature": "pol",
+   "product": "chatgpt",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Lockdown Mode, per-app computer-use prompts, plugin permissions, admin controls for dots"
+  },
+  {
+   "feature": "res",
+   "product": "chatgpt",
+   "name": "Deep research",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Legacy mode removed Mar 2026; current version restricted under Lockdown Mode"
+  },
+  {
+   "feature": "brow",
+   "product": "chatgpt",
+   "name": "ChatGPT Work browser / browser extension",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Work browser can sign in to sites (Aug 2026); extension for Chrome, Edge, Brave, Opera, Vivaldi; Atlas retired"
+  },
+  {
+   "feature": "cu",
+   "product": "chatgpt",
+   "name": "Computer Use",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "no",
+   "confidence": "verified",
+   "source": "https://learn.chatgpt.com/docs/computer-use.md",
+   "note": "Local on macOS and Windows via desktop app with per-app prompts; Windows version excluded EEA, UK, CH"
+  },
+  {
+   "feature": "code",
+   "product": "chatgpt",
+   "name": "Data analysis; Codex",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": null
+  },
+  {
+   "feature": "skill",
+   "product": "chatgpt",
+   "name": "Skills (in Plugins)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Plugins bundle skills, apps and templates; Record & Replay in Codex saves demos as skills"
+  },
+  {
+   "feature": "mcp",
+   "product": "chatgpt",
+   "name": "Plugins (formerly Apps / Connectors)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Plugin Directory replaced App Directory Jul 2026; plugins include MCP server configs"
+  },
+  {
+   "feature": "apps",
+   "product": "chatgpt",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Plugins plus Library/Space access to Drive, Box, Dropbox, SharePoint files"
+  },
+  {
+   "feature": "cloud",
+   "product": "dots",
+   "name": "dots cloud computer",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "premium",
+   "eu": "no",
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Each dot has its own cloud computer; Codex Cloud adds isolated coding workspaces"
+  },
+  {
+   "feature": "local",
+   "product": "chatgpt",
+   "name": "ChatGPT Work (desktop app)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Desktop app runs Work/Codex tasks and local computer use; Computer History optional on macOS"
+  },
+  {
+   "feature": "projects",
+   "product": "chatgpt",
+   "name": "Projects",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Project-only memory option; shared projects; voice works in projects"
+  },
+  {
+   "feature": "custom",
+   "product": "chatgpt",
+   "name": "GPTs",
+   "status": "partial",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Custom GPTs announced for retirement Sep 2026, migrating to plugins; timing varies by plan"
+  },
+  {
+   "feature": "search",
+   "product": "chatgpt",
+   "name": "Search",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": null
+  },
+  {
+   "feature": "files",
+   "product": "chatgpt",
+   "name": "File uploads / Library",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Large pastes become attachments; audio uploads on paid plans; Space replaces Library for some plans"
+  },
+  {
+   "feature": "img",
+   "product": "chatgpt",
+   "name": "ChatGPT Images",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Images 2.6 (Nov 2026) adds GIFs and saved references; Images 2.0 on all plans"
+  },
+  {
+   "feature": "video",
+   "product": "chatgpt",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app",
+   "note": "Sora app shut down Mar 2026; reports of a planned ChatGPT video feature, not seen launched"
+  },
+  {
+   "feature": "canvas",
+   "product": "chatgpt",
+   "name": "Pages / Sites",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "Canvas dropped with GPT-5.5 (May 2026); Pages (Space) and Sites are the nearest editable surfaces"
+  },
+  {
+   "feature": "codeagent",
+   "product": "codex",
+   "name": "Codex",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "note": "App, CLI, IDE and Codex Cloud; Codex Remote GA on all ChatGPT plans"
+  }
+ ],
+ "products": [
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT",
+   "type": "assistant",
+   "status": "active",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Desktop app since Jul 2026 combines Chat, Work and Codex"
+  },
+  {
+   "id": "codex",
+   "name": "Codex",
+   "type": "coding",
+   "status": "active",
+   "url": "https://help.openai.com/en/articles/11369540-codex",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": null
+  },
+  {
+   "id": "dots",
+   "name": "dots",
+   "type": "agent",
+   "status": "active",
+   "url": "https://openai.com/index/introducing-dots/",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Launched 29 Sep 2026 for Pro and Business Premium"
+  },
+  {
+   "id": "openai-api",
+   "name": "OpenAI API",
+   "type": "api",
+   "status": "active",
+   "url": "https://developers.openai.com/",
+   "formerNames": [],
+   "confidence": "synthesis",
+   "note": null
+  },
+  {
+   "id": "atlas",
+   "name": "ChatGPT Atlas",
+   "type": "browser",
+   "status": "retired",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Stopped working 9 Aug 2026"
+  },
+  {
+   "id": "sora",
+   "name": "Sora",
+   "type": "media",
+   "status": "retired",
+   "url": "https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app",
+   "formerNames": [],
+   "confidence": "reported",
+   "note": "Standalone video app discontinued Mar 2026"
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-03-24",
+   "text": "OpenAI announced it is shutting down the Sora video app",
+   "source": "https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app"
+  },
+  {
+   "date": "2026-05-28",
+   "text": "Canvas stopped being available with GPT-5.5 models in ChatGPT",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "date": "2026-06-17",
+   "text": "Pulse sunset; daily briefings move to scheduled tasks",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "date": "2026-07-09",
+   "text": "ChatGPT Work launched; new desktop app; Plugin Directory replaces App Directory",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "date": "2026-07-09",
+   "text": "Atlas browser retirement announced, effective 9 Aug 2026",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "date": "2026-09-11",
+   "text": "Custom GPTs scheduled for retirement with migration to plugins",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "date": "2026-09-29",
+   "text": "dots launched; ChatGPT Space replaces Library; Codex Cloud introduced",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "date": "2026-10-07",
+   "text": "GPT-6 and Intelligent UI arrive in ChatGPT, Free and Go a day later",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "date": "2026-11-10",
+   "text": "Advanced and Standard Voice set to retire on 11 Dec 2026 in favour of GPT-Live",
+   "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "date": "2026-11-17",
+   "text": "GPT-6.2 Astra and Sol released",
+   "source": "https://9to5google.com/2026/11/17/openai-releases-gpt-6-2-astra-and-sol/"
+  }
+ ]
+}

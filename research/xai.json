@@ -1,0 +1,439 @@
+{
+ "vendor": "xai",
+ "offerings": [
+  {
+   "feature": "chat",
+   "product": "grok",
+   "name": "Grok",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok/overview",
+   "note": "Web, iOS and Android with synced chats; free tier with weekly paid pools"
+  },
+  {
+   "feature": "msg",
+   "product": "grok-bot",
+   "name": "Slack, Microsoft Teams, X",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok-bot",
+   "note": "Bots work in Slack threads, Teams (Team Bots), meetings and via @bot on X; no SMS found"
+  },
+  {
+   "feature": "voice",
+   "product": "grok",
+   "name": "Voice",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok/overview",
+   "note": "Grok Voice 3.0 model released Oct 2026; free tier has limited voice"
+  },
+  {
+   "feature": "appr",
+   "product": "grok-bot",
+   "name": "Approval cards (Auto Review)",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok-bot/approvals-security-and-privacy",
+   "note": "Allow once/always/deny, Ask-first rules; background cards expire in 30 min; no built-in audit log"
+  },
+  {
+   "feature": "ask",
+   "product": "grok-bot",
+   "name": "Grok Bot",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://grok.com/news/introducing-grok-bot",
+   "note": "Jobs keep running on the Bot's cloud computer after you leave"
+  },
+  {
+   "feature": "sched",
+   "product": "grok",
+   "name": "Automations",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://grok.com/news/grok-automations",
+   "note": "Scheduled automations for all users; Grok Bot has scheduled routines too"
+  },
+  {
+   "feature": "event",
+   "product": "grok-bot",
+   "name": "Routine triggers",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok-bot/skills-routines-and-automations.md",
+   "note": "Slack channel, GitHub, Gmail and webhook triggers; Grok Automations email triggers need SuperGrok"
+  },
+  {
+   "feature": "pro",
+   "product": "grok-bot",
+   "name": "Initiative (check-ins)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok-bot/initiative",
+   "note": "Primary Bot periodically reviews apps, memory and routines; turning check-ins off needs support"
+  },
+  {
+   "feature": "model",
+   "product": "grok",
+   "name": "Grok 4.5 / 4.7",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://grok.com/news",
+   "note": "Grok 4.5 shipped to apps Jul 2026 (vendor); 4.7 seen in Microsoft's model list. Bot may use third-party models"
+  },
+  {
+   "feature": "loop",
+   "product": "grok-bot",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://docs.grok.com/grok-bot",
+   "note": null
+  },
+  {
+   "feature": "mem",
+   "product": "grok",
+   "name": "Memory",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://docs.grok.com/grok-bot",
+   "note": "Grok Bot memory verified on docs; Grok app memory from 2025 reports, not re-checked"
+  },
+  {
+   "feature": "pol",
+   "product": "grok-bot",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok-bot/approvals-security-and-privacy",
+   "note": "Per-tool connector permissions, Vault secrets, local-execution policy, team admin caps"
+  },
+  {
+   "feature": "res",
+   "product": "grok",
+   "name": null,
+   "status": "unknown",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://docs.grok.com/grok/faq",
+   "note": "DeepSearch existed in 2025 but current vendor docs do not list it; prior data said no"
+  },
+  {
+   "feature": "brow",
+   "product": "grok-bot",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok-bot/computer-and-apps",
+   "note": "Browser on the shared cloud computer; logins via Vault; hands over for SSO/CAPTCHA"
+  },
+  {
+   "feature": "cu",
+   "product": "grok-bot",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok-bot/computer-and-apps",
+   "note": "Each Bot has its own screen; one computer-use task at a time; watchable preview"
+  },
+  {
+   "feature": "code",
+   "product": "grok-build",
+   "name": "Grok Build",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://grok.com/news/grok-build-cli",
+   "note": "Grok Bot also has a terminal on its cloud computer"
+  },
+  {
+   "feature": "skill",
+   "product": "grok",
+   "name": "Skills",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://grok.com/news",
+   "note": "Skills in web, iOS and Android since May 2026; Grok Bot skills shareable with a team"
+  },
+  {
+   "feature": "mcp",
+   "product": "grok",
+   "name": "Connectors (Bring Your Own MCP)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://grok.com/news/grok-connectors",
+   "note": "Custom remote MCP servers; Grok Bot also supports MCP"
+  },
+  {
+   "feature": "apps",
+   "product": "grok",
+   "name": "Connectors",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://grok.com/news/grok-connectors",
+   "note": "SharePoint, Outlook, OneDrive, Google Workspace, Notion, GitHub, Linear"
+  },
+  {
+   "feature": "cloud",
+   "product": "grok-bot",
+   "name": "Cloud computer",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok-bot/computer-and-apps",
+   "note": "Persistent computer with browser, terminal and files shared by all of a user's Bots"
+  },
+  {
+   "feature": "local",
+   "product": "grok-bot",
+   "name": "Execution on this computer",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok-bot/faq",
+   "note": "Desktop app runs commands locally only with approval; can route web traffic via your machine"
+  },
+  {
+   "feature": "projects",
+   "product": "grok",
+   "name": "Projects",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok/faq",
+   "note": "FAQ notes some hosts lack Projects; details not documented"
+  },
+  {
+   "feature": "custom",
+   "product": "grok-bot",
+   "name": "Team Bots",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "team",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://grok.com/news",
+   "note": "Shared Bots with their own files, apps and skills"
+  },
+  {
+   "feature": "search",
+   "product": "grok",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": null,
+   "note": "Searches web and X with citations per long-standing reports"
+  },
+  {
+   "feature": "files",
+   "product": "grok",
+   "name": "File uploads",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok/faq",
+   "note": "Docs, images, code, audio, video; 150 MB per file"
+  },
+  {
+   "feature": "img",
+   "product": "grok",
+   "name": "Imagine",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://grok.com/news",
+   "note": "Imagine Image 2.0 (Aug 2026); output watermarked"
+  },
+  {
+   "feature": "video",
+   "product": "grok",
+   "name": "Imagine Video",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://grok.com/news",
+   "note": "Imagine Video 1.5 with references, up to 1080p (Jul 2026)"
+  },
+  {
+   "feature": "canvas",
+   "product": "grok",
+   "name": "Build Mode",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "premium",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://docs.grok.com/grok/faq",
+   "note": "Replaced Grok Studio; makes shareable sites/apps; early beta for SuperGrok Heavy"
+  },
+  {
+   "feature": "codeagent",
+   "product": "grok-build",
+   "name": "Grok Build",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://grok.com/news",
+   "note": "CLI plus former Cursor app (renamed Nov 2026); subagents, plugins, MCP"
+  }
+ ],
+ "products": [
+  {
+   "id": "grok",
+   "name": "Grok",
+   "type": "assistant",
+   "status": "active",
+   "url": "https://grok.com",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Plans being folded into The X Subscription (Oct 2026)"
+  },
+  {
+   "id": "grok-build",
+   "name": "Grok Build",
+   "type": "coding",
+   "status": "active",
+   "url": "https://x.ai/cli",
+   "formerNames": [
+    "Cursor"
+   ],
+   "confidence": "verified",
+   "note": "CLI from May 2026; Cursor app rebranded Grok Build on 30 Nov 2026"
+  },
+  {
+   "id": "grok-bot",
+   "name": "Grok Bot",
+   "type": "agent",
+   "status": "active",
+   "url": "https://docs.grok.com/grok-bot",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Built with Cursor team; 1.0 in Nov 2026; desktop, iOS, Android"
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-05-06",
+   "text": "Connectors with Bring Your Own MCP added to Grok web and mobile",
+   "source": "https://grok.com/news/grok-connectors"
+  },
+  {
+   "date": "2026-05-25",
+   "text": "Grok Build terminal coding agent launched in beta",
+   "source": "https://grok.com/news/grok-build-cli"
+  },
+  {
+   "date": "2026-07-16",
+   "text": "Automations added: scheduled and email-triggered jobs",
+   "source": "https://grok.com/news/grok-automations"
+  },
+  {
+   "date": "2026-07-22",
+   "text": "Grok 4.5 rolled out to iOS, Android, web and X",
+   "source": "https://grok.com/news"
+  },
+  {
+   "date": "2026-07-28",
+   "text": "Build Mode introduced; Grok Studio later dropped",
+   "source": "https://grok.com/news"
+  },
+  {
+   "date": "2026-08-11",
+   "text": "Grok Bot launched in beta: always-on agents with their own cloud computer",
+   "source": "https://grok.com/news/introducing-grok-bot"
+  },
+  {
+   "date": "2026-10-12",
+   "text": "The X Subscription bundles Grok, Grok Bot, Cursor and X Premium",
+   "source": "https://grok.com/news"
+  },
+  {
+   "date": "2026-10-14",
+   "text": "Grok Voice 3.0 voice model released",
+   "source": "https://grok.com/news"
+  },
+  {
+   "date": "2026-11-11",
+   "text": "Grok Bot 1.0 with team support and proactive work",
+   "source": "https://grok.com/news"
+  },
+  {
+   "date": "2026-11-30",
+   "text": "Cursor renamed Grok Build after SpaceX acquisition",
+   "source": "https://grok.com/news"
+  }
+ ]
+}

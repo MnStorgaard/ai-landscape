@@ -1,0 +1,412 @@
+{
+ "vendor": "deepseek",
+ "offerings": [
+  {
+   "feature": "chat",
+   "product": "deepseek-app",
+   "name": "DeepSeek",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": "Web, iOS, Android, synced history. Apps pulled from Italian stores (2025); German regulator sought removal"
+  },
+  {
+   "feature": "msg",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": "No official Slack/Teams/SMS integration found"
+  },
+  {
+   "feature": "voice",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "partial",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://api-docs.deepseek.com/news/news261113/",
+   "note": "Voice is listed among app capabilities (ASR/TTS now API); no realtime voice mode seen"
+  },
+  {
+   "feature": "appr",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": "No agent actions to gate in the app"
+  },
+  {
+   "feature": "ask",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": "Chat only; no durable background jobs"
+  },
+  {
+   "feature": "sched",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "event",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "pro",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "model",
+   "product": "deepseek-api",
+   "name": "DeepSeek-V4-Pro",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://api-docs.deepseek.com/news/news260813/",
+   "note": "V4-Pro GA Aug 2026 (Expert Mode in app); V4.1-Flash default; open weights"
+  },
+  {
+   "feature": "loop",
+   "product": "deepseek-api",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://api-docs.deepseek.com/news/news260813/",
+   "note": "Agent workflows via API tool calling and reasoning effort; app itself has no agent loop"
+  },
+  {
+   "feature": "mem",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://macaron.im/blog/does-deepseek-v4-have-memory",
+   "note": "No cross-chat memory documented by DeepSeek; third-party guides say none"
+  },
+  {
+   "feature": "pol",
+   "product": "deepseek-api",
+   "name": "Safety checks",
+   "status": "partial",
+   "match": "partial",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://api-docs.deepseek.com/news/news261113/",
+   "note": "Content safety API required for public apps; no admin or per-action controls"
+  },
+  {
+   "feature": "res",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://api-docs.deepseek.com/news/news261113/",
+   "note": "Deep thinking search reads pages during multi-step reasoning; no named deep research mode"
+  },
+  {
+   "feature": "brow",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "cu",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "code",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": "No sandboxed code execution in the app found"
+  },
+  {
+   "feature": "skill",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "mcp",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": "Models work as MCP clients in third-party tools; app has no connectors"
+  },
+  {
+   "feature": "apps",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "cloud",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "local",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": "Open weights can run locally but no on-device agent bridge"
+  },
+  {
+   "feature": "projects",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "custom",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "search",
+   "product": "deepseek-app",
+   "name": "Search",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": "Web search with citations; also offered as API tool since Nov 2026"
+  },
+  {
+   "feature": "files",
+   "product": "deepseek-app",
+   "name": "File upload",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": "Text extraction from files; image understanding added 2026 (V4 vision)"
+  },
+  {
+   "feature": "img",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": "Janus open image model exists but not in the app"
+  },
+  {
+   "feature": "video",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "canvas",
+   "product": "deepseek-app",
+   "name": null,
+   "status": "no",
+   "match": null,
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://www.deepseek.com/en/news/deepseek-app/",
+   "note": null
+  },
+  {
+   "feature": "codeagent",
+   "product": "deepseek-api",
+   "name": null,
+   "status": "partial",
+   "match": "closest",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://the-decoder.com/deepseek-launches-an-improved-v4-pro-model-raises-API-prices-and-makes-its-agent-software-open-source/",
+   "note": "Tuned for Codex with one-click setup; agent harness open-sourced; no own hosted coding agent"
+  }
+ ],
+ "products": [
+  {
+   "id": "deepseek-app",
+   "name": "DeepSeek",
+   "type": "assistant",
+   "status": "active",
+   "url": "https://chat.deepseek.com",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Free app; Expert Mode uses V4-Pro"
+  },
+  {
+   "id": "deepseek-api",
+   "name": "DeepSeek API",
+   "type": "api",
+   "status": "active",
+   "url": "https://api-docs.deepseek.com",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Chat Completions, Responses and Messages formats; peak/off-peak pricing"
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-04-24",
+   "text": "DeepSeek V4 preview released",
+   "source": "https://api-docs.deepseek.com/news/news260424/"
+  },
+  {
+   "date": "2026-08-13",
+   "text": "V4-Pro generally available, in app via Expert Mode; Responses API and Codex setup added",
+   "source": "https://api-docs.deepseek.com/news/news260813/"
+  },
+  {
+   "date": "2026-08-16",
+   "text": "Peak and off-peak API pricing takes effect",
+   "source": "https://api-docs.deepseek.com/news/news260813/"
+  },
+  {
+   "date": "2026-08-21",
+   "text": "V4-Flash-Vision-Exp brings multimodal input to the API",
+   "source": "https://api-docs.deepseek.com/news/news260821/"
+  },
+  {
+   "date": "2026-09-10",
+   "text": "V4.1-Flash released",
+   "source": "https://api-docs.deepseek.com/news/news260910/"
+  },
+  {
+   "date": "2026-10-17",
+   "text": "V4.1-Flash-1017 update focused on coding",
+   "source": "https://api-docs.deepseek.com/news/news261017/"
+  },
+  {
+   "date": "2026-11-13",
+   "text": "App capabilities opened via API: search, file input, URL reading, safety, OCR, ASR, TTS",
+   "source": "https://api-docs.deepseek.com/news/news261113/"
+  }
+ ]
+}

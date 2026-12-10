@@ -1,0 +1,452 @@
+{
+ "vendor": "google",
+ "offerings": [
+  {
+   "feature": "chat",
+   "product": "gemini",
+   "name": "Gemini app",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-app-now-on-mac-os/?authuser=1",
+   "note": "Web, Android, iOS, plus Mac and Windows desktop apps in 2026"
+  },
+  {
+   "feature": "msg",
+   "product": "gemini",
+   "name": "Gemini in Google Messages / Google Chat",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.google.com/gemini/answer/14599070",
+   "note": "Google-owned channels only; no Slack/Teams bot or SMS identity mapping found"
+  },
+  {
+   "feature": "voice",
+   "product": "gemini",
+   "name": "Gemini Live",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://blog.google/innovation-and-ai/products/gemini-app/productivity-features-gemini-live/",
+   "note": null
+  },
+  {
+   "feature": "appr",
+   "product": "gemini",
+   "name": "Browser & app permissions for tasks",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.google.com/gemini/answer/18766567?hl=en",
+   "note": "Per-app and browser permission settings for Tasks; queue/audit details not confirmed"
+  },
+  {
+   "feature": "ask",
+   "product": "gemini",
+   "name": "Tasks in Gemini",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "reported",
+   "source": "https://9to5google.com/2026/12/02/gemini-tasks-free-world/",
+   "note": "Spark rebranded Tasks, free in ~190 countries Dec 2026; Europe not yet included"
+  },
+  {
+   "feature": "sched",
+   "product": "gemini",
+   "name": "Scheduled actions",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.google.com/gemini/answer/16316416?hl=en-GB",
+   "note": "Help page now titled Schedules in some locales"
+  },
+  {
+   "feature": "event",
+   "product": "gemini",
+   "name": "Tasks in Gemini",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "reported",
+   "source": "https://support.google.com/gemini/answer/17094507",
+   "note": "Spark/Tasks monitors inbox and connected apps and acts on changes"
+  },
+  {
+   "feature": "pro",
+   "product": "gemini",
+   "name": "Tasks in Gemini (formerly Gemini Spark)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "reported",
+   "source": "https://9to5google.com/2026/12/02/gemini-tasks-free-world/",
+   "note": "24/7 agent from I/O 2026; Ultra first, then Pro, now free outside Europe"
+  },
+  {
+   "feature": "model",
+   "product": "gemini",
+   "name": "Gemini 4 (Argon, Carbon, Neon, Hydrogen)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://axios.com/2026/09/30/google-gemini-4",
+   "note": "Gemini 4 unveiled Sep 30 2026 and rolled out in variants Oct-Nov; replaced 3.x Flash"
+  },
+  {
+   "feature": "loop",
+   "product": "gemini",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": null
+  },
+  {
+   "feature": "mem",
+   "product": "gemini",
+   "name": "Personal Intelligence",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "reported",
+   "source": "https://9to5google.com/2026/06/29/gemini-personal-intelligence-free/",
+   "note": "Free from Jun 2026; Europe held back per reports, UK added later"
+  },
+  {
+   "feature": "pol",
+   "product": "gemini",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills?hl=en",
+   "note": "Workspace admin controls; press noted Spark app connections arrived before enterprise controls"
+  },
+  {
+   "feature": "res",
+   "product": "gemini",
+   "name": "Deep Research",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": "Not re-checked this round (fetch limit)"
+  },
+  {
+   "feature": "brow",
+   "product": "gemini-in-chrome",
+   "name": "Auto browse (Gemini in Chrome)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.google.com/chrome/answer/16821166?hl=en",
+   "note": "Tasks also drives Chrome with saved sign-ins since Jul 2026"
+  },
+  {
+   "feature": "cu",
+   "product": "gemini",
+   "name": "Screen automation",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://support.google.com/gemini/answer/16940971",
+   "note": "Multi-step tasks in select Android apps; Mac computer use and Gemini 3.5 Flash computer-use tool reported"
+  },
+  {
+   "feature": "code",
+   "product": "gemini",
+   "name": "Code execution; Antigravity",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": null
+  },
+  {
+   "feature": "skill",
+   "product": "gemini",
+   "name": "Skills",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://blog.google/products-and-platforms/products/gemini/automate-tasks-with-skills/",
+   "note": "Skills replaced Gems on 17 Nov 2026; shareable, with file attachments"
+  },
+  {
+   "feature": "mcp",
+   "product": "gemini",
+   "name": "Connected apps",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://blog.google/innovation-and-ai/technology/developers-tools/connected-apps-one-place/",
+   "note": "Connected Apps platform for third-party apps (Oct 2026); MCP support details unconfirmed"
+  },
+  {
+   "feature": "apps",
+   "product": "gemini",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": null
+  },
+  {
+   "feature": "cloud",
+   "product": "gemini",
+   "name": "Tasks in Gemini",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "delayed",
+   "confidence": "reported",
+   "source": "https://9to5google.com/2026/12/02/gemini-tasks-free-world/",
+   "note": "Agent keeps running in the cloud after the laptop closes"
+  },
+  {
+   "feature": "local",
+   "product": "gemini",
+   "name": "Tasks (Mac app)",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://macrumors.com/2026/07/01/google-gemini-spark-comes-to-mac/",
+   "note": "Spark on Mac automates local files (Jul 2026); Windows app launched without it at first"
+  },
+  {
+   "feature": "projects",
+   "product": "gemini",
+   "name": "Notebooks",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://blog.google/innovation-and-ai/products/gemini-app/notebooks-gemini-notebooklm/",
+   "note": "Launched Apr 2026 with NotebookLM sync; Workspace orgs and schools from Sep 2026"
+  },
+  {
+   "feature": "custom",
+   "product": "gemini",
+   "name": "Skills (formerly Gems)",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills?hl=en",
+   "note": "Gems converted to skills 17 Nov; old Gems removed 17 Dec 2026"
+  },
+  {
+   "feature": "search",
+   "product": "gemini",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": "Grounded in Google Search with source links"
+  },
+  {
+   "feature": "files",
+   "product": "gemini",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": null,
+   "note": null
+  },
+  {
+   "feature": "img",
+   "product": "gemini",
+   "name": "Nano Banana",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://blog.google/technology/ai/nano-banana-pro/?hl=ro",
+   "note": "Nano Banana Pro and Nano Banana 2 (Feb 2026)"
+  },
+  {
+   "feature": "video",
+   "product": "gemini",
+   "name": "Gemini Omni",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": null,
+   "confidence": "verified",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/",
+   "note": "Any-to-video model launched at I/O May 2026; Veo still the API brand"
+  },
+  {
+   "feature": "canvas",
+   "product": "gemini",
+   "name": "Canvas",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "synthesis",
+   "source": "https://workspaceupdates.googleblog.com/2025/05/more-ways-to-create-with-canvas-gemini.html?hl=fr",
+   "note": null
+  },
+  {
+   "feature": "codeagent",
+   "product": "antigravity",
+   "name": "Antigravity",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": null,
+   "confidence": "reported",
+   "source": "https://thenextweb.com/news/google-antigravity-2-desktop-cli-sdk-io-2026",
+   "note": "2.0 added desktop app, CLI, SDK; remote agents Nov 2026; Jules wound down"
+  }
+ ],
+ "products": [
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "type": "assistant",
+   "status": "active",
+   "url": "https://gemini.google/release-notes/",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Includes Tasks (formerly Gemini Spark)"
+  },
+  {
+   "id": "antigravity",
+   "name": "Antigravity",
+   "type": "coding",
+   "status": "active",
+   "url": "https://developers.googleblog.com/build-with-google-antigravity-our-new-agentic-development-platform/",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": null
+  },
+  {
+   "id": "gemini-in-chrome",
+   "name": "Gemini in Chrome",
+   "type": "browser",
+   "status": "active",
+   "url": "https://support.google.com/chrome/answer/16821166?hl=en",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": null
+  },
+  {
+   "id": "gemini-api",
+   "name": "Gemini API / AI Studio",
+   "type": "api",
+   "status": "active",
+   "url": "https://ai.google.dev/gemini-api/docs/computer-use?authuser=1",
+   "formerNames": [],
+   "confidence": "synthesis",
+   "note": null
+  },
+  {
+   "id": "jules",
+   "name": "Jules",
+   "type": "coding",
+   "status": "retired",
+   "url": "https://propakistani.pk/2026/11/02/google-is-shutting-down-its-ai-coding-tool/",
+   "formerNames": [],
+   "confidence": "reported",
+   "note": "Shutdown announced Nov 2026; users pointed to Antigravity"
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-04-08",
+   "text": "Notebooks added to the Gemini app as project workspaces",
+   "source": "https://blog.google/innovation-and-ai/products/gemini-app/notebooks-gemini-notebooklm/"
+  },
+  {
+   "date": "2026-05-19",
+   "text": "Gemini Spark agent and Gemini Omni video model announced at I/O; Antigravity 2.0",
+   "source": "https://siliconangle.com/2026/05/19/google-unveils-gemini-spark-always-ai-agent-daily-digital-tasks/"
+  },
+  {
+   "date": "2026-06-29",
+   "text": "Personal Intelligence opened to free users (reported)",
+   "source": "https://9to5google.com/2026/06/29/gemini-personal-intelligence-free/"
+  },
+  {
+   "date": "2026-07-30",
+   "text": "Gemini Spark gained Chrome browsing with saved sign-ins",
+   "source": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-spark-update/"
+  },
+  {
+   "date": "2026-08-13",
+   "text": "Gemini 3.7 Flash released",
+   "source": "https://axios.com/2026/08/13/google-gemini-37-flash"
+  },
+  {
+   "date": "2026-09-30",
+   "text": "Gemini 4 unveiled; variants rolled into the app Oct-Nov",
+   "source": "https://axios.com/2026/09/30/google-gemini-4"
+  },
+  {
+   "date": "2026-11-02",
+   "text": "Google announced it is winding down the Jules coding agent (reported)",
+   "source": "https://propakistani.pk/2026/11/02/google-is-shutting-down-its-ai-coding-tool/"
+  },
+  {
+   "date": "2026-11-17",
+   "text": "Gems converted into Skills; old Gems removed 17 Dec",
+   "source": "https://ghacks.net/2026/11/05/google-will-turn-gemini-gems-into-skills-on-november-17-and-remove-the-old-gems-on-december-17"
+  },
+  {
+   "date": "2026-12-02",
+   "text": "Gemini Spark rebranded Tasks and made free in ~190 countries, not yet Europe",
+   "source": "https://9to5google.com/2026/12/02/gemini-tasks-free-world/"
+  }
+ ]
+}

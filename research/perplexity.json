@@ -1,0 +1,452 @@
+{
+ "vendor": "perplexity",
+ "offerings": [
+  {
+   "feature": "chat",
+   "product": "perplexity",
+   "name": "Perplexity",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/19800006-work-with-browsers-and-apps",
+   "note": "Web, iOS, Android, Mac and Windows apps; threads and Computer sessions tied to account"
+  },
+  {
+   "feature": "msg",
+   "product": "perplexity",
+   "name": "Perplexity in Slack",
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/hub/blog/teammates-are-agents-for-complex-ongoing-work",
+   "note": "Slack app; Teammates can be added to Slack channels to take work; WhatsApp bot status in 2026 unclear"
+  },
+  {
+   "feature": "voice",
+   "product": "perplexity",
+   "name": "Voice mode",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/2026110501-how-to-use-voice-mode-on-the-web-and-mac-app",
+   "note": "Voice mode on web, Mac, mobile; voice with Computer (Mar 2026) and Teammates (Nov 2026)"
+  },
+  {
+   "feature": "appr",
+   "product": "perplexity-computer",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/en-GB/hub/blog/computer-adds-automations-for-ongoing-work",
+   "note": "You choose which actions need review; Teammates send approval requests"
+  },
+  {
+   "feature": "ask",
+   "product": "perplexity-computer",
+   "name": "Computer",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer",
+   "note": "Tasks run in the background in a cloud sandbox; credit-based, Pro gets weekly usage since Nov 2026"
+  },
+  {
+   "feature": "sched",
+   "product": "perplexity-computer",
+   "name": "Automations",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/en-GB/hub/blog/computer-adds-automations-for-ongoing-work",
+   "note": "Replaced Scheduled Tasks on 29 Sep 2026; schedule triggers like every Monday 8am"
+  },
+  {
+   "feature": "event",
+   "product": "perplexity-computer",
+   "name": "Automations",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/en-GB/hub/blog/computer-adds-automations-for-ongoing-work",
+   "note": "Event triggers on Slack, Gmail, Outlook, Linear, GitHub activity with conditions; no credits while waiting"
+  },
+  {
+   "feature": "pro",
+   "product": "perplexity-teammates",
+   "name": "Teammates",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/hub/blog/teammates-are-agents-for-complex-ongoing-work",
+   "note": "Monitor ongoing work and act without a new prompt; plan tier not stated"
+  },
+  {
+   "feature": "model",
+   "product": "perplexity",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "synthesis",
+   "source": "https://www.perplexity.ai/hub/blog/category/news",
+   "note": "Orchestrates many third-party and own models (Model Council, Multiagent, Orchestrator API)"
+  },
+  {
+   "feature": "loop",
+   "product": "perplexity-computer",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": "yes",
+   "confidence": "synthesis",
+   "source": "https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer",
+   "note": "Multi-step tool-using agent; Multiagent (Nov 2026) for the most complex work"
+  },
+  {
+   "feature": "mem",
+   "product": "perplexity",
+   "name": "Memory",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": null,
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/10968016-memory",
+   "note": "Also Brain in Projects and Comet memory; Computer keeps context across sessions"
+  },
+  {
+   "feature": "pol",
+   "product": "perplexity-computer",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "team",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/en-GB/hub/blog/computer-adds-automations-for-ongoing-work",
+   "note": "Admins limit connector access and permitted actions; isolated sandboxes; SCIM for enterprise"
+  },
+  {
+   "feature": "res",
+   "product": "perplexity",
+   "name": "Research mode",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/10738684-what-is-research-mode",
+   "note": "Advanced Deep Research upgrade Feb 2026; limited on Free"
+  },
+  {
+   "feature": "brow",
+   "product": "comet",
+   "name": "Comet Assistant",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/19800006-work-with-browsers-and-apps",
+   "note": "Computer controls Comet or a Chromium extension with your sign-ins; Teammates get isolated browsers"
+  },
+  {
+   "feature": "cu",
+   "product": "perplexity-computer",
+   "name": null,
+   "status": "yes",
+   "match": "partial",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/19800006-work-with-browsers-and-apps",
+   "note": "Controls installed Mac apps (Mail, Finder, Slack, Notes) via the Mac app; Mac only"
+  },
+  {
+   "feature": "code",
+   "product": "perplexity-computer",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer",
+   "note": "Writes and runs code and builds apps in its isolated sandbox"
+  },
+  {
+   "feature": "skill",
+   "product": "perplexity-computer",
+   "name": "Skills",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/2026102602-what-is-a-skill",
+   "note": "Custom skills since Mar 2026; plugins bundle skills and connectors"
+  },
+  {
+   "feature": "mcp",
+   "product": "perplexity",
+   "name": "Custom Remote Connectors",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors",
+   "note": "Remote MCP servers as connectors; custom plugins can be uploaded"
+  },
+  {
+   "feature": "apps",
+   "product": "perplexity",
+   "name": "Connectors",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer",
+   "note": "Gmail, Outlook, GitHub, Linear, Slack, Notion, Snowflake, Databricks, Salesforce and more"
+  },
+  {
+   "feature": "cloud",
+   "product": "perplexity-computer",
+   "name": null,
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer",
+   "note": "Secure isolated environment per session; sandbox files expire after 30 days idle"
+  },
+  {
+   "feature": "local",
+   "product": "perplexity-computer",
+   "name": "Personal Computer",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer",
+   "note": "Mac app Local and Hybrid modes; Portable Computer on NVIDIA hardware"
+  },
+  {
+   "feature": "projects",
+   "product": "perplexity",
+   "name": "Projects",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects",
+   "note": "Formerly Spaces; shared files and instructions, used by Computer and Teammates"
+  },
+  {
+   "feature": "custom",
+   "product": "perplexity-teammates",
+   "name": "Teammates",
+   "status": "partial",
+   "match": "partial",
+   "minPlan": null,
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/hub/blog/teammates-are-agents-for-complex-ongoing-work",
+   "note": "Personal agents for ongoing work, shareable with whole team since Dec 2026; no GPT-style builder"
+  },
+  {
+   "feature": "search",
+   "product": "perplexity",
+   "name": "Pro Search",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search",
+   "note": "Core cited answer engine; Ask searches don't use Computer credits"
+  },
+  {
+   "feature": "files",
+   "product": "perplexity",
+   "name": "File Uploads",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "free",
+   "eu": "yes",
+   "confidence": "verified",
+   "source": "https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads",
+   "note": null
+  },
+  {
+   "feature": "img",
+   "product": "perplexity",
+   "name": "Image generation",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "reported",
+   "source": "https://www.perplexity.ai/help-center/en/articles/10354944-can-perplexity-generate-images",
+   "note": "Third-party image models; plan gating taken from older reports"
+  },
+  {
+   "feature": "video",
+   "product": "perplexity",
+   "name": "Video generation",
+   "status": "yes",
+   "match": "exact",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "reported",
+   "source": "https://www.perplexity.ai/help-center/en/articles/11985060-generating-videos-with-perplexity",
+   "note": "Help article exists; paid gating per press, not re-checked"
+  },
+  {
+   "feature": "canvas",
+   "product": "perplexity",
+   "name": "Labs",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "synthesis",
+   "source": "https://www.perplexity.ai/hub/blog/introducing-perplexity-labs",
+   "note": "Builds reports, dashboards and mini apps; no side-by-side co-editing pane seen"
+  },
+  {
+   "feature": "codeagent",
+   "product": "perplexity-computer",
+   "name": "Computer",
+   "status": "partial",
+   "match": "closest",
+   "minPlan": "paid",
+   "eu": "yes",
+   "confidence": "synthesis",
+   "source": "https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer",
+   "note": "Builds apps and code with GitHub repo access; no dedicated IDE/terminal coding agent"
+  }
+ ],
+ "products": [
+  {
+   "id": "perplexity",
+   "name": "Perplexity",
+   "type": "assistant",
+   "status": "active",
+   "url": "https://www.perplexity.ai",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": null
+  },
+  {
+   "id": "comet",
+   "name": "Comet",
+   "type": "browser",
+   "status": "active",
+   "url": "https://www.perplexity.ai/comet",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Desktop, Android and iOS"
+  },
+  {
+   "id": "perplexity-computer",
+   "name": "Perplexity Computer",
+   "type": "agent",
+   "status": "active",
+   "url": "https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Cloud agent launched Feb 2026; Personal Computer local/hybrid on Mac"
+  },
+  {
+   "id": "perplexity-teammates",
+   "name": "Teammates",
+   "type": "agent",
+   "status": "active",
+   "url": "https://www.perplexity.ai/hub/blog/teammates-are-agents-for-complex-ongoing-work",
+   "formerNames": [],
+   "confidence": "verified",
+   "note": "Proactive long-running agents built on Computer, launched 4 Nov 2026"
+  },
+  {
+   "id": "perplexity-api",
+   "name": "Perplexity API",
+   "type": "api",
+   "status": "active",
+   "url": "https://docs.perplexity.ai",
+   "formerNames": [],
+   "confidence": "reported",
+   "note": "Sonar, Agent API and Orchestrator (Nov 2026)"
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-02-25",
+   "text": "Perplexity Computer launched as a multi-model cloud agent for Max subscribers",
+   "source": "https://www.semafor.com/article/02/25/2026/perplexity-launches-computer-super-agent"
+  },
+  {
+   "date": "2026-03-06",
+   "text": "Custom Skills, Model Council and voice mode added to Computer",
+   "source": "https://www.perplexity.ai/changelog/what-we-shipped---march-6-2026"
+  },
+  {
+   "date": "2026-03-11",
+   "text": "Personal Computer announced, running the agent on a Mac mini",
+   "source": "https://9to5mac.com/2026/03/11/perplexitys-personal-computer-is-a-cloud-based-ai-agent-running-on-mac-mini/"
+  },
+  {
+   "date": "2026-05-07",
+   "text": "Personal Computer opened to all Mac users via new Mac app",
+   "source": "https://techcrunch.com/2026/05/07/perplexitys-personal-computer-is-now-available-everyone-on-mac"
+  },
+  {
+   "date": "2026-09-29",
+   "text": "Automations with schedule and event triggers replace Scheduled Tasks in Computer",
+   "source": "https://www.perplexity.ai/en-GB/hub/blog/computer-adds-automations-for-ongoing-work"
+  },
+  {
+   "date": "2026-11-04",
+   "text": "Teammates launched: proactive agents for ongoing work on top of Computer",
+   "source": "https://www.perplexity.ai/hub/blog/teammates-are-agents-for-complex-ongoing-work"
+  },
+  {
+   "date": "2026-11-17",
+   "text": "Multiagent mode and the Orchestrator API introduced",
+   "source": "https://www.perplexity.ai/hub/blog/category/news"
+  },
+  {
+   "date": "2026-11-25",
+   "text": "Pro plan now includes weekly Computer usage",
+   "source": "https://www.perplexity.ai/hub/blog/perplexity-pro-now-includes-weekly-computer-usage"
+  },
+  {
+   "date": "2026-12-09",
+   "text": "Teammates can now work together and be shared across a whole team",
+   "source": "https://www.perplexity.ai/hub/blog/category/news"
+  }
+ ]
+}
