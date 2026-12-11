@@ -47,14 +47,7 @@
 
   // Small hand-made illustrations used as "after" pictures (examples, not real AI output)
   const ART = {
-    dino: `<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Example: a colourful dinosaur birthday invitation">
-      <rect width="320" height="200" rx="14" fill="#FFF4D6"/><circle cx="270" cy="40" r="22" fill="#FFC94D"/>
-      <g fill="#FF7AA8"><circle cx="40" cy="30" r="6"/><circle cx="70" cy="50" r="4"/><circle cx="300" cy="150" r="5"/></g>
-      <path d="M40 170c10-40 40-60 70-60 10-30 40-40 60-25 15 10 15 30 5 40l-10 5c10 15 10 30 0 40z" fill="#4CC38A"/>
-      <circle cx="160" cy="92" r="5" fill="#1d1d1f"/><path d="M95 120l-8-14 14 6M115 105l-4-16 12 10M135 98l2-16 8 14" fill="#2E9E5B"/>
-      <text x="186" y="118" font-family="system-ui" font-weight="800" font-size="21" fill="#9B51E0">Max is 7!</text>
-      <text x="186" y="140" font-family="system-ui" font-size="12" fill="#6b6b70">Dino party</text><text x="186" y="156" font-family="system-ui" font-size="12" fill="#6b6b70">Saturday 14:00</text>
-      <rect x="0" y="178" width="320" height="22" fill="#FFB547"/></svg>`
+    dino: `<img class="art" src="img/dino-invite.svg" width="800" height="560" alt="Example: a colourful dinosaur birthday invitation with balloons and a party hat">`
   };
 
   // ---------- Tool cards ----------
