@@ -64,5 +64,7 @@ window.USE_CASES = [
   },
   { id: "career",  ready: false, icon: "case",  color: "#0E7C86", title: "Job and career",     hook: "CV, cover letter, interview practice" },
   { id: "ideas",   ready: false, icon: "spark", color: "#D4537E", title: "Brainstorm ideas",   hook: "Gifts, party themes, names" },
-  { id: "images",  ready: false, icon: "image", color: "#9B51E0", title: "Photos and images",  hook: "Make an invite, fix a photo" }
+  { id: "images",  ready: false, icon: "image", color: "#9B51E0", title: "Photos and images",  hook: "Make an invite, fix a photo" },
+  { id: "app",     ready: false, icon: "app",   color: "#E07A1F", title: "Build my first personal app", hook: "A private app, no coding needed" },
+  { id: "connect", ready: false, icon: "plug",  color: "#2E9E5B", title: "Set up connections",  hook: "Link your mailbox to AI tools, and why" }
 ];
