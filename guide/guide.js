@@ -198,14 +198,35 @@
       <div class="chips"><button class="fchip on" data-f="all">All</button>${G.map(g => `<button class="fchip" data-f="${g.id}" style="--c:${g.color}">${esc(g.name)}</button>`).join("")}</div>
       <div class="words" id="wl"></div>
       <p class="small" style="margin-top:20px">Meanings come from our <a href="../dictionary.html">full Dictionary</a>, with ${(window.DICTIONARY || []).length} terms, precise definitions and sources.</p></section>`;
+    const card = (w, i) => { const g = G.find(x => x.id === w.group) || {}; const d = D[w.id] || {};
+      return `<div class="word" style="--c:${g.color};animation-delay:${i * 30}ms"><div class="ic">${icon(w.icon)}</div>
+        <div><b>${esc(w.word)}</b><p class="mean">${esc(d.plain || "")}</p><p class="ex">${esc(w.example)}</p>
+        <a class="small" href="../dictionary.html#${esc(w.id)}">Full definition →</a></div></div>`; };
     const draw = () => {
-      const s = (document.getElementById("wq").value || "").toLowerCase();
-      document.getElementById("wl").innerHTML = W.filter(w => (wordFilter === "all" || w.group === wordFilter))
-        .filter(w => !s || (w.word + " " + ((D[w.id] || {}).plain || "") + " " + w.example).toLowerCase().includes(s))
-        .map((w, i) => { const g = G.find(x => x.id === w.group) || {}; const d = D[w.id] || {};
-          return `<div class="word" style="--c:${g.color};animation-delay:${i * 30}ms"><div class="ic">${icon(w.icon)}</div>
-            <div><b>${esc(w.word)}</b><p class="mean">${esc(d.plain || "")}</p><p class="ex">${esc(w.example)}</p>
-            <a class="small" href="../dictionary.html#${esc(w.id)}">Full definition →</a></div></div>`; }).join("") || `<p class="sub">No match. Try another word, or <a href="../dictionary.html">search the full Dictionary</a>.</p>`;
+      const raw = (document.getElementById("wq").value || "").trim(), s = raw.toLowerCase();
+      const out = document.getElementById("wl");
+      const local = W.filter(w => (wordFilter === "all" || w.group === wordFilter))
+        .filter(w => !s || (w.word + " " + ((D[w.id] || {}).plain || "") + " " + w.example).toLowerCase().includes(s));
+      if (local.length || !s) { out.innerHTML = local.map(card).join(""); return; }
+      // Not among our words: search the full Dictionary
+      const full = (window.DICTIONARY || []).filter(t => [t.name, t.plain, t.definition].concat(t.vendorNames || []).join(" ").toLowerCase().includes(s))
+        .sort((a, b) => (b.name.toLowerCase().includes(s) ? 1 : 0) - (a.name.toLowerCase().includes(s) ? 1 : 0)).slice(0, 6);
+      if (full.length) {
+        out.innerHTML = `<div class="found"><div class="step">Found in the full Dictionary</div>
+          <p class="small" style="margin:2px 0 10px">Not one of our ${W.length} everyday words, but our detailed Dictionary has it.</p></div>` +
+          full.map((t, i) => `<div class="word" style="--c:#5F6B7A;animation-delay:${i * 40}ms"><div class="ic">${icon("book")}</div>
+            <div><b>${esc(t.name)}</b><p class="mean">${esc(t.plain || "")}</p>
+            <a class="small" href="../dictionary.html#${esc(t.id)}">Dive deeper: read it in the full Dictionary →</a></div></div>`).join("");
+        return;
+      }
+      // Not found anywhere: suggest asking a chatbot
+      const prompt = `Explain "${raw}" in plain English for a complete beginner. Use 3 short sentences and one everyday example. If it's an AI term, tell me where I might come across it.`;
+      out.innerHTML = `<div class="ask"><div class="ic">${icon("chat")}</div>
+        <div><b>We don't have "${esc(raw)}" yet</b>
+        <p class="mean">Ask your favourite chatbot. Copy this and paste it in:</p>
+        <div class="prompt small-prompt"><span id="ptext">${esc(prompt)}</span><button class="btn copy" id="copy">Copy</button></div>
+        <p class="small">Tip: ask it to name its sources if the answer matters.</p></div></div>`;
+      wire();
     };
     document.getElementById("wq").oninput = draw;
     app.querySelectorAll(".fchip").forEach(b => b.onclick = () => { wordFilter = b.dataset.f; app.querySelectorAll(".fchip").forEach(x => x.classList.toggle("on", x === b)); draw(); });
