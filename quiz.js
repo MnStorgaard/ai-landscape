@@ -1,113 +1,26 @@
-// Quiz page ("Do I know AI?"). Multiple-choice questions are generated from data/catalog.js each round,
-// so they follow the weekly update. Block puzzles come from data/quiz.js (hand-written).
-// Vendor facts are only taken from records marked "verified", and the question shows their date.
+// Quiz page ("Do I know AI?"). Tests general practitioner knowledge of AI (Martin, 2026-12-11).
+// Content is hand-written in data/quiz.js: QUESTIONS (spot the difference, pick the right tool, myth or fact)
+// and PUZZLES (pick the building blocks). Each round picks random items of one level, in random order.
 window.Quiz = (function () {
-  const W = window, F = W.FEATURES || {}, V = W.VENDORS || [], P = W.PRODUCTS || [], O = W.OFFERINGS || [];
-  const G = W.FEATURE_GROUPS || [];
-  const vById = id => V.find(v => v.id === id), pById = id => P.find(p => p.id === id), gById = id => G.find(g => g.id === id);
-  const fids = Object.keys(F).filter(id => id !== "model" && id !== "loop");
-  const low = s => String(s || "").toLowerCase().trim();
+  const W = window, F = W.FEATURES || {};
+  const KIND = { difference: "Spot the difference", tool: "Pick the right tool", myth: "Myth or fact" };
 
   function make(rng) {
     rng = rng || Math.random;
     const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const one = a => a[Math.floor(rng() * a.length)];
-    // Options: the right answer plus wrong ones with different labels. Null if there are not enough.
-    function options(right, wrongPool, n) {
-      const seen = new Set([low(right)]), wrong = [];
-      for (const w of shuffle(wrongPool)) { if (wrong.length >= n - 1) break; if (w && !seen.has(low(w))) { seen.add(low(w)); wrong.push(w); } }
-      if (wrong.length < n - 1) return null;
-      return shuffle([{ label: right, correct: true }].concat(wrong.map(w => ({ label: w, correct: false }))));
-    }
-    const mapLink = id => ({ href: "map.html#" + id, text: "See it on the map" });
-    const concept = "Concept from the map";
-    const verified = d => "Verified fact, checked " + d;
-    const firstSentence = s => (String(s).match(/^.*?[.!?](\s|$)/) || [s])[0].trim();
 
-    // ---- Generators. Each returns a question or null. ----
-    const GEN = {
-      // Beginner: what features do, in plain words
-      plainWhich() {
-        const id = one(fids), f = F[id];
-        const opts = options(f.plain[0], fids.filter(x => x !== id).map(x => F[x].plain[0]), 4);
-        return opts && { key: "pw-" + id, prompt: "Which feature is this?", quote: f.plainDefinition, options: opts,
-          why: f.plain[0] + " (" + f.plain[1] + "). The technical term is " + f.technical[0] + ".", links: [mapLink(id)], meta: concept };
-      },
-      plainGroup() {
-        const id = one(fids), f = F[id], g = gById(f.group); if (!g) return null;
-        const opts = options(g.plain, G.filter(x => x.id !== g.id).map(x => x.plain), 4);
-        return opts && { key: "pg-" + id, prompt: "“" + f.plain[0] + "” (" + f.plain[1] + ") belongs to which area?", options: opts,
-          why: f.plainDefinition + " On this site it sits under “" + g.plain + "”.", links: [mapLink(id)], meta: concept };
-      },
-      // Intermediate: terms and who makes what
-      techToPlain() {
-        const id = one(fids), f = F[id];
-        const opts = options(f.plain[0], fids.filter(x => x !== id).map(x => F[x].plain[0]), 4);
-        return opts && { key: "tp-" + id, prompt: "What does “" + f.technical[0] + "” mean in plain words?", options: opts,
-          why: f.technical[0] + " = " + f.plain[0].toLowerCase() + ". " + f.plainDefinition, links: [mapLink(id)], meta: concept };
-      },
-      productVendor() {
-        // Skip products whose name gives the answer away (e.g. "Grok Build").
-        const pool = P.filter(p => p.confidence === "verified" && p.status === "active" && vById(p.vendor) && !giveaway(p.name, p.vendor));
-        if (!pool.length) return null;
-        const p = one(pool), v = vById(p.vendor);
-        const opts = options(v.name, V.filter(x => x.id !== v.id).map(x => x.name), 4);
-        return opts && { key: "pv-" + p.id, prompt: "Which company makes " + p.name + "?", options: opts,
-          why: p.name + " is made by " + v.name + "." + (p.note ? " " + p.note + "." : ""),
-          links: [{ href: "vendor.html?v=" + v.id, text: "See " + v.name + "'s products" }].concat(p.url ? [{ href: p.url, text: "Source", ext: true }] : []),
-          meta: verified(p.asOf) };
-      },
-      formerName() {
-        const pool = P.filter(p => p.confidence === "verified" && (p.formerNames || []).length);
-        if (!pool.length) return null;
-        const p = one(pool), right = p.formerNames[0], v = vById(p.vendor);
-        // Wrong options: real current product names from other vendors, never a former name of this product.
-        const wrong = P.filter(x => x.vendor !== p.vendor && !(p.formerNames || []).map(low).includes(low(x.name))).map(x => x.name);
-        const opts = options(right, wrong, 4);
-        return opts && { key: "fn-" + p.id, prompt: "What was " + v.name + "'s " + p.name + " called before?", options: opts,
-          why: p.name + " was previously called " + p.formerNames.join(", ") + "." + (p.note ? " " + p.note + "." : ""),
-          links: [{ href: "vendor.html?v=" + v.id, text: "See " + v.name + "'s products" }].concat(p.url ? [{ href: p.url, text: "Source", ext: true }] : []),
-          meta: verified(p.asOf) };
-      },
-      // Advanced: how features work, and who offers what (verified, dated)
-      definition() {
-        const id = one(fids), f = F[id];
-        const opts = options(firstSentence(f.definition), fids.filter(x => x !== id).map(x => firstSentence(F[x].definition)), 4);
-        return opts && { key: "df-" + id, prompt: "How does “" + f.technical[0] + "” work?", options: opts,
-          why: f.definition, links: [mapLink(id)], meta: concept, long: true };
-      },
-      vendorTerm() {
-        // Names used by exactly one vendor in the whole catalog, so the answer is unambiguous.
-        const count = {};
-        O.forEach(o => { if (o.name) (count[low(o.name)] = count[low(o.name)] || new Set()).add(o.vendor); });
-        const pool = O.filter(o => o.confidence === "verified" && o.status === "yes" && o.name && F[o.feature] &&
-          count[low(o.name)].size === 1 && !giveaway(o.name, o.vendor, o.product));
-        if (!pool.length) return null;
-        const o = one(pool), v = vById(o.vendor), f = F[o.feature];
-        const opts = options(v.name, V.filter(x => x.id !== v.id).map(x => x.name), 4);
-        return opts && { key: "vt-" + o.vendor + o.feature, prompt: "Which company uses the name “" + o.name + "” for its " + f.technical[0].toLowerCase() + " (" + f.plain[0].toLowerCase() + ")?", options: opts,
-          why: v.name + " calls it “" + o.name + "”." + (o.note ? " " + o.note + "." : ""),
-          links: [{ href: "matrix.html?f=" + o.feature, text: "Compare all vendors" }].concat(o.source ? [{ href: o.source, text: "Source", ext: true }] : []),
-          meta: verified(o.asOf) };
-      },
-      euAvailable() {
-        const pool = O.filter(o => o.confidence === "verified" && o.status === "yes" && o.name && o.eu && F[o.feature]);
-        const notYet = pool.filter(o => o.eu !== "yes");
-        if (!pool.length) return null;
-        const o = notYet.length && rng() < 0.5 ? one(notYet) : one(pool), v = vById(o.vendor);
-        const yes = o.eu === "yes";
-        return { key: "eu-" + o.vendor + o.feature, prompt: "Can you use " + v.name + "'s “" + o.name + "” in the EU/EEA today?",
-          options: [{ label: "Yes", correct: yes }, { label: "No, or only partly", correct: !yes }],
-          why: (yes ? "Yes, it is available in the EU/EEA." : "No, or only partly: it is marked " + (o.eu === "delayed" ? "delayed" : "not available") + " in the EU/EEA.") + (o.note ? " " + o.note + "." : ""),
-          links: [{ href: "matrix.html?f=" + o.feature, text: "Compare all vendors" }].concat(o.source ? [{ href: o.source, text: "Source", ext: true }] : []),
-          meta: verified(o.asOf) };
-      }
-    };
-    const LEVELS = {
-      beginner: ["plainWhich", "plainWhich", "plainGroup"],
-      intermediate: ["techToPlain", "productVendor", "productVendor", "formerName"],
-      advanced: ["definition", "vendorTerm", "vendorTerm", "euAvailable"]
-    };
+    function question(x) {
+      const src = ((W.DICTIONARY_META || {}).sources || {})[x.source];
+      const options = x.type === "myth"
+        ? [{ label: "Fact", correct: x.fact === true }, { label: "Myth", correct: x.fact === false }]
+        : shuffle([{ label: x.right, correct: true }].concat(x.wrong.map(w => ({ label: w, correct: false }))));
+      const links = [{ href: "dictionary.html#" + x.term, text: "Look it up in the Dictionary" }];
+      if (src && src.url) links.push({ href: src.url, text: "Source: " + src.name, ext: true });
+      return { kind: "mc", key: "q-" + x.id, level: x.level, label: KIND[x.type], prompt: x.q, statement: x.type === "myth",
+        options, long: options.some(o => o.label.length > 60), why: x.why, links,
+        meta: { verified: "Checked against a primary source", reported: "Widely reported", synthesis: "Own analysis" }[x.confidence] + ", " + x.asOf,
+        reviewed: x.reviewed };
+    }
 
     function puzzle(pz, level) {
       const ids = pz.slots.flat().concat(pz.wrong);
@@ -119,27 +32,12 @@ window.Quiz = (function () {
     }
 
     function round(level) {
-      const meta = W.QUIZ_META || { roundSize: 8, puzzlesPerRound: 2 };
+      const meta = W.QUIZ_META || { roundSize: 10, puzzlesPerRound: 2 };
       const pz = shuffle((W.PUZZLES || []).filter(p => p.level === level)).map(p => puzzle(p, level)).filter(Boolean).slice(0, meta.puzzlesPerRound);
-      const qs = [], keys = new Set(), gens = LEVELS[level];
-      for (let tries = 0; qs.length < meta.roundSize - pz.length && tries < 200; tries++) {
-        const q = GEN[one(gens)]();
-        if (q && !keys.has(q.key)) { keys.add(q.key); q.kind = "mc"; q.level = level; qs.push(q); }
-      }
-      // Puzzles at positions 4 and 8, so the round starts with a quick question.
-      const out = qs.slice();
-      pz.forEach((p, i) => out.splice(Math.min(out.length, i === 0 ? 3 : out.length), 0, p));
-      return out;
+      const qs = shuffle((W.QUESTIONS || []).filter(x => x.level === level)).slice(0, meta.roundSize - pz.length).map(question);
+      return shuffle(qs.concat(pz));
     }
-    return { round, GEN, LEVELS };
-  }
-
-  // True when a name contains the vendor's or product's own name (the question would answer itself).
-  function giveaway(name, vendorId, productId) {
-    const v = vById(vendorId) || {}, p = pById(productId) || {};
-    const n = low(name);
-    return [v.name, v.product, p.name].concat(v.formerNames || [], p.formerNames || [])
-      .filter(Boolean).some(x => n.includes(low(x).split(/[\s(]/)[0]));
+    return { round };
   }
 
   // Score a puzzle answer: each slot is filled by at most one picked block.
@@ -152,7 +50,7 @@ window.Quiz = (function () {
     return { ok, wrong: left, missed, points: ok.length / q.slots.length };
   }
 
-  return { make, scorePuzzle, giveaway };
+  return { make, scorePuzzle };
 })();
 
 // ---------------- Page UI ----------------
@@ -160,9 +58,9 @@ window.Quiz = (function () {
   if (typeof document === "undefined" || !document.getElementById("quiz")) return;
   Site.nav("quiz.html");
   const F = window.FEATURES, el = Site.el, root = document.getElementById("quiz");
-  const LV = [["beginner", "Beginner", "What AI features do, in plain words."],
-    ["intermediate", "Intermediate", "The terms, and which company makes which product."],
-    ["advanced", "Advanced", "How it works under the hood, and who offers what today."]];
+  const LV = [["beginner", "Beginner", "The basics every AI user should know."],
+    ["intermediate", "Intermediate", "Key concepts, and picking the right feature for a job."],
+    ["advanced", "Advanced", "How it works, risks, and building with AI."]];
   let state = null;
 
   function start() {
@@ -201,9 +99,9 @@ window.Quiz = (function () {
   }
 
   function mc(q, card) {
-    card.appendChild(el("div", "qz-kind", "Multiple choice"));
-    card.appendChild(el("h2", "", q.prompt));
-    if (q.quote) card.appendChild(el("blockquote", "qz-quote", q.quote));
+    card.appendChild(el("div", "qz-kind", q.label));
+    if (q.statement) card.appendChild(el("blockquote", "qz-quote", "\u201C" + q.prompt + "\u201D"));
+    else card.appendChild(el("h2", "", q.prompt));
     const list = el("div", "qz-opts" + (q.long ? " long" : ""));
     q.options.forEach(o => {
       const b = el("button", "qz-opt", o.label); b.type = "button";
@@ -262,7 +160,7 @@ window.Quiz = (function () {
     if (extra) box.appendChild(document.createTextNode(extra + " "));
     box.appendChild(document.createTextNode(q.why));
     const foot = el("div", "qz-meta");
-    foot.appendChild(el("span", q.reviewed === false ? "conf synthesis" : "conf", q.meta));
+    foot.appendChild(el("span", "conf", q.meta));
     (q.links || []).forEach(l => { const a = l.ext ? Site.link(l.href, l.text) : el("a", "", l.text); if (!l.ext) a.href = l.href; foot.appendChild(a); });
     if (q.kind === "puzzle") q.slots.flat().filter((id, i, a) => a.indexOf(id) === i).slice(0, 4).forEach(id => { const a = el("a", "", label(id, false)[0]); a.href = "map.html#" + id; foot.appendChild(a); });
     box.appendChild(foot);
@@ -277,13 +175,13 @@ window.Quiz = (function () {
     const card = el("div", "qz-card qz-end"); root.appendChild(card);
     card.appendChild(el("div", "qz-kind", LV[i][1] + " round done"));
     card.appendChild(el("div", "qz-big", fmt(state.score) + " / " + n));
-    card.appendChild(el("p", "", pct >= .85 ? "Excellent. You know this level well." : pct >= .6 ? "Good going. A few gaps left to explore." : "A good start. The map explains every block in plain words."));
+    card.appendChild(el("p", "", pct >= .85 ? "Excellent. You know this level well." : pct >= .6 ? "Good going. A few gaps left to explore." : "A good start. The Dictionary explains every term in plain words."));
     const row = el("div", "cta");
     const again = el("button", "qz-next", "Play again"); again.onclick = () => play(state.level); row.appendChild(again);
     if (i < 2 && pct >= .6) { const up = el("button", "qz-next primary", "Try " + LV[i + 1][1]); up.onclick = () => play(LV[i + 1][0]); row.appendChild(up); }
     const other = el("button", "qz-next", "Pick a level"); other.onclick = start; row.appendChild(other);
     card.appendChild(row);
-    const m = el("p", "meta", "New questions every round, built from this week's data. "); const a = el("a", "", "Explore the map"); a.href = "map.html"; m.appendChild(a);
+    const m = el("p", "meta", "Questions and their order change every round. "); const a = el("a", "", "Brush up in the Dictionary"); a.href = "dictionary.html"; m.appendChild(a);
     card.appendChild(m);
   }
 
