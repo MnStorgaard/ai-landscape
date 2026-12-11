@@ -83,6 +83,11 @@
       <h1>AI, made easy.</h1>
       <p class="sub">Pick a task. See what AI does with it. Try it yourself in 2 minutes. No tech talk.</p>
       <div class="btns">${btn("Start the tour", "#intro/0")}${btn("Jump to tasks", "#tasks", true)}</div>
+      <div class="explore">
+        <button class="xt" style="--c:#7F77DD" data-go="#quiz">${icon("bulb")}<b>Quiz</b><span>8 quick questions</span></button>
+        <button class="xt" style="--c:#2f6fd6" data-go="#words">${icon("book")}<b>Words</b><span>AI terms in plain English</span></button>
+        <button class="xt" style="--c:#1D9E75" data-go="#rules">${icon("shield")}<b>Your rights</b><span>EU rules, made simple</span></button>
+      </div>
       <div class="strip">${ready.map(u => `<button class="chip" style="--c:${u.color}" data-go="#uc/${u.id}/0/0">${icon(u.icon, 18)} ${esc(u.title)}</button>`).join("")}</div>
     </section>`;
   }
@@ -128,6 +133,104 @@
       <p>This site is the easy door into <a href="../index.html">AI Landscape</a>, a detailed map of AI assistants, features and terms.</p>
       <div class="btns" style="justify-content:flex-start">${btn("Pick a task", "#tasks")}</div>
     </section>`;
+  }
+
+
+  // ---------- Quiz (questions from ../data/quiz.js) ----------
+  let QZ = null;
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+  function newRound() {
+    const cfg = window.GUIDE_QUIZ, all = window.QUESTIONS || [];
+    let qs = [];
+    Object.entries(cfg.mix).forEach(([lvl, n]) => { qs = qs.concat(shuffle(all.filter(q => q.level === lvl)).slice(0, n)); });
+    QZ = { qs: qs.map(q => ({ q, opts: shuffle([q.right].concat(q.wrong)) })), i: 0, score: 0, answered: false };
+  }
+  function quiz() {
+    setColor("#7F77DD");
+    if (!QZ) {
+      app.innerHTML = `<section class="screen center pop float">
+        <div class="bubble">${icon("bulb")}</div>
+        <h1>How much do you know about AI?</h1>
+        <p class="sub">${window.GUIDE_QUIZ.roundSize} quick questions. No tricks. You'll learn something either way.</p>
+        <div class="btns">${btn("Start the quiz", "#quiz/go")}</div>
+        <p class="small">Want it harder? <a href="../quiz.html">5 levels on the full quiz</a></p></section>`;
+      return;
+    }
+    const n = QZ.qs.length;
+    if (QZ.i >= n) {
+      const s = QZ.score, pct = s / n;
+      const [emo, msg] = pct === 1 ? ["🏆", "Perfect score! You know your AI."] : pct >= .75 ? ["🎉", "Great job! You're ahead of most people."] : pct >= .5 ? ["👍", "Good start. You're learning fast."] : ["🌱", "Everyone starts somewhere. Try a task to learn by doing."];
+      app.innerHTML = `<section class="screen center"><div class="confetti">${emo}</div>
+        <h1>${s} of ${n} right</h1><p class="sub">${msg}</p>
+        <div class="btns">${btn("Play again", "#quiz/go")}${btn("Learn the words", "#words", true)}</div>
+        <p class="small" style="margin-top:22px">Ready for harder questions? <a href="../quiz.html">Try the full quiz</a></p></section>`;
+      return;
+    }
+    const cur = QZ.qs[QZ.i], q = cur.q;
+    app.innerHTML = `<section class="screen">${dots(n, QZ.i)}
+      <div class="step">Question ${QZ.i + 1} of ${n} · ${q.level === "beginner" ? "Easy" : "Medium"}</div>
+      <h2 class="qq">${esc(q.q)}</h2>
+      <div class="opts">${cur.opts.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+      <div id="fb"></div></section>`;
+    app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      if (QZ.answered) return;
+      QZ.answered = true;
+      const pick = cur.opts[+b.dataset.k], ok = pick === q.right;
+      if (ok) QZ.score++;
+      app.querySelectorAll(".opt").forEach(x => { const t = cur.opts[+x.dataset.k]; x.disabled = true; if (t === q.right) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+      const srcs = ((window.QUIZ_SOURCES || {})[q.id] || [q.source]).filter(Boolean);
+      document.getElementById("fb").innerHTML = `<div class="fb ${ok ? "ok" : "no"}">
+        <b>${ok ? "Correct! " : "Not quite. "}</b>${esc(q.why)}
+        <div class="small srcs">Sources: ${srcs.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(" · ")}</div></div>
+        <div class="btns">${btn(QZ.i === n - 1 ? "See my score" : "Next question", "#quiz/next")}</div>`;
+    });
+  }
+
+  // ---------- Words (meanings from ../data/dictionary.js) ----------
+  let wordFilter = "all";
+  function words() {
+    setColor("#2f6fd6");
+    const D = {}; (window.DICTIONARY || []).forEach(t => { D[t.id] = t; });
+    const G = window.GUIDE_WORD_GROUPS, W = window.GUIDE_WORDS;
+    app.innerHTML = `<section class="screen">
+      <h1>AI words, made simple</h1><p class="sub">${W.length} words you'll hear everywhere. One line each, with an everyday example.</p>
+      <input id="wq" class="search" type="search" placeholder="Search a word..." aria-label="Search words">
+      <div class="chips"><button class="fchip on" data-f="all">All</button>${G.map(g => `<button class="fchip" data-f="${g.id}" style="--c:${g.color}">${esc(g.name)}</button>`).join("")}</div>
+      <div class="words" id="wl"></div>
+      <p class="small" style="margin-top:20px">Meanings come from our <a href="../dictionary.html">full Dictionary</a>, with ${(window.DICTIONARY || []).length} terms, precise definitions and sources.</p></section>`;
+    const draw = () => {
+      const s = (document.getElementById("wq").value || "").toLowerCase();
+      document.getElementById("wl").innerHTML = W.filter(w => (wordFilter === "all" || w.group === wordFilter))
+        .filter(w => !s || (w.word + " " + ((D[w.id] || {}).plain || "") + " " + w.example).toLowerCase().includes(s))
+        .map((w, i) => { const g = G.find(x => x.id === w.group) || {}; const d = D[w.id] || {};
+          return `<div class="word" style="--c:${g.color};animation-delay:${i * 30}ms"><div class="ic">${icon(w.icon)}</div>
+            <div><b>${esc(w.word)}</b><p class="mean">${esc(d.plain || "")}</p><p class="ex">${esc(w.example)}</p>
+            <a class="small" href="../dictionary.html#${esc(w.id)}">Full definition →</a></div></div>`; }).join("") || `<p class="sub">No match. Try another word, or <a href="../dictionary.html">search the full Dictionary</a>.</p>`;
+    };
+    document.getElementById("wq").oninput = draw;
+    app.querySelectorAll(".fchip").forEach(b => b.onclick = () => { wordFilter = b.dataset.f; app.querySelectorAll(".fchip").forEach(x => x.classList.toggle("on", x === b)); draw(); });
+    app.querySelectorAll(".fchip").forEach(x => x.classList.toggle("on", x.dataset.f === wordFilter));
+    draw();
+  }
+
+  // ---------- Rules (facts and sources from ../data/rules.js) ----------
+  const fmtDate = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  function rules() {
+    setColor("#1D9E75");
+    const S = (window.RULES_META || {}).sources || {}, today = new Date().toISOString().slice(0, 10);
+    const T = window.GUIDE_RULES_TIMELINE;
+    app.innerHTML = `<section class="screen">
+      <h1>Your rights with AI in the EU</h1>
+      <p class="sub">The EU has rules for AI. Here's what they mean for you, in 2 minutes.</p>
+      <div class="tline">${T.map((t, i) => `<div class="tl" style="animation-delay:${i * 200}ms"><span class="ty">${esc(t.year)}</span><span>${esc(t.text)}</span></div>`).join('<i class="tlx"></i>')}</div>
+      <div class="rights">${window.GUIDE_RIGHTS.map((r, i) => { const src = S[r.source] || {}; const past = r.since <= today;
+        return `<div class="rcard" style="--c:${r.color};animation-delay:${i * 80}ms">
+          <div class="rh"><div class="ic">${icon(r.icon)}</div><span class="badge ${past ? "ok" : ""}">${past ? "Since" : "From"} ${fmtDate(r.since)}</span></div>
+          <b>${esc(r.title)}</b><p>${esc(r.text)}</p><p class="ex">${esc(r.example)}</p>
+          ${r.note ? `<p class="small">${esc(r.note)}</p>` : ""}
+          <p class="small src">Source: <a href="${esc(src.url || "#")}" target="_blank" rel="noopener">${esc(src.name || r.source)}</a> · ${esc(r.confidence)}</p></div>`; }).join("")}</div>
+      <p class="small">A learning page, not legal advice. Checked ${esc((window.RULES_META || {}).asOf || "")}.
+        Want the details: risk levels, fines and related laws? <a href="../rules.html">See the full Rules page</a>.</p></section>`;
   }
 
   // ---------- Use cases ----------
@@ -261,8 +364,11 @@
   function route() {
     const [a, b, c, d] = location.hash.replace(/^#/, "").split("/");
     window.scrollTo(0, 0);
-    const page = a === "pick" ? "tasks" : a === "uc" ? "tasks" : a === "intro" ? "home" : (a || "home");
+    const page = a === "pick" || a === "uc" ? "tasks" : a === "intro" ? "home" : (a || "home");
     document.querySelectorAll(".g-nav a[href^='#']").forEach(x => x.classList.toggle("on", x.getAttribute("href") === "#" + page));
+    if (a === "quiz") { if (b === "go") { newRound(); history.replaceState(null, "", "#quiz/q"); } else if (b === "next" && QZ) { QZ.i++; QZ.answered = false; history.replaceState(null, "", "#quiz/q"); } else if (!b) QZ = null; return quiz(); }
+    if (a === "words") return words();
+    if (a === "rules") return rules();
     if (a === "tasks" || a === "pick") tasks();
     else if (a === "about") about();
     else if (a === "intro") intro(Math.max(0, Math.min(window.INTRO.length - 1, +b || 0)));
