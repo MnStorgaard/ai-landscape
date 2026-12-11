@@ -17,7 +17,17 @@ const LEVELS = ["beginner", "intermediate", "advanced"], seen = new Set();
   if (!q.source || !/^https?:\/\/\S+$/.test(q.source.url) || !q.source.name) errors.push(at + "source missing");
   if (!["verified", "reported", "synthesis"].includes(q.confidence) || !/^\d{4}-\d{2}-\d{2}$/.test(q.asOf)) errors.push(at + "confidence/asOf");
   if (!q.why) errors.push(at + "no explanation");
+  // Giveaways: the right answer stands out by length, or only some options carry a year or a hint in brackets.
+  if (q.right && q.wrong) {
+    const longestWrong = Math.max(...q.wrong.map(w => w.length));
+    if (q.right.length > longestWrong * 1.15) errors.push(at + "right answer is clearly the longest");
+    const opts = [q.right].concat(q.wrong), yr = o => /\b(1[89]|20)\d\d\b/.test(o), br = o => /[()]/.test(o);
+    if (opts.some(yr) && !opts.every(yr)) errors.push(at + "only some options contain a year");
+    if (opts.some(br) && !opts.every(br)) errors.push(at + "only some options contain brackets");
+  }
 });
+const longest = (W.QUESTIONS || []).filter(q => q.right.length > Math.max(...q.wrong.map(w => w.length))).length;
+if (longest > W.QUESTIONS.length * 0.4) errors.push("Right answer is the longest option in " + longest + " of " + W.QUESTIONS.length + " questions (max 40%)");
 (W.PUZZLES || []).forEach(p => {
   const right = p.slots.flat();
   right.concat(p.wrong).forEach(id => { if (!W.FEATURES[id]) errors.push("Puzzle " + p.id + ": unknown feature " + id + " (puzzle will be skipped)"); });
