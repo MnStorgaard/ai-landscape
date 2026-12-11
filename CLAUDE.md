@@ -37,13 +37,16 @@ using one shared taxonomy. Starting point: an interactive map of AI assistant fe
 - `data/dictionary.js` — the Dictionary page's terms: one "is a kind of" tree (one parent per term), plus uses / alsoKindOf / covers links,
   vendorNames as labels, and links to map features. Field meanings at the top of the file. Not part of the weekly automatic update (yet).
   Structure rules: models vs systems split (ISO/IEC 22989, EU AI Act); Generative AI and Agentic AI are umbrella terms; correctness > simplicity (Martin, 2026-12-10).
+- `data/rules.js` — the Rules page (rules.html + rules.js): EU rules for AI. Timeline, AI Act as five questions, law and standard cards,
+  worked example, moving parts. Sources typed official / interpretation. Learning page, not legal advice (Martin, 2026-12-10).
+  Definitions stay in the Dictionary; Rules holds duties and dates. Weekly run may edit it; dates change only on official sources.
 - `model.js` — joins catalog to the map/table (fills texts, terms and byVendor per block; auto-places new features). Load after the data files.
 - `index.html` — Home (start page: hook, tiles per page). `map.html` + `app.js` — the map; `matrix.html` + `matrix.js` — features x vendors table; `terms.js` — term switcher.
 - All pages share `style.css` (one width, one header/footer) and `site.js` (header, footer with AI disclaimer, first-visit welcome, helpers).
   Pages: `index.html` (Home), `map.html` (Map, deep links `#<block>` / `#story-<id>`), `matrix.html` (Compare, `?f=<feature>`), `vendor.html?v=<id>`, `updates.html`, `about.html` (intro, how to read, AI disclaimer, credits).
 - `quiz.html` + `quiz.js` — quiz page ("Do I know AI?"): tests general practitioner knowledge, not site trivia (Martin, 2026-12-11). Hand-written in `data/quiz.js`: QUESTIONS (10 per level: spot the difference / pick the right tool / myth or fact, each linked to a Dictionary term + source) and PUZZLES (pick building blocks; use catalog feature ids). Rounds of 10, random order. Not touched by the weekly update. Check with `node tools/check-quiz.js`.
 - `tools/validate.js` — safety check for the automatic weekly update; `UPDATE.md` — the weekly run's instructions.
-- Weekly updates are fully automatic for CONTENT only (data/catalog.js); never UI/framework (Martin, 2026-12-10). Each run adds an UPDATE_LOG entry (summary + items) usable for a newsletter.
+- Weekly updates are fully automatic for CONTENT only (data/catalog.js, data/rules.js); never UI/framework (Martin, 2026-12-10). Each run adds an UPDATE_LOG entry (summary + items) usable for a newsletter.
 - Works by double-clicking; no server, no build. To change content, edit `data/catalog.js`.
 - Scoping doc (approved 2026-12-10): https://claude.ai/artifact/X87BWaaCECp3Vepq54hYEX — phases 1-5.
 

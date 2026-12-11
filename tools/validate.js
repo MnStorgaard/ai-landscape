@@ -81,12 +81,56 @@ if (fs.existsSync(dictFile)) {
   });
 }
 
+// Rules page (data/rules.js): sources typed, required fields, dates valid, dictionary links exist.
+const rulesFile = path.join(root, "data/rules.js");
+if (fs.existsSync(rulesFile)) {
+  let R; try { R = load(fs.readFileSync(rulesFile, "utf8")); } catch (e) { err("rules.js does not load: " + e.message); R = {}; }
+  const rs = (R.RULES_META || {}).sources || {};
+  let dictIds = new Set();
+  if (fs.existsSync(dictFile)) { try { dictIds = new Set((load(fs.readFileSync(dictFile, "utf8")).DICTIONARY || []).map(t => t.id)); } catch (e) {} }
+  Object.entries(rs).forEach(([k, s]) => {
+    if (!["official", "interpretation"].includes(s.type)) err("Rules source " + k + ": type must be official or interpretation");
+    if (s.url !== null && !URL.test(s.url || "")) err("Rules source " + k + ": bad url");
+  });
+  const lawIds = new Set(["aiact"].concat((R.RULES_LAWS || []).map(l => l.id)));
+  const check = (at, x) => {
+    if (!rs[x.source]) err(at + "unknown source " + x.source);
+    (x.more || []).forEach(m => { if (!rs[m]) err(at + "unknown source " + m); });
+    if (!["verified", "reported", "synthesis"].includes(x.confidence)) err(at + "bad confidence");
+    if (x.confidence === "verified" && rs[x.source] && rs[x.source].type !== "official") err(at + "verified needs an official source");
+    if (!DAY.test(x.asOf || "")) err(at + "bad asOf");
+  };
+  (R.RULES_MILESTONES || []).forEach(m => {
+    const at = "Rules milestone " + m.date + " " + m.title + ": ";
+    if (!DAY.test(m.date || "")) err(at + "bad date"); if (m.moved && !DAY.test(m.moved)) err(at + "bad moved date");
+    if (!lawIds.has(m.law)) err(at + "unknown law " + m.law);
+    check(at, m);
+  });
+  (R.RULES_STEPS || []).forEach(st => {
+    const at = "Rules step " + st.id + ": "; check(at, st);
+    (st.points || []).forEach(p => { if (!p.t || !p.d) err(at + "point missing text"); if (p.source && !rs[p.source]) err(at + "unknown source " + p.source); });
+    (st.dict || []).forEach(d => { if (!dictIds.has(d)) err(at + "unknown dictionary term " + d); });
+  });
+  (R.RULES_LAWS || []).forEach(l => { const at = "Rules law " + l.id + ": "; check(at, l); if (!["law", "standard", "proposal", "withdrawn"].includes(l.kind)) err(at + "bad kind"); if (!l.what || !l.ai || !l.status) err(at + "missing text"); });
+  (R.RULES_WATCH || []).forEach(w => check("Rules watch " + w.title + ": ", w));
+}
+
 const base = process.argv[2];
 if (base) {
   const sh = c => execSync(c, { cwd: root, encoding: "utf8" });
   const changed = sh("git diff --name-only " + base + " -- .").split("\n").filter(Boolean);
-  const outside = changed.filter(f => f !== "data/catalog.js" && !f.startsWith("research/"));
-  if (outside.length) err("Weekly update may only change data/catalog.js. Also changed: " + outside.join(", "));
+  const outside = changed.filter(f => f !== "data/catalog.js" && f !== "data/rules.js" && !f.startsWith("research/"));
+  if (outside.length) err("Weekly update may only change data/catalog.js and data/rules.js. Also changed: " + outside.join(", "));
+  // Rules: a milestone's date may only change on an official source (Martin, 2026-12-10).
+  if (changed.includes("data/rules.js") && fs.existsSync(rulesFile)) {
+    let RB = {}; try { RB = load(sh("git show " + base + ":data/rules.js")); } catch (e) {}
+    const RN = load(fs.readFileSync(rulesFile, "utf8")), rsN = (RN.RULES_META || {}).sources || {};
+    const old = new Map((RB.RULES_MILESTONES || []).map(m => [m.law + "|" + m.title, m.date]));
+    (RN.RULES_MILESTONES || []).forEach(m => {
+      const k = m.law + "|" + m.title;
+      if (old.has(k) && old.get(k) !== m.date && (rsN[m.source] || {}).type !== "official") err("Rules milestone " + k + ": date changed without an official source");
+    });
+  }
   const B = load(sh("git show " + base + ":data/catalog.js"));
   const before = new Map((B.OFFERINGS || []).map(o => [o.feature + "|" + o.product, JSON.stringify(Object.assign({}, o, { asOf: null }))]));
   let n = 0;

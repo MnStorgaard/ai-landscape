@@ -5,7 +5,7 @@ is fully automatic with no human review. The run therefore has to be careful and
 
 ## Scope (hard rules)
 
-- Edit **only `data/catalog.js`**. Never touch HTML, JS, CSS, CLAUDE.md or this file.
+- Edit **only `data/catalog.js` and `data/rules.js`**. Never touch HTML, JS, CSS, CLAUDE.md or this file.
 - Never change the `VENDORS` list or `FEATURE_GROUPS`. Martin owns those.
 - You may add or change FEATURES (new features go into an existing group), PRODUCTS, OFFERINGS and CHANGES,
   and you must add one UPDATE_LOG entry.
@@ -36,8 +36,9 @@ is fully automatic with no human review. The run therefore has to be careful and
    - `summary`: 2-3 plain sentences a newsletter could open with (the week's most important changes)
    - `items`: every change you made, each `{ type: "added" | "changed" | "removed" | "renamed", vendor, text, source }`
    - If nothing changed, still add an entry saying so and listing what was re-checked.
-7. Run `node tools/validate.js origin/main`. Fix every problem it lists.
-8. Commit with message `Weekly content update YYYY-MM-DD` and push to `main`. GitHub Pages publishes it.
+7. Rules check (`data/rules.js`), see "Rules content" below.
+8. Run `node tools/validate.js origin/main`. Fix every problem it lists.
+9. Commit with message `Weekly content update YYYY-MM-DD` and push to `main`. GitHub Pages publishes it.
 
 ## Content rules
 
@@ -47,3 +48,22 @@ is fully automatic with no human review. The run therefore has to be careful and
 - `null` always means "not checked", never "no".
 - Write facts in your own words. Do not copy vendor text beyond a few words.
 - Do not delete entries because you could not find them; mark `status: "unknown"` and say so in a note.
+
+## Rules content (data/rules.js)
+
+Martin decided (2026-12-10): rely primarily on official sources; add trusted, validated interpretations where they help;
+always label the source type. This is a learning page, not legal advice: describe, never advise.
+
+1. Check these for anything new since last run:
+   - AI Act Service Desk timeline and FAQ: https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act
+   - AI Office / digital-strategy news: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+   - European Parliament Legislative Train, Digital Omnibus (data): https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-digital-package
+   - AI Act standardisation: https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation
+   - EDPB news, ENISA (CRA), ESMA (DORA), Danish Agency for Digital Government (digst.dk)
+2. Every source in `RULES_META.sources` has `type`: `official` (EU institution, EU agency or national authority) or
+   `interpretation` (law firm, standards-body summary, specialist press). `verified` needs an official source.
+3. A milestone date may only change on an official source (the safety check enforces this). An interpretation may add
+   context in `more` or a `reported` item in `RULES_WATCH`, never overwrite an official date.
+4. When something in `RULES_WATCH` is adopted, move it into `RULES_LAWS` / `RULES_MILESTONES` with the official source.
+5. Log every rules change in the same UPDATE_LOG entry (vendor: "EU rules").
+6. Definitions belong in `data/dictionary.js`, not here.
