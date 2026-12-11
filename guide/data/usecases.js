@@ -38,7 +38,7 @@ window.INTRO = [
     text: "Think of a fast, eager intern. Great start, but you check the work." },
   { icon: "rocket", anim: "pop",
     title: "Let's try it on something real.",
-    text: "Pick a task. You'll see the result and get a prompt to copy. About 2 minutes." }
+    text: "Pick a guide. You'll see the result and get a prompt to copy. About 2 minutes." }
 ];
 
 window.EXTRA_TOOLS = {

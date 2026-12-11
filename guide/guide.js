@@ -81,8 +81,8 @@
     app.innerHTML = `<section class="screen center pop">
       <div class="hero-icons">${["chat", "plane", "bulb", "app", "image"].map((n, i) => `<span style="animation-delay:${i * 90}ms">${icon(n)}</span>`).join("")}</div>
       <h1>AI, made easy.</h1>
-      <p class="sub">Pick a task. See what AI does with it. Try it yourself in 2 minutes. No tech talk.</p>
-      <div class="btns">${btn("Start the tour", "#intro/0")}${btn("Jump to tasks", "#tasks", true)}</div>
+      <p class="sub">Pick a guide. See what AI does. Try it yourself in 2 minutes. No tech talk.</p>
+      <div class="btns">${btn("Start the tour", "#intro/0")}${btn("Browse the guides", "#guides", true)}</div>
       <div class="explore">
         <button class="xt" style="--c:#7F77DD" data-go="#quiz">${icon("bulb")}<b>Quiz</b><span>8 quick questions</span></button>
         <button class="xt" style="--c:#2f6fd6" data-go="#words">${icon("book")}<b>Words</b><span>AI terms in plain English</span></button>
@@ -100,15 +100,15 @@
       ${dots(I.length, n)}
       <div class="bubble">${icon(s.icon)}</div>
       <h1>${esc(s.title)}</h1><p class="sub">${esc(s.text)}</p>
-      <div class="btns">${n > 0 ? btn("Back", "#intro/" + (n - 1), true) : ""}${btn(last ? "Pick a task" : "Next", last ? "#tasks" : "#intro/" + (n + 1))}</div>
-      ${last ? "" : '<p><button class="link" data-go="#tasks">Skip intro</button></p>'}
+      <div class="btns">${n > 0 ? btn("Back", "#intro/" + (n - 1), true) : ""}${btn(last ? "Pick a guide" : "Next", last ? "#guides" : "#intro/" + (n + 1))}</div>
+      ${last ? "" : '<p><button class="link" data-go="#guides">Skip intro</button></p>'}
     </section>`;
   }
 
   function tasks() {
     setColor(BLUE);
     app.innerHTML = `<section class="screen">
-      <h1>What do you want help with?</h1><p class="sub">Pick one. Most take about 2 minutes.</p>
+      <div class="step">Guides</div><h1>What do you want help with?</h1><p class="sub">Short how-tos for everyday life. Most take about 2 minutes.</p>
       <div class="tiles">${window.USE_CASES.map((u, i) => {
         const done = store.get("guide-done-" + u.id);
         const tag = !u.ready ? '<span class="tag">Coming soon</span>' : done ? '<span class="tag ok">Done ✓</span>' : u.levels ? `<span class="tag lv">${u.levels.length} levels</span>` : "";
@@ -125,13 +125,13 @@
       <h1>About</h1>
       <p class="sub">A friendly first step into AI, for busy people who don't care about the tech.</p>
       <h3>How it works</h3>
-      <p>Pick a task, see a typical result, copy a first prompt and try it in a free tool. Some tasks have levels, so you can go further when you're ready.</p>
+      <p>Pick a guide, see a typical result, copy a first prompt and try it in a free tool. Some guides have levels, so you can go further when you're ready.</p>
       <h3>Can I trust it?</h3>
       <p>Everything here is written with AI and not checked by a person. It will contain mistakes. Example answers are just examples. Tool facts (free plan, EU) show a date and how sure we are: <b>verified</b> means from the tool maker's own pages, <b>reported</b> means from news or reviews, <b>synthesis</b> means our own reading.</p>
       <p>AI assistants are designed to be helpful and keep you engaged. That is not the same as being right. Check anything that matters.</p>
       <h3>Want more depth?</h3>
       <p>This site is the easy door into <a href="../index.html">AI Landscape</a>, a detailed map of AI assistants, features and terms.</p>
-      <div class="btns" style="justify-content:flex-start">${btn("Pick a task", "#tasks")}</div>
+      <div class="btns" style="justify-content:flex-start">${btn("Pick a guide", "#guides")}</div>
     </section>`;
   }
 
@@ -159,7 +159,7 @@
     const n = QZ.qs.length;
     if (QZ.i >= n) {
       const s = QZ.score, pct = s / n;
-      const [emo, msg] = pct === 1 ? ["🏆", "Perfect score! You know your AI."] : pct >= .75 ? ["🎉", "Great job! You're ahead of most people."] : pct >= .5 ? ["👍", "Good start. You're learning fast."] : ["🌱", "Everyone starts somewhere. Try a task to learn by doing."];
+      const [emo, msg] = pct === 1 ? ["🏆", "Perfect score! You know your AI."] : pct >= .75 ? ["🎉", "Great job! You're ahead of most people."] : pct >= .5 ? ["👍", "Good start. You're learning fast."] : ["🌱", "Everyone starts somewhere. Try a guide to learn by doing."];
       app.innerHTML = `<section class="screen center"><div class="confetti">${emo}</div>
         <h1>${s} of ${n} right</h1><p class="sub">${msg}</p>
         <div class="btns">${btn("Play again", "#quiz/go")}${btn("Learn the words", "#words", true)}</div>
@@ -288,14 +288,14 @@
 
   function useCase(id, li, si) {
     const u = window.USE_CASES.find(x => x.id === id && x.ready);
-    if (!u) return go("#tasks");
+    if (!u) return go("#guides");
     setColor(u.color);
     const L = levelsOf(u);
     li = Math.max(0, Math.min(L.length - 1, li));
     const lvl = L[li], n = lvl.steps.length;
     si = Math.max(0, Math.min(n, si));
     const top = levelBar(u, L, li);
-    const prevHref = si > 0 ? `#uc/${u.id}/${li}/${si - 1}` : li > 0 ? `#uc/${u.id}/${li - 1}/${L[li - 1].steps.length}` : "#tasks";
+    const prevHref = si > 0 ? `#uc/${u.id}/${li}/${si - 1}` : li > 0 ? `#uc/${u.id}/${li - 1}/${L[li - 1].steps.length}` : "#guides";
     let html;
     if (si < n) {
       const s = lvl.steps[si];
@@ -313,7 +313,7 @@
         <p class="sub">${nextLevel ? `Try what you have, or go on to level ${li + 2}: ${esc(nextLevel.title.toLowerCase())}.` : "Open an assistant, paste the prompt, and see what you get."}</p>
         <div class="btns">
           ${nextLevel ? btn(`Level ${li + 2}: ${esc(nextLevel.name)}`, `#uc/${u.id}/${li + 1}/0`) : other ? btn(`Next: ${esc(other.title)}`, `#uc/${other.id}/0/0`, false, `--c:${other.color}`) : ""}
-          ${btn("All tasks", "#tasks", true)}
+          ${btn("All guides", "#guides", true)}
         </div>
         <p class="small" style="margin-top:22px">Curious how it works? <a href="../index.html">Dive deeper</a></p></div>`;
     }
@@ -364,12 +364,12 @@
   function route() {
     const [a, b, c, d] = location.hash.replace(/^#/, "").split("/");
     window.scrollTo(0, 0);
-    const page = a === "pick" || a === "uc" ? "tasks" : a === "intro" ? "home" : (a || "home");
+    const page = a === "pick" || a === "uc" || a === "tasks" ? "guides" : a === "intro" ? "home" : (a || "home");
     document.querySelectorAll(".g-nav a[href^='#']").forEach(x => x.classList.toggle("on", x.getAttribute("href") === "#" + page));
     if (a === "quiz") { if (b === "go") { newRound(); history.replaceState(null, "", "#quiz/q"); } else if (b === "next" && QZ) { QZ.i++; QZ.answered = false; history.replaceState(null, "", "#quiz/q"); } else if (!b) QZ = null; return quiz(); }
     if (a === "words") return words();
     if (a === "rules") return rules();
-    if (a === "tasks" || a === "pick") tasks();
+    if (a === "guides" || a === "tasks" || a === "pick") tasks();
     else if (a === "about") about();
     else if (a === "intro") intro(Math.max(0, Math.min(window.INTRO.length - 1, +b || 0)));
     else if (a === "uc") useCase(b, +c || 0, +d || 0);
