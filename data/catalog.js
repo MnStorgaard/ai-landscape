@@ -28,7 +28,9 @@ window.CATALOG_META = {
     { name: "9to5Google — OpenAI expands ChatGPT dots to Europe (2 Dec 2026)", url: "https://9to5google.com/2026/12/02/openai-expands-chatgpt-dots-to-europe-as-new-capabilities-arrive/" },
     { name: "Amazon — Alexa+ international launch (updated 28 Oct 2026)", url: "https://www.aboutamazon.com/news/devices/alexa-plus-international-launch" },
     { name: "Amazon EU — Alexa+ in Europe (4 Jun 2026)", url: "https://www.aboutamazon.eu/news/devices/how-europe-celebrated-the-new-alexa-next-generation-ai-assistant" },
-    { name: "Wondershare Filmora — Qwen AI review (video test)", url: "https://filmora.wondershare.com/video-editor-review/qwen-ai-review.html" }
+    { name: "Wondershare Filmora — Qwen AI review (video test)", url: "https://filmora.wondershare.com/video-editor-review/qwen-ai-review.html" },
+    { name: "Lovable — Subscription plans (docs, used by the guided version)", url: "https://docs.lovable.dev/introduction/subscription-plans" },
+    { name: "Bolt — Pricing (used by the guided version)", url: "https://www.bolt.new/pricing" }
   ]
 };
 

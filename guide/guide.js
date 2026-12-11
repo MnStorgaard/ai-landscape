@@ -1,10 +1,14 @@
-// Guided beginner version: renders the tour from data/usecases.js and tool facts from ../data/catalog.js.
-// Routes (hash): #intro/<n>  #pick  #uc/<id>/<step>   (steps: 0 see it, 1 try it, 2 good to know, 3 done)
+// Guided beginner site: renders everything from data/usecases.js; tool facts from ../data/catalog.js.
+// Routes (hash): #home  #intro/<n>  #tasks  #about  #uc/<id>/<level>/<step>
+// Simple cases (no `levels`) become one level with steps: ba -> prompt -> gtk. A "done" screen ends every level.
 (function () {
   const app = document.getElementById("app");
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const BLUE = "#2f6fd6";
+  const setColor = c => document.documentElement.style.setProperty("--c", c);
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
-  // Simple line icons (24x24, stroke = currentColor)
+  // Line icons (24x24, stroke = currentColor)
   const P = {
     chat: '<path d="M4 5h16v11H9l-5 4z"/>',
     wand: '<path d="M4 20 15 9M14 4v3M19 9h-3M18 5l-2 2M12 6h-2M6 12V10"/>',
@@ -19,57 +23,190 @@
     plug: '<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/>',
     check: '<path d="M5 12l4 4 10-10"/>',
     shield: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
-    down: '<path d="M12 5v14M6 13l6 6 6-6"/>'
+    down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+    book: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6M20 4v14h-6"/>',
+    link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 6v2M12 16v2"/>',
+    leaf: '<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15zM5 19l7-7"/>',
+    food: '<path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>'
   };
-  const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n] || P.spark}</svg>`;
-  const dots = (n, at) => `<div class="dots">${Array.from({ length: n }, (_, i) => `<i class="${i === at ? "on" : ""}"></i>`).join("")}</div>`;
+  const icon = (n, size) => `<svg ${size ? `width="${size}" height="${size}"` : ""} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.spark}</svg>`;
+  const dots = (n, at) => `<div class="dots" aria-label="Step ${at + 1} of ${n}">${Array.from({ length: n }, (_, i) => `<i class="${i === at ? "on" : i < at ? "past" : ""}"></i>`).join("")}</div>`;
   const go = h => { location.hash = h; };
+  const btn = (label, to, ghost, style) => `<button class="btn ${ghost ? "ghost" : ""}" data-go="${to}" ${style ? `style="${style}"` : ""}>${label}</button>`;
 
-  // Tool facts from the catalog: one card per vendor, with plan, EU status, confidence and date
-  function toolCard(vendorId, featureId) {
+  // ---------- Tool cards ----------
+  function catalogTool(vendorId, featureId) {
     const V = (window.VENDORS || []).find(v => v.id === vendorId);
-    const offs = (window.OFFERINGS || []).filter(o => o.vendor === vendorId && o.feature === featureId && o.status !== "no");
-    const o = offs[0];
+    const o = (window.OFFERINGS || []).find(x => x.vendor === vendorId && x.feature === featureId && x.status !== "no");
     if (!V || !o) return "";
     const prod = (window.PRODUCTS || []).find(p => p.id === o.product) || {};
     const chat = (window.OFFERINGS || []).find(x => x.vendor === vendorId && x.feature === "chat") || {};
     const plan = o.minPlan === "free" ? '<span class="badge ok">Free to start</span>' : '<span class="badge">Paid plan</span>';
     const eu = o.eu === "yes" ? "Available in the EU" : o.eu === "no" ? "Not in the EU" : o.eu === "delayed" ? "Delayed in the EU"
       : chat.eu === "yes" ? "App available in the EU" : "EU: not checked";
+    const feat = o.name && o.name !== (prod.name || V.product) ? `<span class="small">Look for: ${esc(o.name)}</span>` : "";
     return `<a class="tool" href="${esc(prod.url || "#")}" target="_blank" rel="noopener">
-      <b>${esc(prod.name || V.product)}</b><span class="small">by ${esc(V.name)}</span>${plan}
+      <b>${esc(prod.name || V.product)}</b><span class="small">by ${esc(V.name)}</span>${feat}${plan}
       <span class="facts">${eu}<br>${esc(o.confidence)} · checked ${esc(o.asOf)}</span></a>`;
+  }
+  function extraTool(id) {
+    const t = (window.EXTRA_TOOLS || {})[id];
+    if (!t) return "";
+    return `<a class="tool" href="${esc(t.url)}" target="_blank" rel="noopener">
+      <b>${esc(t.name)}</b><span class="badge ok">Free to start</span>
+      <span class="small">${esc(t.free)}. ${esc(t.paid)}.</span>
+      <span class="facts">${t.eu === "yes" ? "Available in the EU" : "EU: not checked"}<br>${esc(t.confidence)} · checked ${esc(t.asOf)}</span></a>`;
+  }
+
+  // ---------- Pages ----------
+  function home() {
+    setColor(BLUE);
+    const ready = window.USE_CASES.filter(u => u.ready);
+    app.innerHTML = `<section class="screen center pop">
+      <div class="hero-icons">${["chat", "plane", "bulb", "app", "image"].map((n, i) => `<span style="animation-delay:${i * 90}ms">${icon(n)}</span>`).join("")}</div>
+      <h1>AI, made easy.</h1>
+      <p class="sub">Pick a task. See what AI does with it. Try it yourself in 2 minutes. No tech talk.</p>
+      <div class="btns">${btn("Start the tour", "#intro/0")}${btn("Jump to tasks", "#tasks", true)}</div>
+      <div class="strip">${ready.map(u => `<button class="chip" style="--c:${u.color}" data-go="#uc/${u.id}/0/0">${icon(u.icon, 18)} ${esc(u.title)}</button>`).join("")}</div>
+    </section>`;
   }
 
   function intro(n) {
     const I = window.INTRO, s = I[n];
-    document.documentElement.style.setProperty("--c", "#2f6fd6");
+    setColor(BLUE);
     const last = n === I.length - 1;
-    app.innerHTML = `<section class="screen center ${s.anim === "pop" ? "pop float" : "pop float"}" key="${n}">
+    app.innerHTML = `<section class="screen center pop float">
       ${dots(I.length, n)}
       <div class="bubble">${icon(s.icon)}</div>
       <h1>${esc(s.title)}</h1><p class="sub">${esc(s.text)}</p>
-      <div class="btns">
-        ${n > 0 ? `<button class="btn ghost" data-go="#intro/${n - 1}">Back</button>` : ""}
-        <button class="btn" data-go="${last ? "#pick" : "#intro/" + (n + 1)}">${last ? "Pick a task" : "Next"}</button>
-      </div>
-      ${n === 0 ? '<p><button class="link" data-go="#pick">Skip intro</button></p>' : ""}
+      <div class="btns">${n > 0 ? btn("Back", "#intro/" + (n - 1), true) : ""}${btn(last ? "Pick a task" : "Next", last ? "#tasks" : "#intro/" + (n + 1))}</div>
+      ${last ? "" : '<p><button class="link" data-go="#tasks">Skip intro</button></p>'}
     </section>`;
   }
 
-  function pick() {
-    document.documentElement.style.setProperty("--c", "#2f6fd6");
+  function tasks() {
+    setColor(BLUE);
     app.innerHTML = `<section class="screen">
-      <h1>What do you want help with?</h1><p class="sub">Pick one. Each takes about 2 minutes.</p>
-      <div class="tiles">${window.USE_CASES.map((u, i) => `
-        <button class="tile ${u.ready ? "" : "soon"}" style="--c:${u.color};animation-delay:${i * 60}ms" ${u.ready ? `data-go="#uc/${u.id}/0"` : "disabled"}>
-          ${u.ready ? "" : '<span class="tag">Coming soon</span>'}
-          <div class="ic">${icon(u.icon)}</div><b>${esc(u.title)}</b><span>${esc(u.hook)}</span>
-        </button>`).join("")}</div>
+      <h1>What do you want help with?</h1><p class="sub">Pick one. Most take about 2 minutes.</p>
+      <div class="tiles">${window.USE_CASES.map((u, i) => {
+        const done = store.get("guide-done-" + u.id);
+        const tag = !u.ready ? '<span class="tag">Coming soon</span>' : done ? '<span class="tag ok">Done ✓</span>' : u.levels ? `<span class="tag lv">${u.levels.length} levels</span>` : "";
+        return `<button class="tile ${u.ready ? "" : "soon"}" style="--c:${u.color};animation-delay:${i * 60}ms" ${u.ready ? `data-go="#uc/${u.id}/0/0"` : "disabled"}>
+          ${tag}<div class="ic">${icon(u.icon)}</div><b>${esc(u.title)}</b><span>${esc(u.hook)}</span></button>`;
+      }).join("")}</div>
       <p class="small" style="margin-top:22px">Want the full picture: every assistant, feature and term? <a href="../index.html">Dive deeper</a></p>
     </section>`;
   }
 
+  function about() {
+    setColor(BLUE);
+    app.innerHTML = `<section class="screen prose">
+      <h1>About</h1>
+      <p class="sub">A friendly first step into AI, for busy people who don't care about the tech.</p>
+      <h3>How it works</h3>
+      <p>Pick a task, see a typical result, copy a first prompt and try it in a free tool. Some tasks have levels, so you can go further when you're ready.</p>
+      <h3>Can I trust it?</h3>
+      <p>Everything here is written with AI and not checked by a person. It will contain mistakes. Example answers are just examples. Tool facts (free plan, EU) show a date and how sure we are: <b>verified</b> means from the tool maker's own pages, <b>reported</b> means from news or reviews, <b>synthesis</b> means our own reading.</p>
+      <p>AI assistants are designed to be helpful and keep you engaged. That is not the same as being right. Check anything that matters.</p>
+      <h3>Want more depth?</h3>
+      <p>This site is the easy door into <a href="../index.html">AI Landscape</a>, a detailed map of AI assistants, features and terms.</p>
+      <div class="btns" style="justify-content:flex-start">${btn("Pick a task", "#tasks")}</div>
+    </section>`;
+  }
+
+  // ---------- Use cases ----------
+  function levelsOf(u) {
+    if (u.levels) return u.levels;
+    return [{ name: u.title, title: u.title, steps: [
+      { type: "ba", heading: u.title, before: u.before, after: u.after },
+      { type: "prompt", heading: "Copy this, paste it into an AI assistant", prompt: u.prompt, tips: u.tips, feature: u.feature, tools: u.tools, toolsNote: "Any of these works. Pick one you already have." },
+      { type: "gtk", items: u.goodToKnow }
+    ] }];
+  }
+
+  const KIND = { concept: "Get it", ba: "See it", prompt: "Try it", gtk: "Good to know", ideas: "Get inspired", howto: "Do it" };
+
+  function renderStep(u, s) {
+    switch (s.type) {
+      case "concept":
+        return `<h2>${esc(s.heading)}</h2><div class="flow">${s.cards.map((c, i) => `
+          <div class="fcard" style="animation-delay:${i * 200}ms"><div class="ic">${icon(c.icon)}</div><b>${esc(c.title)}</b><span>${esc(c.text)}</span></div>`).join("")}</div>`;
+      case "ba": {
+        const after = s.after.mock
+          ? `<div class="mock"><div class="mock-bar"><span>${esc(s.after.mock.title)}</span><span id="score">0/${s.after.mock.items.length}</span></div>${s.after.mock.items.map(it => `<label class="mrow"><input type="checkbox"><span>${esc(it)}</span></label>`).join("")}</div>`
+          : `<div id="typed" data-text="${esc(s.after.text)}"></div>`;
+        return `<h2>${esc(s.heading)}</h2><div class="ba">
+          <div class="card before"><div class="lab">${esc(s.before.label)}</div>${esc(s.before.text)}</div>
+          <div class="arrow">${icon("down", 28)}</div>
+          <div class="card after"><div class="lab">${icon("spark", 16)} ${esc(s.after.label)}</div>${after}</div>
+        </div><p class="small center">Example of a typical result. Real answers vary.</p>`;
+      }
+      case "prompt": {
+        const cards = (s.tools || []).map(v => catalogTool(v, s.feature)).concat((s.extraTools || []).map(extraTool)).join("");
+        return `<h2>${esc(s.heading)}</h2>
+          <div class="prompt"><span id="ptext">${esc(s.prompt)}</span><button class="btn copy" id="copy">Copy</button></div>
+          <ul class="tips">${(s.tips || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+          <h3 class="th">Where to try it</h3>${s.toolsNote ? `<p class="small" style="margin:0">${esc(s.toolsNote)}</p>` : ""}
+          <div class="tools">${cards}</div>
+          <p class="small">"verified" = the maker's own pages, "reported" = news or reviews, "synthesis" = our own reading. Prices and limits change often.</p>`;
+      }
+      case "gtk":
+        return `<h2>Use it smart</h2><div class="gtk">${s.items.map((t, i) => `<div style="animation-delay:${i * 150}ms">${icon(i ? "shield" : "eye")}<span>${esc(t)}</span></div>`).join("")}</div>`;
+      case "ideas":
+        return `<h2>${esc(s.heading)}</h2><div class="ideas">${s.items.map((c, i) => `
+          <div class="idea" style="animation-delay:${i * 70}ms"><div class="ic">${icon(c.icon)}</div><b>${esc(c.title)}</b><span>${esc(c.text)}</span></div>`).join("")}</div>`;
+      case "howto":
+        return `<h2>${esc(s.heading)}</h2><ol class="howto">${s.items.map((t, i) => `<li style="animation-delay:${i * 90}ms"><span class="n">${i + 1}</span><span>${esc(t)}</span></li>`).join("")}</ol>`;
+    }
+    return "";
+  }
+
+  function levelBar(u, L, li) {
+    if (L.length < 2) return "";
+    return `<div class="levels">${L.map((l, i) => `<button class="lvl ${i === li ? "on" : i < li ? "past" : ""}" data-go="#uc/${u.id}/${i}/0">
+      <span class="ln">${i < li ? "✓" : i + 1}</span><span class="lt">${esc(l.name)}</span></button>`).join('<i class="lline"></i>')}</div>`;
+  }
+
+  function useCase(id, li, si) {
+    const u = window.USE_CASES.find(x => x.id === id && x.ready);
+    if (!u) return go("#tasks");
+    setColor(u.color);
+    const L = levelsOf(u);
+    li = Math.max(0, Math.min(L.length - 1, li));
+    const lvl = L[li], n = lvl.steps.length;
+    si = Math.max(0, Math.min(n, si));
+    const top = levelBar(u, L, li);
+    const prevHref = si > 0 ? `#uc/${u.id}/${li}/${si - 1}` : li > 0 ? `#uc/${u.id}/${li - 1}/${L[li - 1].steps.length}` : "#tasks";
+    let html;
+    if (si < n) {
+      const s = lvl.steps[si];
+      const label = L.length > 1 ? `Level ${li + 1} · ${KIND[s.type]}` : `${si + 1} · ${KIND[s.type]}`;
+      const next = si === 0 && s.type === "ba" && L.length === 1 ? "I want this" : si === n - 1 ? "Got it" : "Next";
+      html = `${top}${dots(n + 1, si)}<div class="step">${label}</div>${renderStep(u, s)}
+        <div class="btns">${btn("Back", prevHref, true)}${btn(next, `#uc/${u.id}/${li}/${si + 1}`)}</div>`;
+    } else {
+      const nextLevel = L[li + 1];
+      if (!nextLevel) store.set("guide-done-" + u.id, "1");
+      const others = window.USE_CASES.filter(x => x.ready && x.id !== u.id);
+      const other = others.find(x => !store.get("guide-done-" + x.id)) || others[0];
+      html = `${top}<div class="center">${dots(n + 1, n)}<div class="confetti">${nextLevel ? "⭐" : "🎉"}</div>
+        <h1>${nextLevel ? `Level ${li + 1} done!` : "You're ready to try it."}</h1>
+        <p class="sub">${nextLevel ? `Try what you have, or go on to level ${li + 2}: ${esc(nextLevel.title.toLowerCase())}.` : "Open an assistant, paste the prompt, and see what you get."}</p>
+        <div class="btns">
+          ${nextLevel ? btn(`Level ${li + 2}: ${esc(nextLevel.name)}`, `#uc/${u.id}/${li + 1}/0`) : other ? btn(`Next: ${esc(other.title)}`, `#uc/${other.id}/0/0`, false, `--c:${other.color}`) : ""}
+          ${btn("All tasks", "#tasks", true)}
+        </div>
+        <p class="small" style="margin-top:22px">Curious how it works? <a href="../index.html">Dive deeper</a></p></div>`;
+    }
+    app.innerHTML = `<section class="screen">${html}</section>`;
+    wire();
+  }
+
+  // ---------- Interactions after render ----------
   function typeOut(el, text) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; return; }
     let i = 0; el.classList.add("caret");
@@ -79,71 +216,43 @@
       if (i >= text.length) { clearInterval(t); el.classList.remove("caret"); }
     }, 18);
   }
-
-  function useCase(id, step) {
-    const u = window.USE_CASES.find(x => x.id === id && x.ready);
-    if (!u) return go("#pick");
-    document.documentElement.style.setProperty("--c", u.color);
-    const nav = (back, next, label) => `<div class="btns">
-      <button class="btn ghost" data-go="${back}">Back</button><button class="btn" data-go="${next}">${label}</button></div>`;
-    const head = (k, h) => `${dots(4, step)}<div class="step">${k}</div><h2>${h}</h2>`;
-    let html = "";
-    if (step === 0) {
-      html = `${head("1 · See it", esc(u.title))}
-        <div class="ba">
-          <div class="card before"><div class="lab">${esc(u.before.label)}</div>${esc(u.before.text)}</div>
-          <div class="arrow">${icon("down").replace("<svg", '<svg width="28" height="28"')}</div>
-          <div class="card after"><div class="lab">${icon("spark").replace("<svg", '<svg width="16" height="16"')} ${esc(u.after.label)}</div><div id="typed"></div></div>
-        </div><p class="small center">Example of a typical answer. Real answers vary.</p>${nav("#pick", `#uc/${u.id}/1`, "I want this")}`;
-    } else if (step === 1) {
-      html = `${head("2 · Try it", "Copy this, paste it into an AI assistant")}
-        <div class="prompt"><span id="ptext">${esc(u.prompt)}</span><button class="btn copy" id="copy">Copy</button></div>
-        <ul class="tips">${u.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-        <h3 style="margin:22px 0 2px;font-size:16px">Free tools that can do this</h3>
-        <p class="small" style="margin:0">Any of these works. Pick one you already have.</p>
-        <div class="tools">${u.tools.map(v => toolCard(v, u.feature)).join("")}</div>
-        <p class="small">Facts from the AI Landscape catalog. "verified" = vendor's own docs, "synthesis" = our own reading, not confirmed.</p>
-        ${nav(`#uc/${u.id}/0`, `#uc/${u.id}/2`, "Next")}`;
-    } else if (step === 2) {
-      html = `${head("3 · Good to know", "Use it smart")}
-        <div class="gtk">${u.goodToKnow.map((t, i) => `<div>${icon(i ? "shield" : "eye")}<span>${esc(t)}</span></div>`).join("")}</div>
-        ${nav(`#uc/${u.id}/1`, `#uc/${u.id}/3`, "Got it")}`;
-    } else {
-      const other = window.USE_CASES.find(x => x.ready && x.id !== u.id);
-      html = `<div class="center">${dots(4, 3)}<div class="confetti">🎉</div>
-        <h1>You're ready to try it.</h1><p class="sub">Open an assistant, paste the prompt, and see what you get.</p>
-        <div class="btns">
-          ${other ? `<button class="btn" style="--c:${other.color}" data-go="#uc/${other.id}/0">Next: ${esc(other.title)}</button>` : ""}
-          <button class="btn ghost" data-go="#pick">All tasks</button>
-        </div>
-        <p class="small" style="margin-top:22px">Curious how it works? <a href="${esc(u.deeper.href)}">${esc(u.deeper.text)}</a> · <a href="../index.html">Dive deeper</a></p></div>`;
-    }
-    app.innerHTML = `<section class="screen">${html}</section>`;
-    if (step === 0) setTimeout(() => { const el = document.getElementById("typed"); if (el) typeOut(el, u.after.text); }, 500);
+  function wire() {
+    const typed = document.getElementById("typed");
+    if (typed) setTimeout(() => typeOut(typed, typed.getAttribute("data-text")), 500);
+    const score = document.getElementById("score");
+    if (score) app.querySelectorAll(".mrow input").forEach(cb => cb.onchange = () => {
+      const all = app.querySelectorAll(".mrow input"), on = [...all].filter(x => x.checked).length;
+      score.textContent = `${on}/${all.length}` + (on === all.length ? " 🎉" : "");
+    });
     const c = document.getElementById("copy");
     if (c) c.onclick = () => {
+      const text = document.getElementById("ptext").textContent;
       const done = () => { c.textContent = "Copied ✓"; setTimeout(() => { c.textContent = "Copy"; }, 1800); };
-      (navigator.clipboard ? navigator.clipboard.writeText(u.prompt) : Promise.reject()).then(done, () => {
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(done, () => {
         const r = document.createRange(); r.selectNodeContents(document.getElementById("ptext"));
         const s = getSelection(); s.removeAllRanges(); s.addRange(r); c.textContent = "Press Ctrl/Cmd+C";
       });
     };
   }
 
+  // ---------- Router ----------
   function route() {
-    const [a, b, c] = location.hash.replace(/^#/, "").split("/");
+    const [a, b, c, d] = location.hash.replace(/^#/, "").split("/");
     window.scrollTo(0, 0);
-    if (a === "pick") pick();
-    else if (a === "uc") useCase(b, Math.max(0, Math.min(3, +c || 0)));
-    else intro(Math.max(0, Math.min(window.INTRO.length - 1, +b || 0)));
+    const page = a === "pick" ? "tasks" : a === "uc" ? "tasks" : a === "intro" ? "home" : (a || "home");
+    document.querySelectorAll(".g-nav a[href^='#']").forEach(x => x.classList.toggle("on", x.getAttribute("href") === "#" + page));
+    if (a === "tasks" || a === "pick") tasks();
+    else if (a === "about") about();
+    else if (a === "intro") intro(Math.max(0, Math.min(window.INTRO.length - 1, +b || 0)));
+    else if (a === "uc") useCase(b, +c || 0, +d || 0);
+    else home();
   }
 
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-go]");
     if (!t) return;
     e.preventDefault();
-    const h = t.getAttribute("data-go");
-    go(h === "intro" ? "#intro/0" : h);
+    go(t.getAttribute("data-go"));
   });
   window.addEventListener("hashchange", route);
   route();
