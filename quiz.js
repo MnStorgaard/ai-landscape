@@ -56,7 +56,8 @@ window.Quiz = (function () {
   const LV = [["beginner", "Beginner", "AI in daily life, and the basics."],
     ["intermediate", "Intermediate", "How it works, famous moments, common traps."],
     ["advanced", "Advanced", "Under the hood, risks and rules."],
-    ["expert", "Expert", "For people who build and work with AI."]];
+    ["expert", "Expert", "For people who build and work with AI."],
+    ["guru", "Guru", "Research-level. No guessing by elimination."]];
   let state = null;
 
   function start() {

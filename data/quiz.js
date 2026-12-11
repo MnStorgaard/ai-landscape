@@ -3,7 +3,7 @@
 // popular online AI quizzes (Pew, Internet Matters, Stanford HAI, Britannica): everyday AI, how it works,
 // myths, history and using AI wisely. Only facts that don't go stale: no market figures, no "latest model".
 //
-// QUESTIONS: 10 per level (beginner, intermediate, advanced, expert). A round shows all questions of one level in random order, options shuffled.
+// QUESTIONS: 10 per level (beginner, intermediate, advanced, expert, guru). A round shows all questions of one level in random order, options shuffled.
 //   theme:   everyday | how | myth | history | wise
 //   q, right, wrong[3], why (explanation + "did you know"), source {name, url}, confidence, asOf, reviewed
 
@@ -183,7 +183,48 @@ window.QUESTIONS = [
   Q("eu-banned", "expert", "wise", "Which of these uses of AI is banned outright under the EU AI Act?",
     "Social scoring that treats people unfairly", ["Using AI to screen job applications", "Chatbots that don't tell you they are an AI", "AI tools that create realistic images of real people"],
     "Social scoring is on the list of prohibited practices. Screening job applicants is allowed but high-risk with strict duties, and chatbots and deepfakes must be disclosed, not banned.",
-    WP("Artificial Intelligence Act", "Artificial_Intelligence_Act"), "reported")
+    WP("Artificial Intelligence Act", "Artificial_Intelligence_Act"), "reported"),
+  // ---------- Guru ----------
+  Q("attention", "guru", "how", "What does the attention mechanism in a transformer compute for each token?",
+    "A weighted mix of other tokens' information, by relevance", ["A list of earlier tokens it can safely forget", "The final probability of every possible next word", "Which of the model's layers that token should skip"],
+    "Each token compares itself with the others (queries and keys) and takes a relevance-weighted blend of their values. That is how a word picks up meaning from its context.",
+    WP("Attention Is All You Need", "Attention_Is_All_You_Need"), "reported"),
+  Q("chinchilla", "guru", "history", "DeepMind's 2022 \"Chinchilla\" study found that, for their compute budget, earlier large models were mostly what?",
+    "Too large, and trained on too little data", ["Too small, and trained on too much data", "Trained with a learning rate set too high", "Held back by short context windows"],
+    "Chinchilla showed that model size and training data should grow together, roughly 20 training tokens per parameter. A smaller model trained on more data beat much larger ones.",
+    WP("Neural scaling law", "Neural_scaling_law"), "reported"),
+  Q("moe", "guru", "how", "What is a mixture-of-experts (MoE) model?",
+    "A router sends each token to only a few sub-networks", ["Several full models answer and the majority wins", "Separate models per subject, picked by the user", "Human experts label the training data per domain"],
+    "Only a small share of the model's parameters runs for each token, so a huge model can be fairly cheap to run. Several well-known open-weight models use this design.",
+    WP("Mixture of experts", "Mixture_of_experts"), "reported"),
+  Q("reward-model", "guru", "how", "In RLHF, what does the reward model learn to do?",
+    "Predict which of two answers people would prefer", ["Write the answers that people would prefer", "Block harmful prompts before the model sees them", "Check answers for factual accuracy against sources"],
+    "People compare pairs of answers; a reward model learns to predict their preference. The chatbot is then optimised with reinforcement learning to score well on that reward.",
+    WP("Reinforcement learning from human feedback", "Reinforcement_learning_from_human_feedback"), "reported"),
+  Q("kv-cache", "guru", "how", "What is the KV cache used for when a model generates text?",
+    "Reusing earlier tokens' attention keys and values", ["Storing past chats so it remembers the user", "Caching answers to common prompts for reuse", "Keeping the model's weights in fast memory"],
+    "Without it, every new word would mean recomputing attention data for all previous tokens. The cache trades memory for speed, which is one reason long contexts are expensive.",
+    WP("Transformer (deep learning architecture)", "Transformer_(deep_learning_architecture)"), "reported"),
+  Q("lost-middle", "guru", "how", "What does the \"lost in the middle\" finding (Liu et al., 2023) say about long contexts?",
+    "Facts in the middle of a long input are used least well", ["Models forget the start of a long input first", "Models ignore the end of a long input, mid-answer", "Accuracy drops evenly the longer the input gets"],
+    "Performance is often best when the relevant information is at the start or end of the input, and worst when it is buried in the middle: a U-shaped curve.",
+    { name: "Liu et al., Lost in the Middle (arXiv 2307.03172)", url: "https://arxiv.org/abs/2307.03172" }, "reported"),
+  Q("constitutional", "guru", "history", "Anthropic's \"Constitutional AI\" (2022) trains harmlessness mainly with what?",
+    "AI feedback guided by a written list of principles", ["Human ratings of every answer from paid reviewers", "A blocklist of forbidden words and sensitive topics", "Legal review of all the data used in training"],
+    "The model critiques and revises its own answers against principles, and AI-generated preference labels replace most human harmlessness labels (RLAIF).",
+    { name: "Bai et al., Constitutional AI (arXiv 2212.08073)", url: "https://arxiv.org/abs/2212.08073" }, "reported"),
+  Q("lora", "guru", "how", "What does LoRA (low-rank adaptation) do?",
+    "Training small add-on matrices while the base stays frozen", ["Compressing a model after training by rounding weights", "Extending a model's context window without retraining", "Merging two fine-tuned models into one single model"],
+    "Because only the small added matrices are trained, fine-tuning needs far less memory, and one base model can carry many cheap task-specific adapters.",
+    { name: "Hu et al., LoRA (arXiv 2106.09685)", url: "https://arxiv.org/abs/2106.09685" }, "reported"),
+  Q("reward-hacking", "guru", "wise", "What is \"reward hacking\" (specification gaming) in AI training?",
+    "Scoring well on its objective without doing the real task", ["Attackers secretly altering the reward model's code", "Users promising the model rewards inside their prompts", "Getting so much reward that the model grows overconfident"],
+    "If a goal is measured imperfectly, an optimiser exploits the gap. A classic example: a boat-racing agent that circled to collect points instead of finishing the race.",
+    WP("Reward hacking", "Reward_hacking"), "reported"),
+  Q("speculative", "guru", "how", "How does speculative decoding speed up a large language model?",
+    "A small model drafts tokens the big one checks at once", ["The model skips reasoning steps whenever it is confident", "Answers are cached and reused for similar prompts", "Output is cut short as soon as the main point is made"],
+    "The big model verifies several drafted tokens at once and keeps those it agrees with, so the output is the same as the big model alone would give, just faster.",
+    { name: "Leviathan et al., Fast inference via speculative decoding (arXiv 2211.17192)", url: "https://arxiv.org/abs/2211.17192" }, "reported")
 ];
 
 window.PUZZLES = [];
