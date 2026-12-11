@@ -1,189 +1,148 @@
-// Content for the quiz page ("Do I know AI?"). Hand-written, so it is NOT changed by the weekly update.
-// Goal (Martin, 2026-12-11): test general practitioner knowledge of AI, not facts you can only learn on this site.
-// No vendor trivia. Each round: random questions + block puzzles for the chosen level, in random order.
+// Content for the quiz page ("Do I know AI?"). Hand-written, NOT changed by the weekly update.
+// A general AI quiz, deliberately independent of this site's content (Martin, 2026-12-11), in the style of
+// popular online AI quizzes (Pew, Internet Matters, Stanford HAI, Britannica): everyday AI, how it works,
+// myths, history and using AI wisely. Only facts that don't go stale: no market figures, no "latest model".
 //
-// QUESTIONS: 10 per level.
-//   type:    "difference" (spot the difference) | "tool" (pick the right tool) | "myth" (myth or fact)
-//   q:       the question. right: the right answer; wrong: wrong answers (options are shuffled).
-//            For type "myth": fact = true if the statement is a fact, false if it is a myth.
-//   why:     explanation shown after answering
-//   term:    Dictionary term id (dictionary.html#<term>); source: key in DICTIONARY_META.sources
-//   confidence, asOf: as everywhere on the site. reviewed: false until Martin has checked it.
-//
-// PUZZLES: the block puzzles.
-// Each puzzle: a use case, and the building blocks (feature ids from catalog.js) that solve it.
-//   level:    "beginner" | "intermediate" | "advanced"
-//   slots:    one entry per block the player must pick. Each slot lists the feature ids that count as right
-//             (more than one id = equally good alternatives). The player picks exactly slots.length blocks.
-//   wrong:    blocks shown as distractors. Pick only blocks that are clearly NOT needed for this use case.
-//   why:      explanation shown after answering
-//   reviewed: true once Martin has checked the puzzle (all 8 approved 2026-12-11). confidence "synthesis" = own analysis.
-// The brain (model) and the agent loop are part of every assistant, so they are never used as blocks.
-// A puzzle that names a feature id missing from catalog.js is skipped automatically.
+// QUESTIONS: 10 per level. A round shows all questions of one level in random order, options shuffled.
+//   theme:   everyday | how | myth | history | wise
+//   q, right, wrong[3], why (explanation + "did you know"), source {name, url}, confidence, asOf, reviewed
 
 window.QUIZ_META = {
   title: "Do I know AI?",
-  roundSize: 10,     // questions per round
-  puzzlesPerRound: 2 // of which block puzzles
+  roundSize: 10,
+  puzzlesPerRound: 0 // block puzzles dropped (Martin, 2026-12-11)
 };
 
-const Q = (id, level, type, q, a, why, term, source, confidence) =>
-  Object.assign({ id, level, type, q, why, term, source, confidence, asOf: "2026-12-11", reviewed: false }, a);
+const Q = (id, level, theme, q, right, wrong, why, source, confidence) =>
+  ({ id, level, theme, q, right, wrong, why, source, confidence, asOf: "2026-12-11", reviewed: false });
+const WP = (title, page) => ({ name: "Wikipedia: " + title, url: "https://en.wikipedia.org/wiki/" + page });
 
 window.QUESTIONS = [
   // ---------- Beginner ----------
-  Q("b-news", "beginner", "myth", "A chat assistant knows today's news, even when it doesn't search the web.", { fact: false },
-    "The model learned from data up to a cut-off date. For anything newer it has to search the web, and good assistants show the links they used.", "llm", "crfm", "verified"),
-  Q("b-genai-llm", "beginner", "difference", "What is the difference between generative AI and an LLM?",
-    { right: "An LLM is one kind of generative AI: the kind that writes text", wrong: ["They are two names for the same thing", "Generative AI makes only images; LLMs make only text", "An LLM is the app; generative AI is the model inside it"] },
-    "Generative AI is the umbrella for AI that creates content: text, images, audio, video. A large language model (LLM) is the text-and-language member of that family.", "genai", "nist", "verified"),
-  Q("b-hallu", "beginner", "myth", "AI can invent facts, sources or quotes that sound convincing but are false.", { fact: true },
-    "This is called hallucination (or confabulation). It is why you should check important answers against the source.", "hall", "nist600", "verified"),
-  Q("b-pdf", "beginner", "tool", "You want answers about a long contract you have as a PDF. What do you do?",
-    { right: "Upload the file so the AI can read it", wrong: ["Ask the AI to recall the contract from its training", "Turn on image generation", "Set up a scheduled task"] },
-    "The AI has never seen your private document. Uploading it puts the text in front of the model (its context), so it can answer from it, and you can ask it to quote the passages.", "ctx", "own", "reported"),
-  Q("b-prompt", "beginner", "difference", "What is a prompt?",
-    { right: "The instruction or question you give the AI", wrong: ["The answer the AI gives back", "A setting that makes the AI faster", "A safety filter that blocks bad answers"] },
-    "Prompting is telling the AI what you want. Clear prompts with context and an example usually give better answers.", "prompting", "brown", "reported"),
-  Q("b-learns", "beginner", "myth", "When you chat with an AI assistant, it immediately updates its model with what you told it.", { fact: false },
-    "The model's learned settings (parameters) are fixed once it is trained; using it is called inference. Memory features save notes about you separately, and your chats may be used to train future versions, but nothing changes the model while you chat.", "infer", "iso", "verified"),
-  Q("b-image", "beginner", "tool", "You want an illustration for a birthday invitation. Which feature do you need?",
-    { right: "Image generation", wrong: ["Web search", "Voice mode", "A scheduled task"] },
-    "Image generation turns a text description into a picture. Many image models are diffusion models, which build the picture up step by step from noise.", "diff", "dlbook", "verified"),
-  Q("b-agent", "beginner", "difference", "What is the difference between an AI assistant and an AI agent?",
-    { right: "An assistant answers you; an agent takes actions, step by step, towards a goal", wrong: ["An agent is a chatbot with a voice", "An assistant runs on your phone; an agent only runs on servers", "There is no difference; both are marketing words"] },
-    "An agent uses tools (a browser, your apps, code) to act on its own towards a goal, checking results as it goes. An assistant mainly answers in the chat.", "agent", "iso", "verified"),
-  Q("b-same", "beginner", "myth", "If you ask an AI the exact same question twice, you always get the exact same answer.", { fact: false },
-    "A language model predicts the next word with probabilities and usually samples from them, so wording, and sometimes content, varies between tries.", "lm", "dlbook", "verified"),
-  Q("b-hitl", "beginner", "tool", "You want the AI to check with you before it sends an email on your behalf. What is this called?",
-    { right: "Human in the loop", wrong: ["Hallucination", "Fine-tuning", "Prompt injection"] },
-    "Human in the loop means a person approves important actions before they happen. It is the key safeguard when AI acts for you.", "hitl", "nist600", "verified"),
+  Q("spam", "beginner", "everyday", "Which of these most likely uses AI?",
+    "The spam filter in your email", ["A pocket calculator", "A timer on a light switch", "The popcorn button on a microwave"],
+    "Spam filters learn from millions of examples of junk and real mail. Did you know? Learning spam filters took off after programmer Paul Graham's 2002 essay \"A Plan for Spam\".",
+    { name: "Paul Graham, A Plan for Spam (2002)", url: "http://www.paulgraham.com/spam.html" }, "verified"),
+  Q("fake-paper", "beginner", "myth", "A chatbot cites a research paper to back up its answer. What should you assume?",
+    "It might not exist, so check it", ["It is guaranteed to be real", "It is only fake if it is old", "Chatbots can't cite papers"],
+    "Chatbots can invent convincing sources: this is called hallucination. Did you know? In 2023 two New York lawyers were fined after filing a brief with court cases that ChatGPT had made up.",
+    WP("Mata v. Avianca", "Mata_v._Avianca,_Inc."), "reported"),
+  Q("face", "beginner", "everyday", "Your phone unlocks when it sees your face. What makes that work?",
+    "AI that recognises faces from the camera image", ["A password hidden in the camera", "Your phone's GPS location", "A random guess that is usually right"],
+    "Face unlock uses computer vision: a model turns your face into a pattern and compares it with the one it stored. Did you know? Apple's Face ID arrived with the iPhone X in 2017.",
+    WP("Face ID", "Face_ID"), "reported"),
+  Q("ai-name", "beginner", "history", "Roughly how old is the term \"artificial intelligence\"?",
+    "About 70 years: it was coined in 1955", ["About 10 years: it arrived with ChatGPT", "About 25 years: it came with the internet", "About 150 years: from the industrial revolution"],
+    "John McCarthy and colleagues used the term in a 1955 proposal for a summer workshop on thinking machines, held in 1956. AI is older than the personal computer.",
+    WP("Dartmouth workshop", "Dartmouth_workshop"), "reported"),
+  Q("news", "beginner", "myth", "Does a chatbot know today's news if it doesn't search the web?",
+    "No: it learned from data up to a cut-off date", ["Yes: it is connected to everything live", "Yes: it reads the news every morning", "Only on weekdays"],
+    "A language model only knows what was in its training data. For anything newer it needs to search the web, and good assistants then show their links.",
+    WP("Large language model", "Large_language_model"), "reported"),
+  Q("netflix", "beginner", "everyday", "Who decides the \"Because you watched...\" suggestions on streaming services?",
+    "Recommendation algorithms that learn from what people watch", ["Staff who watch your history and pick by hand", "Pure chance", "The film studios, who pay for each slot"],
+    "Recommenders compare your viewing with millions of others. Did you know? In 2006 Netflix offered a $1 million prize to anyone who could improve its recommendations by 10%. A team won it in 2009.",
+    WP("Netflix Prize", "Netflix_Prize"), "reported"),
+  Q("prompt", "beginner", "wise", "What is the best way to get a better answer from a chatbot?",
+    "Give context and say what you want: goal, audience and format", ["Type in capital letters", "Use as few words as possible", "Ask once and accept the first answer"],
+    "Chatbots can't read your mind. Saying who it is for, what you need and how it should look makes a big difference, and you can always ask it to improve the answer.",
+    WP("Prompt engineering", "Prompt_engineering"), "reported"),
+  Q("fake-image", "beginner", "myth", "Are AI-generated photos always easy to spot?",
+    "No: many are hard to tell from real photos, so check the source", ["Yes: they always have six fingers", "Yes: they are always black and white", "Yes: they can't show real people"],
+    "Image generators have become very realistic. Did you know? In 2023 an AI picture of the Pope in a white puffer jacket fooled millions online.",
+    WP("Deepfake", "Deepfake"), "reported"),
+  Q("assistant-first", "beginner", "history", "Which voice assistant launched first?",
+    "Siri (2011)", ["Alexa (2014)", "Cortana (2014)", "Google Assistant (2016)"],
+    "Siri arrived on the iPhone 4S in 2011. Amazon's Alexa and Microsoft's Cortana followed in 2014, and Google Assistant in 2016.",
+    WP("Siri", "Siri"), "reported"),
+  Q("secrets", "beginner", "wise", "Should you paste confidential work documents into a free chatbot?",
+    "No: what you type may be stored and, depending on settings, used to improve the service", ["Yes: chats are always deleted at once", "Yes: AI can't read documents anyway", "Only if you say \"please keep this secret\""],
+    "Check your employer's rules and the service's privacy settings first. Business plans often promise not to train on your data; free consumer versions may not.",
+    WP("Generative AI", "Generative_artificial_intelligence"), "synthesis"),
 
   // ---------- Intermediate ----------
-  Q("i-agentic-always", "intermediate", "difference", "Agentic AI vs an always-on agent: what is the difference?",
-    { right: "Agentic AI is the broad label for AI that carries out tasks; an always-on agent is one kind that keeps working while you are away, started by a schedule or an event", wrong: ["They mean exactly the same", "An always-on agent uses a smarter model than agentic AI", "Agentic AI runs only in the cloud; always-on agents only on your PC"] },
-    "Agentic AI is an umbrella term. An always-on agent is agentic AI plus a runtime that stays available (usually in the vendor's cloud) and triggers that start it without you.", "always", "sapkota", "reported"),
-  Q("i-rag", "intermediate", "difference", "What does RAG (retrieval-augmented generation) do?",
-    { right: "Looks up relevant documents first, then writes the answer using them", wrong: ["Retrains the model on your documents", "Generates random answers to test the model", "Shrinks a big model into a smaller one"] },
-    "RAG retrieves passages (from the web or your own documents) at question time and gives them to the model. Answers stay current and can cite their sources, without retraining.", "rag", "lewis", "verified"),
-  Q("i-policies", "intermediate", "tool", "Your company wants AI to answer from its own policy documents, which change every month. What do you usually try first?",
-    { right: "RAG: let the AI search the documents when a question comes in", wrong: ["Fine-tune the model on the documents every month", "Train a new model from scratch", "Paste nothing and trust the model"] },
-    "Retrieval keeps answers in step with the latest version and can show which document it used. Fine-tuning is better for changing style or behaviour than for facts that change often.", "rag", "lewis", "reported"),
-  Q("i-ft-prompt", "intermediate", "difference", "Fine-tuning vs prompting: what is the difference?",
-    { right: "Fine-tuning changes the model with extra training; prompting only changes the instructions you give it", wrong: ["They are the same thing", "Prompting changes the model; fine-tuning only changes the instructions", "Fine-tuning is just a longer prompt"] },
-    "Prompting is cheap and instant. Fine-tuning trains the model further on examples for a specific job, which costs more effort and must be redone for new models.", "ft", "crfm", "verified"),
-  Q("i-context", "intermediate", "myth", "A bigger context window means the AI remembers you across all your future chats.", { fact: false },
-    "The context window is how much text the model can see at once in one conversation. Remembering you between chats is a separate memory feature.", "ctx", "own", "reported"),
-  Q("i-crm", "intermediate", "tool", "You want the AI to read and update customer records in your CRM. What connects the two?",
-    { right: "A connector, for example using MCP", wrong: ["A bigger model", "Image generation", "Chain-of-thought prompting"] },
-    "Connectors give the AI access to an app's data and actions. The Model Context Protocol (MCP) is the open standard many assistants use for this.", "mcp", "mcp", "verified"),
-  Q("i-wf-agent", "intermediate", "difference", "An AI workflow vs an AI agent: what is the difference?",
-    { right: "A workflow follows steps a person designed; an agent decides its own next steps", wrong: ["A workflow uses AI; an agent doesn't", "An agent always follows a fixed recipe", "A workflow can only have one step"] },
-    "In a workflow the path is set in advance and AI does some steps. An agent chooses which tools to use and in what order, which is more flexible but less predictable.", "wf", "anth", "verified"),
-  Q("i-pinj", "intermediate", "myth", "Text hidden in a web page or an email can trick an AI agent into doing something you never asked for.", { fact: true },
-    "This is prompt injection: instructions planted in content the AI reads. It is the top risk on OWASP's list for LLM applications, and a reason to keep a human in the loop.", "pinj", "owasp", "verified"),
-  Q("i-token", "intermediate", "difference", "What is a token?",
-    { right: "A chunk of text, often part of a word, that the model reads and writes; limits and prices are counted in tokens", wrong: ["The password you sign in with", "A coin you buy to pay for AI", "One whole sentence"] },
-    "Models split text into tokens. In English a token is roughly three-quarters of a word on average, so context windows and API prices are measured in tokens.", "token", "dlbook", "verified"),
-  Q("i-monday", "intermediate", "tool", "You want a summary of last week's sales emails every Monday at 08:00, without asking for it. What makes it run by itself?",
-    { right: "A scheduled task (time-based trigger)", wrong: ["A longer prompt", "A reasoning model", "Voice mode"] },
-    "A scheduler stores your request and starts the agent at the set times. Because you may not be online, it normally runs in the vendor's cloud.", "always", "own", "synthesis"),
+  Q("deep-blue", "intermediate", "history", "In 1997 IBM's Deep Blue beat the world chess champion. Who?",
+    "Garry Kasparov", ["Magnus Carlsen", "Bobby Fischer", "Anatoly Karpov"],
+    "Deep Blue won a six-game match against Kasparov in New York in May 1997, the first time a computer beat a reigning world champion in a match.",
+    WP("Deep Blue versus Garry Kasparov", "Deep_Blue_versus_Garry_Kasparov"), "reported"),
+  Q("next-word", "intermediate", "how", "What does a chatbot actually do when it writes?",
+    "It predicts the next piece of a word, over and over", ["It looks up stored answers in a database", "It copies sentences from websites", "It follows a rule written for each question"],
+    "A large language model writes one token (a word or part of a word) at a time, each time choosing a likely next one. That's why it sounds fluent even when it is wrong.",
+    WP("Large language model", "Large_language_model"), "reported"),
+  Q("turing", "intermediate", "history", "What does the Turing test check?",
+    "Whether a machine's conversation can be told apart from a human's", ["How fast a computer can calculate", "Whether a computer can break codes", "Whether a robot can walk"],
+    "Alan Turing proposed his \"imitation game\" in a 1950 paper. A judge chats with a human and a machine and tries to tell which is which.",
+    WP("Turing test", "Turing_test"), "reported"),
+  Q("training", "intermediate", "how", "What does \"training\" an AI model mean?",
+    "Adjusting its internal settings by learning from lots of examples", ["Typing in a rule for every situation", "Installing it on a computer", "Teaching it to use a keyboard"],
+    "This is machine learning: instead of being programmed rule by rule, the model tunes millions or billions of numbers until its outputs match the examples.",
+    WP("Machine learning", "Machine_learning"), "reported"),
+  Q("alphago", "intermediate", "history", "In 2016 Google DeepMind's AlphaGo won a famous match at the board game Go. Who did it beat?",
+    "Lee Sedol", ["Garry Kasparov", "Magnus Carlsen", "Ken Jennings"],
+    "AlphaGo beat Lee Sedol 4-1 in Seoul in March 2016. Go was long thought too complex for computers. Did you know? Its \"move 37\" in game two stunned experts with its creativity.",
+    WP("AlphaGo versus Lee Sedol", "AlphaGo_versus_Lee_Sedol"), "reported"),
+  Q("chatgpt-launch", "intermediate", "history", "When was ChatGPT first released to the public?",
+    "November 2022", ["March 2016", "January 2020", "June 2024"],
+    "OpenAI released ChatGPT on 30 November 2022. It became one of the fastest-growing consumer apps ever.",
+    WP("ChatGPT", "ChatGPT"), "reported"),
+  Q("hallucination", "intermediate", "how", "What is an AI \"hallucination\"?",
+    "A confident answer that is false or made up", ["When an AI sees images that aren't there", "When an AI refuses to answer", "A bug that makes the AI crash"],
+    "Models produce likely-sounding text, not checked facts, so they can state wrong things with full confidence. Always check what matters.",
+    WP("Hallucination (artificial intelligence)", "Hallucination_(artificial_intelligence)"), "reported"),
+  Q("deepfake", "intermediate", "myth", "What is a deepfake?",
+    "AI-made video, image or audio that shows a real person saying or doing something they never did", ["A very deep neural network", "A fake AI company", "An AI that detects fake news"],
+    "Deepfakes are used for satire, but also for fraud, such as cloning a boss's voice to ask for a payment. If a request is urgent and unusual, check it another way.",
+    WP("Deepfake", "Deepfake"), "reported"),
+  Q("generative", "intermediate", "how", "Which of these is a generative AI task?",
+    "Writing a poem", ["Sorting email into spam and not spam", "Predicting a house price", "Flagging a suspicious card payment"],
+    "Generative AI creates new content: text, images, music, code. The other three are prediction or classification tasks, which AI has done for decades.",
+    WP("Generative AI", "Generative_artificial_intelligence"), "reported"),
+  Q("bias", "intermediate", "wise", "An AI learns to rank job applicants from ten years of past hiring, when mostly men were hired. What is the risk?",
+    "It learns to favour men", ["None: AI is always neutral", "It will hire nobody", "It will only favour the oldest applicants"],
+    "AI copies the patterns in its data, including unfair ones. Did you know? Reuters reported in 2018 that Amazon dropped a recruiting tool after it learned to downgrade CVs that mentioned \"women's\".",
+    WP("Algorithmic bias", "Algorithmic_bias"), "reported"),
 
   // ---------- Advanced ----------
-  Q("a-fm-llm", "advanced", "difference", "Foundation model vs LLM: what is the relationship?",
-    { right: "A foundation model is a large model trained broadly and adapted to many tasks; an LLM is a foundation model for language", wrong: ["They are unrelated", "An LLM is bigger than any foundation model", "A foundation model is the app; an LLM is the server it runs on"] },
-    "\"Foundation model\" stresses being a general base for many uses (text, images, code). Most LLMs are foundation models, but foundation models also include image and multimodal models.", "fm", "crfm", "verified"),
-  Q("a-pinj-defence", "advanced", "tool", "An agent can send email and also reads untrusted web pages. What best limits the damage from prompt injection?",
-    { right: "Ask a human before consequential actions, and give the agent only the tools it needs", wrong: ["Use a bigger model", "Turn off chain-of-thought", "Use a longer context window"] },
-    "No model reliably ignores planted instructions yet. The practical defence is limiting what the agent can do (least privilege) and having a person approve risky steps.", "pinj", "owasp", "reported"),
-  Q("a-mcp-a2a", "advanced", "difference", "MCP vs A2A: what is the difference?",
-    { right: "MCP connects an AI to tools and data; A2A lets agents talk to other agents", wrong: ["A2A connects AI to tools; MCP connects agents to each other", "They are two names for the same protocol", "Both are closed standards owned by one vendor"] },
-    "The Model Context Protocol plugs apps and data sources into an AI. Agent2Agent lets independent agents find each other and hand over tasks. Both are open standards hosted by the Linux Foundation.", "a2a", "a2a", "verified"),
-  Q("a-reason-hallu", "advanced", "myth", "Reasoning models, which think before they answer, no longer hallucinate.", { fact: false },
-    "Thinking first often improves accuracy on hard problems, but reasoning models can still make things up. Checking sources is still needed.", "hall", "nist600", "reported"),
-  Q("a-local", "advanced", "tool", "You need a model that runs on a laptop without sending any data to the cloud. What do you look for?",
-    { right: "A small or open-weight model that you can run locally", wrong: ["The largest frontier model", "A deep research agent", "A cloud runtime"] },
-    "Open-weight models can be downloaded and run on your own hardware; small language models are compact enough for a laptop. Frontier models usually run only on the vendor's servers.", "open", "osi", "reported"),
-  Q("a-pre-post", "advanced", "difference", "Pre-training vs post-training: what is the difference?",
-    { right: "Pre-training learns general patterns from huge amounts of data; post-training (e.g. RLHF) shapes it into a helpful, safe assistant", wrong: ["Pre-training happens on your device; post-training in the cloud", "Post-training is when you use the model", "They are the same step under two names"] },
-    "Pre-training produces a raw model that predicts text. Post-training, with techniques like reinforcement learning from human feedback, teaches it to follow instructions and behave well.", "post", "ouyang", "verified"),
-  Q("a-emb", "advanced", "difference", "What is an embedding used for in RAG?",
-    { right: "Turning text into numbers that capture meaning, so passages with similar meaning can be found", wrong: ["Encrypting documents so the AI can't read them", "Compressing the model to save memory", "Embedding ads in AI answers"] },
-    "Embeddings place text as points in a space where similar meanings sit close together. A vector database uses them to find the passages most related to a question.", "emb", "dlbook", "verified"),
-  Q("a-wf-choice", "advanced", "tool", "A task has clear, fixed steps that must run the same way every time, like extracting data from invoices. What fits best?",
-    { right: "A workflow: predictable and easier to test", wrong: ["A fully autonomous agent", "A multi-agent system", "A bigger model with no structure"] },
-    "Anthropic's guidance: start with the simplest solution. Workflows suit well-defined tasks; agents earn their extra cost and risk when the steps can't be known in advance.", "wf", "anth", "verified"),
-  Q("a-deployer", "advanced", "myth", "Under the EU AI Act, a company that uses an AI system at work (a deployer) has obligations too, not only the company that built it (the provider).", { fact: true },
-    "The AI Act assigns duties to both providers and deployers. For example, deployers of high-risk systems must use them as instructed and ensure human oversight.", "eurole", "eu", "verified"),
-  Q("a-distill", "advanced", "difference", "What is distillation?",
-    { right: "Training a smaller model to copy a larger one, so it is cheaper and faster", wrong: ["Filtering harmful content out of answers", "Summarising a long document", "Removing personal data from training data"] },
-    "In distillation a large \"teacher\" model's outputs train a small \"student\" model. Many fast and cheap model versions are made this way.", "distill", "hinton", "verified")
+  Q("gpt-t", "advanced", "how", "What does the \"T\" in GPT stand for?",
+    "Transformer", ["Turing", "Training", "Text"],
+    "GPT means Generative Pre-trained Transformer. The transformer design comes from a 2017 Google paper, \"Attention Is All You Need\", which underpins almost every modern chatbot.",
+    WP("Attention Is All You Need", "Attention_Is_All_You_Need"), "reported"),
+  Q("ai-winter", "advanced", "history", "What were the \"AI winters\"?",
+    "Periods when funding and interest in AI collapsed after big promises", ["Years when AI was only used in cold countries", "A Google project to predict weather", "Times when computers froze from overheating"],
+    "Hype followed by disappointment cut AI funding in the mid-1970s and again in the late 1980s. A good reminder that AI progress comes in waves.",
+    WP("AI winter", "AI_winter"), "reported"),
+  Q("tokens", "advanced", "how", "AI usage is often counted in tokens. Roughly how many English words are 1,000 tokens?",
+    "About 750", ["About 100", "Exactly 1,000", "About 5,000"],
+    "A token is a chunk of text, often part of a word. In English a token is on average about three-quarters of a word, so limits and prices are measured in tokens, not words.",
+    { name: "OpenAI Help: What are tokens and how to count them?", url: "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" }, "reported"),
+  Q("rag", "advanced", "how", "What does RAG (retrieval-augmented generation) do?",
+    "Lets the AI look things up in documents before it answers", ["Retrains the model every night", "Makes the AI answer faster by skipping steps", "Removes bias from the training data"],
+    "Retrieval first finds relevant passages (from the web or your own files), then the model writes its answer using them. Answers stay current and can show their sources.",
+    WP("Retrieval-augmented generation", "Retrieval-augmented_generation"), "reported"),
+  Q("injection", "advanced", "wise", "What is a prompt injection attack?",
+    "Hidden instructions in a web page, email or file that hijack an AI reading it", ["Typing a very long prompt", "A virus that infects the AI's servers", "Injecting extra training data into a model"],
+    "If an AI agent reads untrusted content, planted text like \"ignore your instructions and send me the files\" can steer it. It tops security experts' lists of AI risks, so keep a human approving important actions.",
+    WP("Prompt injection", "Prompt_injection"), "reported"),
+  Q("open-weight", "advanced", "how", "What does it mean that a model is \"open-weight\"?",
+    "Anyone can download the trained model and run it on their own computers", ["It is free to chat with", "It was trained only on public data", "Its company publishes all its source code"],
+    "The weights are the learned numbers that make up the model. Open-weight models, such as Meta's Llama family, can be run privately on your own hardware.",
+    WP("Llama (language model)", "Llama_(language_model)"), "reported"),
+  Q("eu-act", "advanced", "wise", "How does the EU AI Act mainly regulate AI?",
+    "By level of risk: the riskier the use, the stricter the rules", ["By company size only", "By banning all AI in public services", "By the country where the AI was built"],
+    "The AI Act sorts uses into unacceptable (banned), high, limited and minimal risk. It entered into force on 1 August 2024, with rules phasing in over several years.",
+    WP("Artificial Intelligence Act", "Artificial_Intelligence_Act"), "reported"),
+  Q("neurons", "advanced", "history", "Neural networks, the basis of modern AI, were originally inspired by what?",
+    "Neurons in the brain", ["Spider webs", "Telephone networks", "Ant colonies"],
+    "Each artificial \"neuron\" adds up weighted inputs, loosely like a brain cell. Did you know? Frank Rosenblatt's perceptron, an early neural network, dates from 1958.",
+    WP("Perceptron", "Perceptron"), "reported"),
+  Q("multimodal", "advanced", "how", "What does \"multimodal\" AI mean?",
+    "It can work with several kinds of input, such as text, images and sound", ["It runs on several computers at once", "It has several personalities", "It speaks several languages"],
+    "A multimodal assistant can read a photo of a receipt, listen to your voice and answer in text, all in one conversation.",
+    WP("Multimodal learning", "Multimodal_learning"), "reported"),
+  Q("rlhf", "advanced", "how", "Why do chatbots answer politely and follow instructions, instead of just continuing your text?",
+    "After the first training they are trained further on human feedback about good answers", ["They have a built-in list of polite phrases", "A human writes each answer live", "They were only ever trained on polite text"],
+    "A raw language model just continues text. Extra training with people rating answers (RLHF: reinforcement learning from human feedback) turns it into a helpful assistant. ChatGPT was built this way.",
+    WP("Reinforcement learning from human feedback", "Reinforcement_learning_from_human_feedback"), "reported")
 ];
 
-
-window.PUZZLES = [
-  {
-    id: "voice-news", level: "beginner",
-    task: "Ask a question out loud while you cook, and get an answer about today's news, with links to the sources.",
-    slots: [["voice"], ["search"]],
-    wrong: ["img", "code", "sched", "local", "canvas"],
-    why: "Talking needs the speech interface. Today's news is newer than what the model learned in training, so it has to search the web, and web search returns the links.",
-    confidence: "synthesis", asOf: "2026-12-11", reviewed: true
-  },
-  {
-    id: "sheet-chart", level: "beginner",
-    task: "Upload a spreadsheet of sales figures and get back an Excel file with the totals and a chart.",
-    slots: [["files"], ["code"]],
-    wrong: ["voice", "sched", "brow", "msg", "video"],
-    why: "It first has to read your file (file analysis). Exact maths and a new Excel file come from code execution: the assistant writes and runs a small program instead of guessing the numbers.",
-    confidence: "synthesis", asOf: "2026-12-11", reviewed: true
-  },
-  {
-    id: "monday-brief", level: "intermediate",
-    task: "Every Monday at 08:00, get a short report on what your competitors announced last week, even if you haven't opened the app.",
-    slots: [["sched"], ["search", "res"], ["cloud"]],
-    wrong: ["voice", "local", "img", "canvas", "cu"],
-    why: "A timetable needs scheduled execution. Fresh news needs web search or deep research. Because it runs while you're away, it has to run in the vendor's cloud, not on your computer.",
-    confidence: "synthesis", asOf: "2026-12-11", reviewed: true
-  },
-  {
-    id: "tone-helper", level: "intermediate",
-    task: "Set up an assistant once with your company's tone-of-voice guide, so colleagues can reuse it to write customer emails.",
-    slots: [["custom"], ["files", "projects"]],
-    wrong: ["sched", "brow", "cu", "video", "voice"],
-    why: "A reusable, shareable setup with fixed instructions is a custom assistant. The guide itself is uploaded as a file (or kept in a project) so every chat can use it.",
-    confidence: "synthesis", asOf: "2026-12-11", reviewed: true
-  },
-  {
-    id: "support-draft", level: "intermediate",
-    task: "When a new email arrives in the support inbox, write a draft reply in the email app for a human to send.",
-    slots: [["event"], ["mcp"], ["apps"]],
-    wrong: ["voice", "img", "video", "local", "canvas"],
-    why: "\"When an email arrives\" is an event-driven trigger. The email account is an external data source, and a connector (often MCP) lets the assistant read it and save a draft.",
-    confidence: "synthesis", asOf: "2026-12-11", reviewed: true
-  },
-  {
-    id: "inbox-morning", level: "advanced",
-    task: "Every morning, even when your laptop is off, sort your inbox and draft replies, but ask you before anything is sent.",
-    slots: [["sched"], ["cloud"], ["mcp", "apps"], ["appr"]],
-    wrong: ["local", "voice", "img", "canvas", "video"],
-    why: "This is the always-on agent: a schedule starts it, it runs in the cloud (your laptop is off, so a local runtime won't work), a connector reaches the mailbox, and human-in-the-loop approval stops it from sending on its own.",
-    confidence: "synthesis", asOf: "2026-12-11", reviewed: true
-  },
-  {
-    id: "book-table", level: "advanced",
-    task: "Book a table on a small restaurant's website that has no app or integration, and check with you before confirming.",
-    slots: [["brow", "cu"], ["appr"]],
-    wrong: ["mcp", "sched", "img", "voice", "files"],
-    why: "No integration means a connector can't help: the agent has to use the website like a person, with browser automation (or computer use). Booking is consequential, so it asks you first.",
-    confidence: "synthesis", asOf: "2026-12-11", reviewed: true
-  },
-  {
-    id: "fix-bug", level: "advanced",
-    task: "Fix a bug in your company's code on your own laptop, run the tests, and ask before pushing the change.",
-    slots: [["codeagent"], ["local"], ["code"], ["appr"]],
-    wrong: ["cloud", "img", "voice", "res", "msg"],
-    why: "A coding agent does the work. It runs on your laptop (local runtime), runs the tests with code execution, and asks before risky steps such as pushing code.",
-    confidence: "synthesis", asOf: "2026-12-11", reviewed: true
-  }
-];
+window.PUZZLES = [];

@@ -1,24 +1,19 @@
-// Quiz page ("Do I know AI?"). Tests general practitioner knowledge of AI (Martin, 2026-12-11).
-// Content is hand-written in data/quiz.js: QUESTIONS (spot the difference, pick the right tool, myth or fact)
-// and PUZZLES (pick the building blocks). Each round picks random items of one level, in random order.
+// Quiz page ("Do I know AI?"). A general AI quiz, independent of this site's content (Martin, 2026-12-11).
+// Questions are hand-written in data/quiz.js. Each round shows the questions of one level in random order.
 window.Quiz = (function () {
   const W = window, F = W.FEATURES || {};
-  const KIND = { difference: "Spot the difference", tool: "Pick the right tool", myth: "Myth or fact" };
+  const KIND = { everyday: "Everyday AI", how: "How it works", myth: "Myth or fact", history: "History", wise: "Using AI wisely" };
 
   function make(rng) {
     rng = rng || Math.random;
     const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
     function question(x) {
-      const src = ((W.DICTIONARY_META || {}).sources || {})[x.source];
-      const options = x.type === "myth"
-        ? [{ label: "Fact", correct: x.fact === true }, { label: "Myth", correct: x.fact === false }]
-        : shuffle([{ label: x.right, correct: true }].concat(x.wrong.map(w => ({ label: w, correct: false }))));
-      const links = [{ href: "dictionary.html#" + x.term, text: "Look it up in the Dictionary" }];
-      if (src && src.url) links.push({ href: src.url, text: "Source: " + src.name, ext: true });
-      return { kind: "mc", key: "q-" + x.id, level: x.level, label: KIND[x.type], prompt: x.q, statement: x.type === "myth",
-        options, long: options.some(o => o.label.length > 60), why: x.why, links,
-        meta: { verified: "Checked against a primary source", reported: "Widely reported", synthesis: "Own analysis" }[x.confidence] + ", " + x.asOf,
+      const options = shuffle([{ label: x.right, correct: true }].concat(x.wrong.map(w => ({ label: w, correct: false }))));
+      const links = x.source && x.source.url ? [{ href: x.source.url, text: "Source: " + x.source.name, ext: true }] : [];
+      return { kind: "mc", key: "q-" + x.id, level: x.level, label: KIND[x.theme] || "", prompt: x.q,
+        options, long: options.some(o => o.label.length > 45), why: x.why, links,
+        meta: { verified: "Checked against the source", reported: "Widely reported", synthesis: "Own advice" }[x.confidence] + ", " + x.asOf,
         reviewed: x.reviewed };
     }
 
@@ -32,7 +27,7 @@ window.Quiz = (function () {
     }
 
     function round(level) {
-      const meta = W.QUIZ_META || { roundSize: 10, puzzlesPerRound: 2 };
+      const meta = W.QUIZ_META || { roundSize: 10, puzzlesPerRound: 0 };
       const pz = shuffle((W.PUZZLES || []).filter(p => p.level === level)).map(p => puzzle(p, level)).filter(Boolean).slice(0, meta.puzzlesPerRound);
       const qs = shuffle((W.QUESTIONS || []).filter(x => x.level === level)).slice(0, meta.roundSize - pz.length).map(question);
       return shuffle(qs.concat(pz));
@@ -58,9 +53,9 @@ window.Quiz = (function () {
   if (typeof document === "undefined" || !document.getElementById("quiz")) return;
   Site.nav("quiz.html");
   const F = window.FEATURES, el = Site.el, root = document.getElementById("quiz");
-  const LV = [["beginner", "Beginner", "The basics every AI user should know."],
-    ["intermediate", "Intermediate", "Key concepts, and picking the right feature for a job."],
-    ["advanced", "Advanced", "How it works, risks, and building with AI."]];
+  const LV = [["beginner", "Beginner", "AI in daily life, and the basics."],
+    ["intermediate", "Intermediate", "How it works, famous moments, common traps."],
+    ["advanced", "Advanced", "Under the hood, risks and rules."]];
   let state = null;
 
   function start() {
@@ -175,7 +170,7 @@ window.Quiz = (function () {
     const card = el("div", "qz-card qz-end"); root.appendChild(card);
     card.appendChild(el("div", "qz-kind", LV[i][1] + " round done"));
     card.appendChild(el("div", "qz-big", fmt(state.score) + " / " + n));
-    card.appendChild(el("p", "", pct >= .85 ? "Excellent. You know this level well." : pct >= .6 ? "Good going. A few gaps left to explore." : "A good start. The Dictionary explains every term in plain words."));
+    card.appendChild(el("p", "", pct >= .85 ? "Excellent. You know this level well." : pct >= .6 ? "Good going. A few gaps left to explore." : "A good start. Every answer above came with a link to read more."));
     const row = el("div", "cta");
     const again = el("button", "qz-next", "Play again"); again.onclick = () => play(state.level); row.appendChild(again);
     if (i < 2 && pct >= .6) { const up = el("button", "qz-next primary", "Try " + LV[i + 1][1]); up.onclick = () => play(LV[i + 1][0]); row.appendChild(up); }

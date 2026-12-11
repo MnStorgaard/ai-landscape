@@ -1,21 +1,20 @@
 // Safety check for the quiz page. Run: node tools/check-quiz.js
-// Checks the hand-written questions and puzzles, then plays many random rounds and checks every question:
-// exactly one right answer, no duplicate options, links to existing Dictionary terms and sources.
+// Checks the hand-written questions, then plays many random rounds: exactly one right answer per question,
+// no duplicate options, every question has a source link, confidence and date.
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const root = path.join(__dirname, ".."), errors = [];
 const ctx = { window: {} }; ctx.window.window = ctx.window; vm.createContext(ctx);
-for (const f of ["data/catalog.js", "data/dictionary.js", "data/quiz.js", "quiz.js"]) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
-const W = ctx.window, terms = new Set((W.DICTIONARY || []).map(d => d.id)), sources = W.DICTIONARY_META.sources;
+for (const f of ["data/catalog.js", "data/quiz.js", "quiz.js"]) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
+const W = ctx.window;
 const LEVELS = ["beginner", "intermediate", "advanced"], seen = new Set();
 (W.QUESTIONS || []).forEach(q => {
   const at = "Question " + q.id + ": ";
   if (seen.has(q.id)) errors.push(at + "duplicate id"); seen.add(q.id);
   if (!LEVELS.includes(q.level)) errors.push(at + "bad level");
-  if (!["difference", "tool", "myth"].includes(q.type)) errors.push(at + "bad type");
-  if (q.type === "myth" ? typeof q.fact !== "boolean" : !(q.right && q.wrong && q.wrong.length >= 2)) errors.push(at + "answers missing");
-  if (q.type !== "myth" && new Set([q.right].concat(q.wrong).map(s => s.toLowerCase())).size !== q.wrong.length + 1) errors.push(at + "duplicate options");
-  if (!terms.has(q.term)) errors.push(at + "unknown Dictionary term " + q.term);
-  if (!sources[q.source]) errors.push(at + "unknown source " + q.source);
+  if (!["everyday", "how", "myth", "history", "wise"].includes(q.theme)) errors.push(at + "bad theme");
+  if (!(q.right && q.wrong && q.wrong.length === 3)) errors.push(at + "needs 1 right and 3 wrong answers");
+  else if (new Set([q.right].concat(q.wrong).map(s => s.toLowerCase())).size !== 4) errors.push(at + "duplicate options");
+  if (!q.source || !/^https?:\/\/\S+$/.test(q.source.url) || !q.source.name) errors.push(at + "source missing");
   if (!["verified", "reported", "synthesis"].includes(q.confidence) || !/^\d{4}-\d{2}-\d{2}$/.test(q.asOf)) errors.push(at + "confidence/asOf");
   if (!q.why) errors.push(at + "no explanation");
 });
@@ -27,7 +26,8 @@ const LEVELS = ["beginner", "intermediate", "advanced"], seen = new Set();
 for (const level of LEVELS) {
   for (let r = 0; r < 200; r++) {
     const round = W.Quiz.make().round(level);
-    if (round.length !== W.QUIZ_META.roundSize) errors.push(level + ": round has " + round.length + " questions");
+    const want = Math.min(W.QUIZ_META.roundSize, W.QUESTIONS.filter(q => q.level === level).length);
+    if (round.length !== want) errors.push(level + ": round has " + round.length + " questions");
     if (new Set(round.map(q => q.key)).size !== round.length) errors.push(level + ": repeated question in a round");
     round.filter(q => q.kind === "mc").forEach(q => {
       if (q.options.filter(o => o.correct).length !== 1) errors.push(q.key + ": not exactly one right answer");
