@@ -4,7 +4,7 @@
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const root = path.join(__dirname, ".."), errors = [];
 const ctx = { window: {} }; ctx.window.window = ctx.window; vm.createContext(ctx);
-for (const f of ["data/catalog.js", "data/quiz.js", "quiz.js"]) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
+for (const f of ["data/catalog.js", "data/quiz.js", "data/quiz-sources.js", "quiz.js"]) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 const W = ctx.window;
 const LEVELS = ["beginner", "intermediate", "advanced", "expert", "guru"], seen = new Set();
 (W.QUESTIONS || []).forEach(q => {
@@ -17,6 +17,11 @@ const LEVELS = ["beginner", "intermediate", "advanced", "expert", "guru"], seen 
   if (!q.source || !/^https?:\/\/\S+$/.test(q.source.url) || !q.source.name) errors.push(at + "source missing");
   if (!["verified", "reported", "synthesis"].includes(q.confidence) || !/^\d{4}-\d{2}-\d{2}$/.test(q.asOf)) errors.push(at + "confidence/asOf");
   if (!q.why) errors.push(at + "no explanation");
+  // Three independent sources (different publishers) that agree on the answer.
+  const S = (W.QUIZ_SOURCES || {})[q.id] || [];
+  if (S.length < 3) errors.push(at + "needs 3 sources, has " + S.length);
+  const host = u => { try { if (/arxiv\.org/.test(u)) return u; return new URL(u).hostname.replace(/^www\./, "").split(".").slice(-2).join("."); } catch (e) { return "?"; } };
+  if (new Set(S.map(s => host(s.url))).size !== S.length) errors.push(at + "two sources from the same publisher");
   // Giveaways: the right answer stands out by length, or only some options carry a year or a hint in brackets.
   if (q.right && q.wrong) {
     const longestWrong = Math.max(...q.wrong.map(w => w.length));

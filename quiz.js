@@ -10,7 +10,9 @@ window.Quiz = (function () {
 
     function question(x) {
       const options = shuffle([{ label: x.right, correct: true }].concat(x.wrong.map(w => ({ label: w, correct: false }))));
-      const links = x.source && x.source.url ? [{ href: x.source.url, text: "Source: " + x.source.name, ext: true }] : [];
+      // Three independent sources per question (QUIZ_SOURCES), falling back to the single source.
+      const srcs = ((W.QUIZ_SOURCES || {})[x.id] || [x.source]).filter(s => s && s.url);
+      const links = srcs.map((s, i) => ({ href: s.url, text: (srcs.length > 1 ? "Source " + (i + 1) + ": " : "Source: ") + s.name, ext: true }));
       return { kind: "mc", key: "q-" + x.id, level: x.level, label: KIND[x.theme] || "", prompt: x.q,
         options, long: options.some(o => o.label.length > 45), why: x.why, links,
         meta: { verified: "Checked against the source", reported: "Widely reported", synthesis: "Own advice" }[x.confidence] + ", " + x.asOf,
