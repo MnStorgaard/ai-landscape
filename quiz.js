@@ -115,7 +115,7 @@ window.Quiz = (function () {
       const right = pz.slots.map(s => s[0]);
       return { kind: "puzzle", key: "pz-" + pz.id, level, task: pz.task, slots: pz.slots, pick: pz.slots.length,
         blocks: shuffle(right.concat(pz.wrong)), why: pz.why, reviewed: pz.reviewed,
-        meta: pz.reviewed ? "Puzzle, own analysis" : "Draft puzzle, not yet reviewed" };
+        meta: pz.reviewed ? "Puzzle reviewed by the site owner, own analysis" : "Draft puzzle, not yet reviewed" };
     }
 
     function round(level) {
