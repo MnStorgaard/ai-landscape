@@ -316,7 +316,7 @@ window.USE_CASES = [
         steps: [
           { type: "ba", heading: "Describe it, get it",
             before: { label: "What you type", text: "Create a photorealistic, high-quality image for a birthday party invitation. A cosy garden party at golden hour: a long wooden table with a colourful cake, string lights, flowers in jars and balloons in soft pastel colours. Warm, inviting light and a shallow depth of field. Leave clean empty space at the top for text. Landscape format, 3:2. No text, no logos, no people's faces." },
-            after: { label: "What you get: made with ChatGPT, 11 Dec 2026", art: "party" } },
+            after: { label: "Image made with ChatGPT (11 Dec 2026), text added on top", art: "party" } },
           { type: "prompt", heading: "Copy and fill in",
             prompt: "Create a photorealistic, high-quality image for a birthday party invitation. A cosy garden party at golden hour: a long wooden table with a colourful cake, string lights, flowers in jars and balloons in soft pastel colours. Warm, inviting light and a shallow depth of field. Leave clean empty space at the top for text. Landscape format, 3:2. No text, no logos, no people's faces.",
             tips: ["Swap in your own scene: a beach, a living room, a football pitch.", "Add the text yourself afterwards. AI still misspells words in images sometimes."],

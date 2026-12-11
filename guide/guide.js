@@ -47,7 +47,7 @@
 
   // "After" pictures for before/after steps
   const ART = {  // images marked in usecases.js with their source
-    party: `<img class="art" src="img/garden-party-768.webp" srcset="img/garden-party-768.webp 768w, img/garden-party.webp 1536w" sizes="(max-width: 760px) 100vw, 720px" width="1536" height="1024" alt="AI-generated photo: a garden birthday table at golden hour with a colourful cake, string lights, flowers and pastel balloons">`
+    party: `<div class="invite"><img class="art" src="img/garden-party-768.webp" srcset="img/garden-party-768.webp 768w, img/garden-party.webp 1536w" sizes="(max-width: 760px) 100vw, 720px" width="1536" height="1024" alt="AI-generated photo: a garden birthday table at golden hour with a colourful cake, string lights, flowers and pastel balloons"><div class="inv-text" aria-label="Invitation text: You're invited! Emma turns 8. Saturday 14 June, 14:00. Our garden"><span class="inv-a">You're invited!</span><span class="inv-b">Emma turns 8</span><span class="inv-c">Saturday 14 June · 14:00 · Our garden</span></div></div>`
   };
 
   // ---------- Tool cards ----------
