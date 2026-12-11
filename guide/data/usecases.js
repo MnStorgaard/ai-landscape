@@ -315,11 +315,11 @@ window.USE_CASES = [
         name: "Make one", title: "An image from a sentence",
         steps: [
           { type: "ba", heading: "Describe it, get it",
-            before: { label: "What you type", text: "\"A cheerful birthday invitation for a 7-year-old who loves dinosaurs, bright colours, space for the date\"" },
-            after: { label: "What you get, about 20 seconds later", art: "dino" } },
+            before: { label: "What you type", text: "Create a photorealistic, high-quality image for a birthday party invitation. A cosy garden party at golden hour: a long wooden table with a colourful cake, string lights, flowers in jars and balloons in soft pastel colours. Warm, inviting light and a shallow depth of field. Leave clean empty space at the top for text. Landscape format, 3:2. No text, no logos, no people's faces." },
+            after: { label: "What you get: made with ChatGPT, 11 Dec 2026", art: "party" } },
           { type: "prompt", heading: "Copy and fill in",
-            prompt: "Make a [what: invitation, poster, card] for [occasion]. Style: [e.g. cheerful cartoon, watercolour, minimal]. Colours: [colours]. Leave space for text: [the words you want].",
-            tips: ["Describe style and mood, not just the subject.", "Text in images is sometimes misspelled. Ask it to fix, or add text yourself afterwards."],
+            prompt: "Create a photorealistic, high-quality image for a birthday party invitation. A cosy garden party at golden hour: a long wooden table with a colourful cake, string lights, flowers in jars and balloons in soft pastel colours. Warm, inviting light and a shallow depth of field. Leave clean empty space at the top for text. Landscape format, 3:2. No text, no logos, no people's faces.",
+            tips: ["Swap in your own scene: a beach, a living room, a football pitch.", "Add the text yourself afterwards. AI still misspells words in images sometimes."],
             feature: "img", tools: ["openai", "google", "microsoft", "mistral"] },
           { type: "gtk", items: ["Don't make images of real people without their OK, and never to fool anyone.", "Check each tool's rules before you use images commercially."] }
         ]

@@ -45,9 +45,9 @@
   const go = h => { location.hash = h; };
   const btn = (label, to, ghost, style) => `<button class="btn ${ghost ? "ghost" : ""}" data-go="${to}" ${style ? `style="${style}"` : ""}>${label}</button>`;
 
-  // Small hand-made illustrations used as "after" pictures (examples, not real AI output)
-  const ART = {
-    dino: `<img class="art" src="img/dino-invite.svg" width="800" height="560" alt="Example: a colourful dinosaur birthday invitation with balloons and a party hat">`
+  // "After" pictures for before/after steps
+  const ART = {  // images marked in usecases.js with their source
+    party: `<img class="art" src="img/garden-party-768.webp" srcset="img/garden-party-768.webp 768w, img/garden-party.webp 1536w" sizes="(max-width: 760px) 100vw, 720px" width="1536" height="1024" alt="AI-generated photo: a garden birthday table at golden hour with a colourful cake, string lights, flowers and pastel balloons">`
   };
 
   // ---------- Tool cards ----------
