@@ -31,12 +31,31 @@
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     coin: '<circle cx="12" cy="12" r="9"/><path d="M15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 6v2M12 16v2"/>',
     leaf: '<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15zM5 19l7-7"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    cart: '<path d="M3 4h2l2.5 11h11L21 8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    home: '<path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+    moon: '<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
     food: '<path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>'
   };
   const icon = (n, size) => `<svg ${size ? `width="${size}" height="${size}"` : ""} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.spark}</svg>`;
   const dots = (n, at) => `<div class="dots" aria-label="Step ${at + 1} of ${n}">${Array.from({ length: n }, (_, i) => `<i class="${i === at ? "on" : i < at ? "past" : ""}"></i>`).join("")}</div>`;
   const go = h => { location.hash = h; };
   const btn = (label, to, ghost, style) => `<button class="btn ${ghost ? "ghost" : ""}" data-go="${to}" ${style ? `style="${style}"` : ""}>${label}</button>`;
+
+  // Small hand-made illustrations used as "after" pictures (examples, not real AI output)
+  const ART = {
+    dino: `<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Example: a colourful dinosaur birthday invitation">
+      <rect width="320" height="200" rx="14" fill="#FFF4D6"/><circle cx="270" cy="40" r="22" fill="#FFC94D"/>
+      <g fill="#FF7AA8"><circle cx="40" cy="30" r="6"/><circle cx="70" cy="50" r="4"/><circle cx="300" cy="150" r="5"/></g>
+      <path d="M40 170c10-40 40-60 70-60 10-30 40-40 60-25 15 10 15 30 5 40l-10 5c10 15 10 30 0 40z" fill="#4CC38A"/>
+      <circle cx="160" cy="92" r="5" fill="#1d1d1f"/><path d="M95 120l-8-14 14 6M115 105l-4-16 12 10M135 98l2-16 8 14" fill="#2E9E5B"/>
+      <text x="186" y="118" font-family="system-ui" font-weight="800" font-size="21" fill="#9B51E0">Max is 7!</text>
+      <text x="186" y="140" font-family="system-ui" font-size="12" fill="#6b6b70">Dino party</text><text x="186" y="156" font-family="system-ui" font-size="12" fill="#6b6b70">Saturday 14:00</text>
+      <rect x="0" y="178" width="320" height="22" fill="#FFB547"/></svg>`
+  };
 
   // ---------- Tool cards ----------
   function catalogTool(vendorId, featureId) {
@@ -45,7 +64,7 @@
     if (!V || !o) return "";
     const prod = (window.PRODUCTS || []).find(p => p.id === o.product) || {};
     const chat = (window.OFFERINGS || []).find(x => x.vendor === vendorId && x.feature === "chat") || {};
-    const plan = o.minPlan === "free" ? '<span class="badge ok">Free to start</span>' : '<span class="badge">Paid plan</span>';
+    const plan = o.minPlan === "free" ? '<span class="badge ok">Free to start</span>' : o.minPlan ? '<span class="badge">Paid plan</span>' : '<span class="badge">Plan: not checked</span>';
     const eu = o.eu === "yes" ? "Available in the EU" : o.eu === "no" ? "Not in the EU" : o.eu === "delayed" ? "Delayed in the EU"
       : chat.eu === "yes" ? "App available in the EU" : "EU: not checked";
     const feat = o.name && o.name !== (prod.name || V.product) ? `<span class="small">Look for: ${esc(o.name)}</span>` : "";
@@ -65,7 +84,7 @@
   // ---------- Pages ----------
   function home() {
     setColor(BLUE);
-    const ready = window.USE_CASES.filter(u => u.ready);
+    const ready = window.USE_CASES.filter(u => u.ready).slice(0, 6);
     app.innerHTML = `<section class="screen center pop">
       <div class="hero-icons">${["chat", "plane", "bulb", "app", "image"].map((n, i) => `<span style="animation-delay:${i * 90}ms">${icon(n)}</span>`).join("")}</div>
       <h1>AI, made easy.</h1>
@@ -136,7 +155,7 @@
         return `<h2>${esc(s.heading)}</h2><div class="flow">${s.cards.map((c, i) => `
           <div class="fcard" style="animation-delay:${i * 200}ms"><div class="ic">${icon(c.icon)}</div><b>${esc(c.title)}</b><span>${esc(c.text)}</span></div>`).join("")}</div>`;
       case "ba": {
-        const after = s.after.mock
+        const after = s.after.art ? ART[s.after.art] || "" : s.after.mock
           ? `<div class="mock"><div class="mock-bar"><span>${esc(s.after.mock.title)}</span><span id="score">0/${s.after.mock.items.length}</span></div>${s.after.mock.items.map(it => `<label class="mrow"><input type="checkbox"><span>${esc(it)}</span></label>`).join("")}</div>`
           : `<div id="typed" data-text="${esc(s.after.text)}"></div>`;
         return `<h2>${esc(s.heading)}</h2><div class="ba">
@@ -146,7 +165,7 @@
         </div><p class="small center">Example of a typical result. Real answers vary.</p>`;
       }
       case "prompt": {
-        const cards = (s.tools || []).map(v => catalogTool(v, s.feature)).concat((s.extraTools || []).map(extraTool)).join("");
+        const cards = (s.tools || []).map(v => { const [vid, f] = v.split(":"); return catalogTool(vid, f || s.feature); }).concat((s.extraTools || []).map(extraTool)).join("");
         return `<h2>${esc(s.heading)}</h2>
           <div class="prompt"><span id="ptext">${esc(s.prompt)}</span><button class="btn copy" id="copy">Copy</button></div>
           <ul class="tips">${(s.tips || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
@@ -234,6 +253,16 @@
       });
     };
   }
+
+  // ---------- Theme: light by default, dark on request ----------
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    const b = document.getElementById("theme");
+    if (b) { b.innerHTML = icon(t === "dark" ? "sun" : "moon", 18); b.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode"); }
+  }
+  applyTheme(store.get("guide-theme") || "light");
+  const tb = document.getElementById("theme");
+  if (tb) tb.onclick = () => { const t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; store.set("guide-theme", t); applyTheme(t); };
 
   // ---------- Router ----------
   function route() {
