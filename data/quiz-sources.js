@@ -74,8 +74,8 @@ window.QUIZ_SOURCES = {
  ],
  "open-weight": [
   {
-   "name": "PBS NewsHour: Closed, open-source and open-weight AI, a researcher explains",
-   "url": "https://www.pbs.org/newshour/science/whats-the-difference-between-closed-open%E2%80%91source-and-open-weight-ai-a-researcher-explains"
+   "name": "Vercel: What are open-weight models?",
+   "url": "https://vercel.com/i/open-weight-models"
   },
   {
    "name": "AWS Builder Center: What is an open weight model?",
@@ -134,12 +134,12 @@ window.QUIZ_SOURCES = {
    "url": "https://arxiv.org/abs/2203.02155"
   },
   {
-   "name": "OpenAI: Aligning language models to follow instructions",
-   "url": "https://openai.com/index/instruction-following/"
+   "name": "Hugging Face: What makes a dialog agent useful?",
+   "url": "https://huggingface.co/blog/dialog-agents"
   },
   {
-   "name": "NeurIPS 2022 paper: Training language models to follow instructions with human feedback",
-   "url": "https://papers.neurips.cc/paper_files/paper/2022/file/b1efde53be364a73914f58805a001731-Paper-Conference.pdf"
+   "name": "Aalto University course: Instruction tuning and RLHF",
+   "url": "https://fitech101.aalto.fi/en/courses/introduction-to-large-language-models/part-4/3-instruction-tuning-and-rlhf"
   }
  ],
  "spam": [
@@ -358,8 +358,8 @@ window.QUIZ_SOURCES = {
    "url": "https://arxiv.org/abs/2201.11903"
   },
   {
-   "name": "Google Research: Language models perform reasoning via chain of thought",
-   "url": "https://research.google/blog/language-models-perform-reasoning-via-chain-of-thought/"
+   "name": "IBM: What is chain of thought (CoT) prompting?",
+   "url": "https://www.ibm.com/topics/chain-of-thoughts"
   },
   {
    "name": "Kojima et al., Large language models are zero-shot reasoners (arXiv 2205.11916)",
@@ -442,8 +442,8 @@ window.QUIZ_SOURCES = {
    "url": "https://arxiv.org/abs/2203.15556"
   },
   {
-   "name": "Google DeepMind: An empirical analysis of compute-optimal LLM training",
-   "url": "https://deepmind.google/en/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/"
+   "name": "Epoch AI: Chinchilla scaling, a replication attempt (arXiv 2404.10102)",
+   "url": "https://arxiv.org/abs/2404.10102"
   },
   {
    "name": "Wikipedia: Neural scaling law",
@@ -470,8 +470,8 @@ window.QUIZ_SOURCES = {
    "url": "https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback"
   },
   {
-   "name": "Lambert, Reinforcement Learning from Human Feedback (arXiv 2504.12501)",
-   "url": "https://arxiv.org/abs/2504.12501"
+   "name": "Touvron et al. (Meta), Llama 2: open foundation and fine-tuned chat models (arXiv 2307.09288)",
+   "url": "https://arxiv.org/abs/2307.09288"
   },
   {
    "name": "Ouyang et al., Training language models to follow instructions with human feedback (arXiv 2203.02155)",
@@ -494,16 +494,16 @@ window.QUIZ_SOURCES = {
  ],
  "lost-middle": [
   {
-   "name": "Liu et al., Lost in the middle (arXiv 2307.03172)",
-   "url": "https://arxiv.org/abs/2307.03172"
-  },
-  {
-   "name": "Transactions of the ACL (2024): Lost in the middle",
+   "name": "Liu et al., Lost in the middle (Transactions of the ACL, 2024)",
    "url": "https://aclanthology.org/2024.tacl-1.9/"
   },
   {
-   "name": "Hugging Face Papers: Lost in the middle",
-   "url": "https://huggingface.co/papers/2307.03172"
+   "name": "Salvatore, Wang and Zhang: Lost in the middle as an emergent property (arXiv 2510.10276)",
+   "url": "https://arxiv.org/abs/2510.10276"
+  },
+  {
+   "name": "O'Reilly Radar: So long, and thanks for all the context",
+   "url": "https://www.oreilly.com/radar/so-long-and-thanks-for-all-the-context/"
   }
  ],
  "constitutional": [
@@ -512,12 +512,12 @@ window.QUIZ_SOURCES = {
    "url": "https://arxiv.org/abs/2212.08073"
   },
   {
-   "name": "Anthropic: Constitutional AI, harmlessness from AI feedback",
-   "url": "https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback"
+   "name": "Hugging Face: Constitutional AI with open LLMs",
+   "url": "https://huggingface.co/blog/constitutional_ai"
   },
   {
-   "name": "Stanford Scaling Intelligence Lab: Constitutional AI",
-   "url": "https://scalingintelligence.stanford.edu/pubs/constitutionalai"
+   "name": "Chacón Menke and Tan: How effective is Constitutional AI in small LLMs? (arXiv 2503.17365)",
+   "url": "https://arxiv.org/abs/2503.17365"
   }
  ],
  "lora": [
