@@ -55,7 +55,8 @@ window.Quiz = (function () {
   const F = window.FEATURES, el = Site.el, root = document.getElementById("quiz");
   const LV = [["beginner", "Beginner", "AI in daily life, and the basics."],
     ["intermediate", "Intermediate", "How it works, famous moments, common traps."],
-    ["advanced", "Advanced", "Under the hood, risks and rules."]];
+    ["advanced", "Advanced", "Under the hood, risks and rules."],
+    ["expert", "Expert", "For people who build and work with AI."]];
   let state = null;
 
   function start() {
@@ -63,7 +64,7 @@ window.Quiz = (function () {
     const box = el("div", "qz-levels");
     LV.forEach(([id, name, text], i) => {
       const b = el("button", "qz-level"); b.type = "button";
-      b.appendChild(el("span", "qz-stars", "●".repeat(i + 1) + "○".repeat(2 - i)));
+      b.appendChild(el("span", "qz-stars", "●".repeat(i + 1) + "○".repeat(LV.length - 1 - i)));
       b.appendChild(el("b", "", name)); b.appendChild(el("span", "", text));
       b.onclick = () => play(id); box.appendChild(b);
     });
@@ -173,7 +174,7 @@ window.Quiz = (function () {
     card.appendChild(el("p", "", pct >= .85 ? "Excellent. You know this level well." : pct >= .6 ? "Good going. A few gaps left to explore." : "A good start. Every answer above came with a link to read more."));
     const row = el("div", "cta");
     const again = el("button", "qz-next", "Play again"); again.onclick = () => play(state.level); row.appendChild(again);
-    if (i < 2 && pct >= .6) { const up = el("button", "qz-next primary", "Try " + LV[i + 1][1]); up.onclick = () => play(LV[i + 1][0]); row.appendChild(up); }
+    if (i < LV.length - 1 && pct >= .6) { const up = el("button", "qz-next primary", "Try " + LV[i + 1][1]); up.onclick = () => play(LV[i + 1][0]); row.appendChild(up); }
     const other = el("button", "qz-next", "Pick a level"); other.onclick = start; row.appendChild(other);
     card.appendChild(row);
     const m = el("p", "meta", "Questions and their order change every round. "); const a = el("a", "", "Brush up in the Dictionary"); a.href = "dictionary.html"; m.appendChild(a);

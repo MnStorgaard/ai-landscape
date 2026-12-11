@@ -6,7 +6,7 @@ const root = path.join(__dirname, ".."), errors = [];
 const ctx = { window: {} }; ctx.window.window = ctx.window; vm.createContext(ctx);
 for (const f of ["data/catalog.js", "data/quiz.js", "quiz.js"]) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 const W = ctx.window;
-const LEVELS = ["beginner", "intermediate", "advanced"], seen = new Set();
+const LEVELS = ["beginner", "intermediate", "advanced", "expert"], seen = new Set();
 (W.QUESTIONS || []).forEach(q => {
   const at = "Question " + q.id + ": ";
   if (seen.has(q.id)) errors.push(at + "duplicate id"); seen.add(q.id);
