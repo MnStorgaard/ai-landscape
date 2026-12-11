@@ -1,0 +1,93 @@
+/* Guided beginner version: light, big type, one idea per screen. */
+:root{--text:#1d1d1f;--text2:#6b6b70;--bg:#fbfaf7;--card:#fff;--line:rgba(0,0,0,.08);--accent:#2f6fd6;--c:#2f6fd6;--soft:rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){:root{--text:#eee;--text2:#a3a3a8;--bg:#17171a;--card:#222226;--line:rgba(255,255,255,.1);--accent:#7aa8f5;--soft:rgba(255,255,255,.05)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent)}
+.g-top{display:flex;justify-content:space-between;align-items:center;max-width:760px;width:100%;margin:0 auto;padding:16px 20px}
+.g-brand{font-weight:650;color:var(--text);text-decoration:none;font-size:17px}
+.g-deeper{font-size:14px;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--text2)}
+.g-deeper:hover{color:var(--text)}
+main{flex:1;max-width:760px;width:100%;margin:0 auto;padding:8px 20px 40px}
+.g-foot{font-size:12px;color:var(--text2);text-align:center;padding:16px 20px 28px}
+.g-foot p{max-width:600px;margin:0 auto}
+
+/* Screens */
+.screen{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;font-weight:700;margin:12px 0 10px;letter-spacing:-.02em}
+h2{font-size:clamp(22px,4vw,28px);font-weight:700;margin:6px 0 8px;letter-spacing:-.01em}
+.sub{font-size:18px;color:var(--text2);margin:0 0 24px;max-width:34ch}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+
+/* Progress dots */
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0 22px}
+.dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:all .3s}
+.dots i.on{width:24px;background:var(--c)}
+
+/* Big icon bubble */
+.bubble{width:120px;height:120px;border-radius:36px;margin:24px auto 8px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.bubble svg{width:60px;height:60px}
+.pop .bubble{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.float .bubble svg{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+
+/* Buttons */
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;background:var(--c);color:#fff;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:var(--soft);color:var(--text)}
+.link{background:none;border:0;font:inherit;color:var(--text2);cursor:pointer;font-size:14px;text-decoration:underline}
+
+/* Picker tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:8px}
+.tile{position:relative;text-align:left;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;transition:transform .2s,box-shadow .2s;animation:in .4s ease both}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);margin-bottom:12px}
+.tile .ic svg{width:26px;height:26px}
+.tile b{display:block;font-size:17px}
+.tile span{color:var(--text2);font-size:14px}
+.tile.soon{opacity:.6;cursor:default}
+.tile.soon:hover{transform:none;box-shadow:none}
+.tag{position:absolute;top:14px;right:14px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--text2)}
+
+/* Before / after */
+.ba{display:grid;gap:12px;margin:8px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;white-space:pre-wrap;font-size:16px}
+.card .lab{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;color:var(--text2);margin-bottom:6px;white-space:normal}
+.card.before{color:var(--text2);font-style:italic;transform:rotate(-.6deg)}
+.card.after{border:2px solid var(--c);box-shadow:0 8px 24px color-mix(in srgb,var(--c) 16%,transparent);min-height:120px}
+.card.after .lab{color:var(--c)}
+.arrow{justify-self:center;color:var(--c);animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+.caret::after{content:"▍";color:var(--c);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Try it */
+.prompt{position:relative;background:var(--card);border:2px dashed color-mix(in srgb,var(--c) 50%,transparent);border-radius:18px;padding:16px 18px 56px;font-size:16px}
+.prompt .copy{position:absolute;right:12px;bottom:12px;padding:9px 18px;font-size:14px}
+.tips{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.tips li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.tips li::before{content:"💡";flex:none}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:10px 0 4px}
+.tool{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--text);font-size:13px}
+.tool .badge{align-self:flex-start;margin:2px 0}
+.tool b{font-size:15px}
+.tool .facts{color:var(--text2);font-size:12px}
+.tool:hover{border-color:var(--c)}
+.small{font-size:12px;color:var(--text2)}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--text2)}
+.badge.ok{background:#E1F5EE;color:#085041}
+@media (prefers-color-scheme:dark){.badge.ok{background:#085041;color:#E1F5EE}}
+
+/* Good to know */
+.gtk{display:grid;gap:10px;margin:8px 0}
+.gtk div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px;animation:in .4s ease both}
+.gtk div:nth-child(2){animation-delay:.15s}
+.gtk svg{flex:none;width:24px;height:24px;color:var(--c)}
+
+/* Done */
+.confetti{font-size:56px;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;margin-top:20px}
+.step{font-size:13px;font-weight:650;color:var(--c);text-transform:uppercase;letter-spacing:.05em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
